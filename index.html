@@ -4244,15 +4244,29 @@ async function openAsgDetail(v) {
 
 /* read-aloud (same idea as the practice packs): speak lists of lines, slow voice, tap any word to hear it */
 const TTSX = {
-  ok: 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined', slow: false, voice: null, tok: 0,
+  ok: true, slow: false, voice: null, tok: 0,
   clean: t => String(t == null ? '' : t).replace(/_{2,}/g, ' blank ').replace(/<[^>]+>/g, ' ').replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim(),
-  pick() { try { const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); const pref = [v => /en[-_]US/i.test(v.lang) && /natural|online|google|aria|jenny|samantha/i.test(v.name), v => /en[-_]GB/i.test(v.lang) && /natural|online|google|daniel/i.test(v.name), v => /en[-_]US/i.test(v.lang), () => true]; for (const p of pref) { const v = vs.find(p); if (v) return v; } } catch (e) { } return null; },
-  stop() { this.tok++; if (this.ok) try { speechSynthesis.cancel(); } catch (e) { } document.querySelectorAll('.listen.on').forEach(e => e.classList.remove('on')); },
+  pick() { try { if (!('speechSynthesis' in window)) return null; const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); const pref = [v => /en[-_]US/i.test(v.lang) && /natural|online|google|aria|jenny|samantha/i.test(v.name), v => /en[-_]GB/i.test(v.lang) && /natural|online|google|daniel/i.test(v.name), v => /en[-_]US/i.test(v.lang), () => true]; for (const p of pref) { const v = vs.find(p); if (v) return v; } } catch (e) { } return null; },
+  stop() { this.tok++; try { if (this.aud) this.aud.pause(); } catch (e) { } try { speechSynthesis.cancel(); } catch (e) { } document.querySelectorAll('.listen.on').forEach(e => e.classList.remove('on')); },
   say(list, btn) {
-    if (!this.ok) { if (typeof toast === 'function') toast('Sound is not available on this device'); return; }
+    const hasSS = this.ok;
     this.stop(); if (btn) btn.classList.add('on'); const tok = this.tok, items = list.map(x => typeof x === 'string' ? { t: x } : x).filter(x => this.clean(x.t)); let i = 0;
-    const next = () => { if (tok !== this.tok) return; if (i >= items.length) { if (btn) btn.classList.remove('on'); return; } const it = items[i++], u = new SpeechSynthesisUtterance(this.clean(it.t)); u.lang = 'en-US'; u.rate = it.rate || (this.slow ? .62 : .9); const v = this.voice || (this.voice = this.pick()); if (v) u.voice = v; u.onend = next; u.onerror = next; speechSynthesis.speak(u); };
-    setTimeout(next, 50);
+    const fin = () => { if (btn) btn.classList.remove('on'); };
+    /* fallback: online voice played as audio, used when the screen has no built-in voice */
+    const web = (it, done) => {
+      const txt = this.clean(it.t), parts = txt.match(/[^.!?;:]{1,170}(?:[.!?;:]+|$)|\S+/g) || [txt]; let k = 0; const rate = it.rate ? Math.max(.6, Math.min(1, it.rate + .2)) : (this.slow ? .7 : 1);
+      const nx = () => { if (tok !== this.tok) return; if (k >= parts.length) return done(); const p = parts[k++].trim(); if (!p) return nx(); const a = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(p)); a.playbackRate = rate; this.aud = a; a.onended = nx; a.onerror = () => { if (typeof toast === 'function') toast('No voice on this screen. Try Chrome on a phone or laptop'); fin(); }; a.play().catch(() => { if (typeof toast === 'function') toast('Tap Listen again to start the sound'); fin(); });
+      }; nx();
+    };
+    const nativeOK = () => { try { return hasSS && speechSynthesis.getVoices().some(v => /^en/i.test(v.lang)) && !this.noNative; } catch (e) { return false; } };
+    const speakNative = (it, done) => {
+      let started = false, ended = false; const u = new SpeechSynthesisUtterance(this.clean(it.t)); u.lang = 'en-US'; u.rate = it.rate || (this.slow ? .62 : .9); const v = this.voice || (this.voice = this.pick()); if (v) u.voice = v;
+      const bail = () => { if (ended) return; ended = true; this.noNative = true; try { speechSynthesis.cancel(); } catch (e) { } if (tok === this.tok) web(it, done); };
+      u.onstart = () => { started = true; }; u.onend = () => { if (ended) return; ended = true; done(); }; u.onerror = e => { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; bail(); };
+      try { speechSynthesis.resume(); } catch (e) { } speechSynthesis.speak(u); setTimeout(() => { if (!started && !ended && tok === this.tok) bail(); }, 2500);
+    };
+    const run = () => { const nx = () => { if (tok !== this.tok) return; if (i >= items.length) return fin(); const it = items[i++]; (nativeOK() ? speakNative : web)(it, nx); }; nx(); };
+    if (hasSS && !speechSynthesis.getVoices().length) { let go = false; const f = () => { if (go) return; go = true; run(); }; try { speechSynthesis.onvoiceschanged = f; } catch (e) { } setTimeout(f, 700); } else setTimeout(run, 50);
   },
   btn(get, label) { const b = h('button', { class: 'listen', type: 'button' }, label); b.onclick = () => { if (b.classList.contains('on')) { this.stop(); return; } this.say(get(), b); }; return b; },
   slowBtn() { const b = h('button', { class: 'listen', type: 'button', 'aria-pressed': String(this.slow) }, 'Slow voice: ' + (this.slow ? 'on' : 'off')); b.onclick = () => { this.slow = !this.slow; b.textContent = 'Slow voice: ' + (this.slow ? 'on' : 'off'); b.setAttribute('aria-pressed', this.slow); b.classList.toggle('on', this.slow); }; return b; },
