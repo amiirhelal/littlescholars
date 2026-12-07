@@ -4544,10 +4544,10 @@ async function pgPng(x, rs, cls, part, marks) {
     <div style="padding:0 28px 6px">
     ${part !== 'not' ? sec('✓ Finished', '#0A7A55', d.fin, true) : ''}${part !== 'fin' ? sec('Not finished yet', '#C0243C', d.not, false) : ''}</div>
     <div style="margin-top:30px;padding:24px 28px 26px;background:linear-gradient(150deg,#1B2A86,#24349E 55%,#3553D9);text-align:center;position:relative">
-      <div style="display:inline-flex;align-items:center;gap:16px;padding:14px 34px 14px 20px;border-radius:20px;background:#fff;border-left:8px solid #FFC21A;text-align:left">
-        <img src="${logo}" style="width:64px;height:auto">
-        <div><div style="font-family:'Display','Baloo 2',sans-serif;font-size:30px;line-height:1.1;color:#1B2A86">${sigName}</div>
-        <div style="font-size:15px;font-weight:700;color:#5B6490">Owner · Little Scholars</div></div></div>
+      <table style="margin:0 auto;border-collapse:separate;border-spacing:0;background:#fff;border-radius:20px;border-left:8px solid #FFC21A"><tr>
+        <td style="padding:14px 8px 14px 18px;vertical-align:middle">${logo ? `<img src="${logo}" width="64" height="61" style="display:block">` : ''}</td>
+        <td style="padding:14px 34px 14px 8px;vertical-align:middle;text-align:left"><div style="font-family:'Display','Baloo 2',sans-serif;font-size:30px;line-height:1.15;color:#1B2A86;white-space:nowrap">${sigName}</div>
+        <div style="font-size:15px;font-weight:700;color:#5B6490;white-space:nowrap">Owner · Little Scholars</div></td></tr></table>
 </div></div>`;
   const w = h('div', { style: { position: 'fixed', left: '-9999px', top: '0' }, html }); document.body.append(w);
   try {
