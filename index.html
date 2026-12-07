@@ -1133,6 +1133,27 @@ body.pk-sheet-on .pk{padding-bottom:62vh}
 .hv-s{width:auto!important;min-width:140px;margin:0!important;padding:10px 22px!important}
 
 .sc-big{margin:6px auto 4px;display:inline-flex;flex-direction:column;align-items:center;padding:10px 26px;border-radius:20px;background:#DDF5EA;color:#0A7A55}.sc-big b{font-size:34px;line-height:1.1}.sc-big small{font-weight:700;font-size:13px}
+
+/* class board: rings pick the skill */
+.skr-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 4px;overflow:visible}
+.skr-i{width:auto;min-width:0;background:none;border:0;padding:2px 0;color:inherit;font:inherit;cursor:default}
+.skr-i.tp{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.skr-i span{max-width:100%;white-space:normal;overflow:visible;font-size:11px;line-height:1.1;min-height:2.2em}
+.ringb{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.08);transition:background .2s var(--e-out,ease),box-shadow .2s var(--e-out,ease)}
+.ringb .rb{stroke:color-mix(in srgb,var(--c) 38%,transparent);stroke-width:7}.ringb .rf{stroke-width:7}
+.ringb b{inset:auto;left:50%;bottom:-6px;transform:translateX(-50%);display:block;font-size:11px;background:#fff;color:#17204D;border-radius:99px;padding:1px 7px;white-space:nowrap;line-height:1.3}
+.ringb .rico{position:absolute;inset:0;display:grid;place-items:center;color:var(--c)}
+.ringb .rico svg{width:24px;height:24px;transform:none;fill:none;stroke:currentColor}
+.skr-i.on .ringb{background:var(--c);box-shadow:0 0 0 3px #fff,0 6px 16px rgba(0,0,0,.3)}
+.skr-i.on .ringb .rico{color:#fff}.skr-i.on .ringb .rb{stroke:rgba(255,255,255,.35)}.skr-i.on .ringb .rf{stroke:#fff!important}
+.skr-i.on span{font-weight:800}
+.skr-i:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:14px}
+.skr-tip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 2px 2px;font-size:13px;font-weight:600;color:var(--muted,#5b6490)}
+.skr-tip b{background:var(--c);color:#fff;border-radius:99px;padding:4px 12px;font-weight:800}
+@media (prefers-reduced-motion:reduce){.ringb{transition:none}}
+.ringb{background:rgba(255,255,255,.93)}.ringb .rb{stroke:color-mix(in srgb,var(--c) 22%,#fff)}
+.skr-i.em{opacity:1}.skr-i .ringb{margin-bottom:6px}
+.skr-i.on .ringb .rb{stroke:rgba(255,255,255,.4)}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -2810,7 +2831,7 @@ function renderBoard() {
   const hero = h('div', { class: 'hero' }, h('h1', null, 'Class ' + (cl ? cl.name : '')), h('span', { class: 'meta' }, `${ids.length} students · ${present} present on ${fmtDay(S.date)}`));
   const wc = cats().filter(c => c.weekly && c.on !== false);
   if (wc.length) wc.forEach(c => { const n = S.wks[wk] && S.wks[wk].names && S.wks[wk].names[c.id]; hero.append(h('button', { class: 'wkskill', disabled: !admin, onclick: () => nameWeekly(c, wk), html: icon(c.icon) + `<span>${esc(c.name)} this week: <b>${esc(n || (admin ? 'tap to name it' : 'not set'))}</b></span>` })); });
-  bar.append(hero); if (ids.length) bar.append(skillRings(ids));
+  bar.append(hero); if (ids.length) bar.append(skillRings(ids, isAdmin() && S.mode === 'fast'));
   if (!isSchoolDay(S.date)) bar.append(h('div', { class: 'hint' }, 'This is not a school day in your settings, but you can still record.'));
   if (admin) {
     if (!catById(S.sel) || catById(S.sel).on === false) S.sel = (activeCats()[0] || {}).id;
@@ -2820,10 +2841,7 @@ function renderBoard() {
     const r1 = h('div', { class: 'row' }, modeSeg);
     bar.append(r1);
     if (S.mode === 'fast') {
-      const chips = h('div', { class: 'chips' });
-      activeCats().forEach(c => chips.append(h('button', { class: 'chip' + (S.sel === c.id ? ' on' : ''), style: S.sel === c.id ? { background: c.color } : {}, onclick: () => { S.sel = c.id; SND.tap(); renderBoard(); } },
-        h('span', { class: 'ci', style: { background: c.color }, html: icon(c.icon) }), catShort(c, wk))));
-      bar.append(chips);
+      if (sc) bar.append(h('div', { class: 'skr-tip', style: { '--c': sc.color } }, h('b', null, sc.name), h('span', null, 'Tap a ring above to change the skill, then tap students.')));
       const r2 = h('div', { class: 'row' });
       if (sc && sc.type === 'attendance') {
         r2.append(h('button', { class: 'btn good', onclick: markAllPresent }, 'Mark everyone present'), h('span', { class: 'hint' }, 'Then tap a student to change: present → absent → late.'));
@@ -3102,7 +3120,7 @@ function ringSVG(frac, col) {
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" class="rb"/><circle cx="50" cy="50" r="42" class="rf" pathLength="100" style="stroke:${col};stroke-dasharray:${(f * 100).toFixed(1)} 100"/></svg>`;
 }
 /* class board: one ring per skill */
-function skillRings(ids) {
+function skillRings(ids, pick) {
   const kind = S.rp === 'week' ? 'week' : 'day', days = periodDays(kind, S.date), A = skillAgg(ids, days), N = ids.length;
   const wrap = h('div', { class: 'skr' });
   wrap.append(h('div', { class: 'skr-h' }, h('b', null, kind === 'day' ? (S.date === today() ? 'Today' : fmtDay(S.date)) + ' at a glance' : 'This week at a glance'),
@@ -3116,7 +3134,11 @@ function skillRings(ids) {
     const empty = c.type === 'count' && kind === 'week' ? !a.pts && !a.days : !total;
     const txt = empty ? '–' : c.type === 'count' && kind === 'week' ? String(a.pts) : done + '/' + total;
     const frac = empty ? 0 : c.type === 'count' && kind === 'week' ? Math.min(1, a.who / Math.max(1, N * Math.max(1, days.length)) * 3) : done / total;
-    row.append(h('div', { class: 'skr-i' + (empty ? ' em' : ''), title: c.name }, h('div', { class: 'ringb', html: ringSVG(frac, '#fff') + '<b>' + esc(txt) + '</b>' }), h('span', null, (c.short || c.name).replace(/^Homework: /, 'HW ').split(/ & | and /)[0])));
+    const on = pick && S.sel === c.id, lbl = (c.short || c.name).replace(/^Homework: /, 'HW ').split(/ & | and /)[0];
+    const el = h(pick ? 'button' : 'div', { class: 'skr-i' + (empty ? ' em' : '') + (on ? ' on' : '') + (pick ? ' tp' : ''), title: c.name, style: { '--c': c.color } },
+      h('div', { class: 'ringb', html: ringSVG(frac, c.color) + '<i class="rico">' + icon(c.icon) + '</i><b>' + esc(txt) + '</b>' }), h('span', null, lbl));
+    if (pick) { el.setAttribute('aria-pressed', on ? 'true' : 'false'); el.setAttribute('aria-label', c.name + ', ' + txt); el.onclick = () => { S.sel = c.id; SND.tap(); renderBoard(); }; }
+    row.append(el);
   });
   wrap.append(row);
   return wrap;
