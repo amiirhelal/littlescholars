@@ -4372,16 +4372,19 @@ let _hs = null, _hsBusy = false;
 async function homeSync() {
   if (_hsBusy || !window.__sb || !isAdmin() || !Object.keys(S.students).length) return; _hsBusy = true;
   try {
-    const { data: rs, error } = await window.__sb.from('asg_res').select('id,code,sid,name,pts,created_at').eq('applied', false).not('sid', 'is', null);
+    const { data: rs, error } = await window.__sb.from('asg_res').select('id,code,sid,name,pts,score,created_at').eq('applied', false).not('sid', 'is', null);
     if (error || !rs || !rs.length) return;
-    const { data: as } = await window.__sb.from('asg').select('code,title,cat').in('code', [...new Set(rs.map(r => r.code))]);
+    const { data: as } = await window.__sb.from('asg').select('code,title,cat,roster').in('code', [...new Set(rs.map(r => r.code))]);
     const am = {}; (as || []).forEach(x => { am[x.code] = x; });
     const got = [];
     for (const r of rs) {
       const x = am[r.code]; if (!x) continue;
       const { data: cl } = await window.__sb.from('asg_res').update({ applied: true }).eq('id', r.id).eq('applied', false).select('id');
       if (!cl || !cl.length) continue;
-      if (S.students[r.sid] && r.pts > 0 && x.cat && catById(x.cat)) { quizAward({ [r.sid]: r.pts }, x.cat, iso(new Date(r.created_at)), 'Home quiz (' + x.title + ')'); got.push(r); }
+      /* a second try only adds what beats the best earlier try, so the student keeps the higher of the two */
+      const pr = ((x.roster || []).find(p => p.id === r.sid) || {}).hist || [], perS = r.score > 0 ? r.pts / r.score : 0;
+      const best = pr.reduce((m, h0) => Math.max(m, h0.p != null ? h0.p : Math.round((h0.s || 0) * perS)), 0), add = Math.max(0, (r.pts || 0) - best);
+      if (S.students[r.sid] && add > 0 && x.cat && catById(x.cat)) { quizAward({ [r.sid]: add }, x.cat, iso(new Date(r.created_at)), 'Home quiz (' + x.title + (pr.length ? ', ' + pgOrd(pr.length + 1) + ' try' : '') + ')'); got.push({ ...r, pts: add }); }
     }
     if (got.length) { toast(got.length === 1 ? `${got[0].name.split(' ')[0]} earned +${got[0].pts} at home` : `${got.length} students earned points from a home quiz`); SND.plus(); if (S.view === 'quiz') { const bx = $('#asgBox'); if (bx) loadAsg(bx); } }
   } catch (e) { console.error(e); } finally { _hsBusy = false; syncRosters(); }
@@ -4481,7 +4484,7 @@ const showStory = (paras, title) => showGuide({ story: paras, title });
 const pgOrd = n => n === 2 ? '2nd' : n === 3 ? '3rd' : n + 'th';
 const pgTries = (x, sid) => { const p = (x.roster || []).find(q => q.id === sid); return p && p.tries ? p.tries : 0; };
 async function grantRetry(x, v) {
-  const ros = (x.roster || []).map(p => p.id === v.sid ? { ...p, tries: (p.tries || 0) + 1, hist: [...(p.hist || []), { s: v.score, t: v.total, at: v.created_at }] } : p);
+  const ros = (x.roster || []).map(p => p.id === v.sid ? { ...p, tries: (p.tries || 0) + 1, hist: [...(p.hist || []), { s: v.score, t: v.total, p: v.pts || 0, at: v.created_at }] } : p);
   const u = await window.__sb.from('asg').update({ roster: ros }).eq('code', x.code); if (u.error) return false;
   const d = await window.__sb.from('asg_res').delete().eq('id', v.id); if (d.error) return false;
   x.roster = ros; return true;
