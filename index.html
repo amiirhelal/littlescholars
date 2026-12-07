@@ -1959,9 +1959,23 @@ const TOP={
  ha:(c,a)=>`<ellipse cx="100" cy="34" rx="32" ry="9" fill="none" stroke="#FFD23F" stroke-width="7"/><ellipse cx="100" cy="34" rx="32" ry="9" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>`,
  cr:(c,a)=>`<path d="M68 66Q64 22 100 8Q136 22 132 66Z" fill="${a}" ${st(a)}/><path d="M84 62Q82 34 100 20M116 62Q118 34 100 20" stroke="${dk(a,.25)}" stroke-width="3" fill="none"/>`,
  pl:(c,a)=>`<path d="M100 56L114 34L100 12L86 34Z M72 62L84 44L72 28L60 46Z M128 62L140 46L128 28L116 44Z" fill="${a}" ${st(a,2.5)}/>`,
+ hs:(c,a)=>`<path d="M44 88Q42 30 100 30Q158 30 156 88" fill="none" stroke="#2a2d4a" stroke-width="10" stroke-linecap="round"/><path d="M44 88Q42 30 100 30Q158 30 156 88" fill="none" stroke="${a}" stroke-width="3" stroke-linecap="round" opacity=".8"/><rect x="28" y="82" width="22" height="38" rx="10" fill="${a}" stroke="#2a2d4a" stroke-width="4"/><rect x="150" y="82" width="22" height="38" rx="10" fill="${a}" stroke="#2a2d4a" stroke-width="4"/><path d="M34 118Q36 138 66 138" fill="none" stroke="#2a2d4a" stroke-width="4" stroke-linecap="round"/><circle cx="68" cy="138" r="5" fill="#2a2d4a"/>`,
+ cs:(c,a)=>`<path d="M54 52L46 12L84 34Z M146 52L154 12L116 34Z" fill="${c}" ${st(c)}/><path d="M56 44L52 24L72 36Z M144 44L148 24L128 36Z" fill="${a}" opacity=".85"/>`+`<path d="M44 88Q42 30 100 30Q158 30 156 88" fill="none" stroke="#2a2d4a" stroke-width="10" stroke-linecap="round"/><rect x="28" y="82" width="22" height="38" rx="10" fill="${a}" stroke="#2a2d4a" stroke-width="4"/><rect x="150" y="82" width="22" height="38" rx="10" fill="${a}" stroke="#2a2d4a" stroke-width="4"/>`,
+ hd:(c,a)=>`<path d="M30 124Q22 34 100 30Q178 34 170 124Q154 68 100 66Q46 68 30 124Z" fill="${dk(c,.28)}" ${st(c)}/><path d="M80 132L78 168M120 132L122 168" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`,
+ pc:(c,a)=>`<path d="M62 68V26H76V42H90V18H110V42H124V26H138V68Z" fill="#FFC21A" stroke="#B87400" stroke-width="3" stroke-linejoin="round"/><rect x="66" y="52" width="12" height="10" fill="#FF4D6D"/><rect x="94" y="52" width="12" height="10" fill="#31E3FF"/><rect x="122" y="52" width="12" height="10" fill="#7BE04A"/>`,
+ hm:(c,a)=>`<path d="M42 100Q40 24 100 22Q160 24 158 100Z" fill="${a}" ${st(a)}/><path d="M90 22H110V100H90Z" fill="${c}" opacity=".9"/><path d="M52 62Q70 44 100 44" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5"/>`,
+ sk:(c,a)=>`<path d="M48 90L34 42L66 64L70 24L92 58L106 14L120 58L142 26L140 66L168 44L152 90Z" fill="${a}" ${st(a)}/>`,
+ mh:(c,a)=>`<path d="M84 70L78 22L98 6L102 6L122 22L116 70Z" fill="${a}" ${st(a)}/><path d="M100 14V62" stroke="${lt(a,.5)}" stroke-width="3" opacity=".7"/>`,
+ bc:(c,a)=>`<path d="M48 90Q50 32 100 30Q150 32 152 90Z" fill="${a}" ${st(a)}/><path d="M150 82Q178 82 184 92Q166 96 150 94Z" fill="${dk(a,.2)}" ${st(a)}/><circle cx="100" cy="30" r="5" fill="${lt(a,.5)}"/>`,
+ kn:(c,a)=>`<path d="M46 98Q44 28 100 26Q156 28 154 98Z" fill="#9CA6BD" ${st('#9CA6BD')}/><path d="M60 46Q100 34 140 46" stroke="#fff" stroke-width="5" fill="none" opacity=".45" stroke-linecap="round"/><path d="M98 26Q80 -6 118 -10Q116 12 108 26Z" fill="${a}" ${st(a)}/>`,
+ mn:(c,a)=>`<path d="M48 90Q50 32 100 30Q150 32 152 90Z" fill="#FFC21A" stroke="#B87400" stroke-width="3" stroke-linejoin="round"/><rect x="42" y="84" width="116" height="10" rx="5" fill="#E0A100" stroke="#B87400" stroke-width="3"/><circle cx="100" cy="56" r="13" fill="#FFF7C2" stroke="#B87400" stroke-width="3"/><circle cx="97" cy="53" r="4" fill="#fff"/>`,
+ ax:(c,a)=>{const s=`<path d="M46 92Q10 80 6 56M46 104Q6 100 0 80M48 116Q12 124 4 106" stroke="${a}" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="6" cy="56" r="6" fill="${lt(a,.3)}"/><circle cx="0" cy="80" r="6" fill="${lt(a,.3)}"/><circle cx="4" cy="106" r="6" fill="${lt(a,.3)}"/>`;return s+mir(s)},
+ fg:(c,a)=>{const s=`<circle cx="62" cy="60" r="24" fill="${c}" ${st(c)}/>`;return s+mir(s)},
+ sw:(c,a)=>`<path d="M112 72L126 4" stroke="${a}" stroke-width="10" stroke-linecap="round"/><path d="M112 72L126 4" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>`,
+ fw:(c,a)=>`<g fill="${a}" ${st(a,2.5)}><circle cx="100" cy="14" r="11"/><circle cx="114" cy="26" r="11"/><circle cx="108" cy="44" r="11"/><circle cx="92" cy="44" r="11"/><circle cx="86" cy="26" r="11"/></g><circle cx="100" cy="30" r="9" fill="#FFD23F" stroke="#B87400" stroke-width="2.5"/>`,
  uh:(c,a)=>`<path d="M100 60L88 8Q100 -6 112 8Z" fill="#FFE27A" ${st('#E0A100')}/><path d="M92 40L108 34M94 26L106 20" stroke="#E0A100" stroke-width="2.5"/>`+`<path d="M52 76L46 42L80 60Z" fill="${c}" ${st(c)}/>`+mir(`<path d="M52 76L46 42L80 60Z" fill="${c}" ${st(c)}/>`)
 };
-const NOHAT=new Set(['hn','al','at','fc','ha','cr','sp','pl','uh','wg','bu']);
+const NOHAT=new Set(['hs','cs','hd','pc','hm','sk','mh','bc','kn','mn','fw','hn','al','at','fc','ha','cr','sp','pl','uh','wg','bu']);
 const star=(x,y,r,f)=>{let p='';for(let i=0;i<10;i++){const R=i%2?r*.45:r,t=-Math.PI/2+i*Math.PI/5;p+=(i?'L':'M')+(x+Math.cos(t)*R).toFixed(1)+' '+(y+Math.sin(t)*R).toFixed(1)}return `<path d="${p}Z" fill="${f}" stroke="${dk(f,.3)}" stroke-width="2" stroke-linejoin="round"/>`};
 const eyeR=(x,y,r=10)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/><circle cx="${x-r*.32}" cy="${y-r*.34}" r="${r*.38}" fill="#fff"/><circle cx="${x+r*.35}" cy="${y+r*.35}" r="${r*.18}" fill="#fff" opacity=".9"/>`;
 const eyeW=(x,y,r=13)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="2.4"/><circle cx="${x+1}" cy="${y+1}" r="${r*.55}" fill="${INK}"/><circle cx="${x-1}" cy="${y-1.5}" r="${r*.2}" fill="#fff"/>`;
@@ -1974,6 +1988,8 @@ const EYES={
  sl:(y,c)=>[74,126].map(x=>`<circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="${INK}" stroke-width="2.4"/><circle cx="${x}" cy="${y+3}" r="6.5" fill="${INK}"/><path d="M${x-13} ${y}A13 13 0 0 1 ${x+13} ${y}Z" fill="${c}" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>`).join(''),
  st:(y)=>star(74,y,14,'#FFD23F')+star(126,y,14,'#FFD23F'),
  hp:(y)=>[74,126].map(x=>`<path d="M${x-11} ${y+5}Q${x} ${y-12} ${x+11} ${y+5}" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`).join(''),
+ px:(y)=>[74,126].map(x=>`<rect x="${x-11}" y="${y-11}" width="22" height="22" fill="#fff" stroke="${INK}" stroke-width="3"/><rect x="${x-5}" y="${y-5}" width="11" height="11" fill="${INK}"/><rect x="${x-5}" y="${y-5}" width="4" height="4" fill="#fff"/>`).join(''),
+ gl:(y,c,a)=>eyeR(74,y,8)+eyeR(126,y,8)+`<circle cx="74" cy="${y}" r="19" fill="#fff" fill-opacity=".25" stroke="${INK}" stroke-width="4"/><circle cx="126" cy="${y}" r="19" fill="#fff" fill-opacity=".25" stroke="${INK}" stroke-width="4"/><path d="M93 ${y}H107" stroke="${INK}" stroke-width="4"/>`,
  cy:(y,c,a)=>`<rect x="46" y="${y-15}" width="108" height="30" rx="15" fill="#13152b" stroke="${dk(c,.4)}" stroke-width="3"/><rect x="58" y="${y-8}" width="30" height="16" rx="8" fill="${a}"/><rect x="112" y="${y-8}" width="30" height="16" rx="8" fill="${a}"/><rect x="62" y="${y-6}" width="14" height="4" rx="2" fill="#fff" opacity=".75"/><rect x="116" y="${y-6}" width="14" height="4" rx="2" fill="#fff" opacity=".75"/>`
 };
 const MOUTH={
@@ -1983,7 +1999,7 @@ const MOUTH={
  oo:(y)=>`<ellipse cx="100" cy="${y+6}" rx="8" ry="10" fill="#8a1f3d" stroke="${INK}" stroke-width="3"/>`,
  ct:(y)=>`<path d="M86 ${y}Q93 ${y+9} 100 ${y}Q107 ${y+9} 114 ${y}" fill="none" stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>`,
  fl:(y)=>`<rect x="78" y="${y-6}" width="44" height="18" rx="6" fill="#13152b" stroke="${INK}" stroke-width="2"/><path d="M88 ${y-4}V${y+10}M100 ${y-4}V${y+10}M112 ${y-4}V${y+10}" stroke="#7a7f9e" stroke-width="2.5"/>`,
- tg:(y)=>`<path d="M86 ${y}Q100 ${y+14} 114 ${y}" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/><path d="M96 ${y+8}Q100 ${y+24} 108 ${y+9}Z" fill="#ff7a93" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`,
+ tg:(y)=>`<path d="M86 ${y}Q100 ${y+14} 114 ${y}" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/><path d="M96 ${y+8}Q100 ${y+24} 108 ${y+9}Z" fill="#ff7a93" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`, pm:(y)=>`<path d="M84 ${y}V${y+6}H90V${y+11}H110V${y+6}H116V${y}" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linejoin="miter"/>`,
  no:()=>''
 };
 function pattern(p,c,a,B,id){
@@ -2001,18 +2017,27 @@ function pattern(p,c,a,B,id){
   case 'pn':return `<g clip-path="url(#${id})" fill="none" stroke="${dk(c,.45)}" stroke-width="3" opacity=".7"><path d="M40 ${B.eye+24}H160M100 ${B.eye+24}V196M60 150H140"/><circle cx="58" cy="${B.top+16}" r="3.4" fill="${dk(c,.45)}" stroke="none"/><circle cx="142" cy="${B.top+16}" r="3.4" fill="${dk(c,.45)}" stroke="none"/></g>`;
   case 'fc':return `<g clip-path="url(#${id})"><path d="M100 44L158 98L100 124Z" fill="#fff" opacity=".22"/><path d="M100 44L42 98L100 124Z" fill="#000" opacity=".08"/><path d="M100 124L138 186H62Z" fill="#fff" opacity=".14"/><path d="M100 44V186M42 98L100 124L158 98M62 186L100 124L138 186" fill="none" stroke="#fff" stroke-width="2.4" opacity=".55"/></g>`;
   case 'fr':return `<g fill="${dk(c,.4)}" opacity=".5"><circle cx="60" cy="${B.eye+14}" r="2.6"/><circle cx="68" cy="${B.eye+20}" r="2.6"/><circle cx="54" cy="${B.eye+22}" r="2.6"/><circle cx="140" cy="${B.eye+14}" r="2.6"/><circle cx="132" cy="${B.eye+20}" r="2.6"/><circle cx="146" cy="${B.eye+22}" r="2.6"/></g>`;
+  case 'gc':return `<g transform="translate(100 ${b[1]})"><path d="M-28 -10Q-32 10 -19 13Q-10 13 -8 4H8Q10 13 19 13Q32 10 28 -10Q22 -15 0 -15Q-22 -15 -28 -10Z" fill="#2a2d4a" stroke="#13152b" stroke-width="2.5" stroke-linejoin="round"/><path d="M-18 -5v9M-22.5 -0.5h9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="-5" r="3.4" fill="${a}"/><circle cx="21" cy="1" r="3.4" fill="#fff"/></g>`;
+  case 'px':return `<g transform="translate(100 ${b[1]-4})" fill="${a}" stroke="${dk(a,.4)}" stroke-width="1.5"><rect x="-17" y="-14" width="10" height="10"/><rect x="7" y="-14" width="10" height="10"/><rect x="-24" y="-4" width="48" height="10"/><rect x="-17" y="6" width="34" height="10"/><rect x="-7" y="16" width="14" height="8"/></g>`;
+  case 'jr':{let n=0;for(const ch of CURN)n+=ch.charCodeAt(0);n=n%88+2;return `<g clip-path="url(#${id})"><path d="M30 ${b[1]-24}H170V${b[1]+20}H30Z" fill="${a}" opacity=".92"/><path d="M30 ${b[1]-24}H170" stroke="#fff" stroke-width="3" opacity=".8"/><text x="100" y="${b[1]+8}" text-anchor="middle" font-family="Display,sans-serif" font-size="30" fill="#fff" stroke="${dk(a,.45)}" stroke-width="1.6" paint-order="stroke">${n}</text></g>`}
+  case 'hb':return `<g clip-path="url(#${id})"><rect x="30" y="${B.top+14}" width="140" height="17" fill="${a}"/><path d="M30 ${B.top+14}H170M30 ${B.top+31}H170" stroke="${dk(a,.35)}" stroke-width="2"/></g><path d="M150 ${B.top+22}L184 ${B.top+8}L178 ${B.top+28}L186 ${B.top+40}L152 ${B.top+30}Z" fill="${a}" stroke="${dk(a,.35)}" stroke-width="2.5" stroke-linejoin="round"/><rect x="${100-12}" y="${B.top+12}" width="24" height="21" rx="4" fill="${lt(a,.3)}" stroke="${dk(a,.35)}" stroke-width="2.5"/>`;
+  case 'dn':return `<g clip-path="url(#${id})"><path d="M20 ${B.top-6}H180V${B.eye+4}Q168 ${B.eye+26} 154 ${B.eye+6}Q142 ${B.eye+30} 126 ${B.eye+8}Q112 ${B.eye+22} 100 ${B.eye+6}Q86 ${B.eye+28} 72 ${B.eye+6}Q58 ${B.eye+24} 46 ${B.eye+6}Q34 ${B.eye+20} 20 ${B.eye+4}Z" fill="${a}"/><g stroke-width="5" stroke-linecap="round"><path d="M60 ${B.top+12}l6 -3" stroke="#fff"/><path d="M84 ${B.top+24}l6 3" stroke="#31E3FF"/><path d="M118 ${B.top+14}l6 -2" stroke="#FFD23F"/><path d="M142 ${B.top+28}l5 4" stroke="#7BE04A"/><path d="M72 ${B.top+34}l-5 3" stroke="#FFD23F"/><path d="M126 ${B.top+40}l-6 -3" stroke="#fff"/></g></g>`;
+  case 'sl':return `<g clip-path="url(#${id})"><path d="M20 ${B.top-6}H180V${B.top+38}Q168 ${B.top+60} 156 ${B.top+40}Q146 ${B.top+34} 130 ${B.top+44}Q118 ${B.top+66} 104 ${B.top+42}Q86 ${B.top+30} 72 ${B.top+46}Q58 ${B.top+62} 46 ${B.top+40}Q32 ${B.top+34} 20 ${B.top+40}Z" fill="${a}"/><ellipse cx="72" cy="${B.top+14}" rx="14" ry="6" fill="#fff" opacity=".45"/></g>`;
+  case 'ic':return `<g clip-path="url(#${id})"><path d="M20 ${B.top-6}H180V${B.eye-8}Q168 ${B.eye+14} 154 ${B.eye-6}Q142 ${B.eye+18} 126 ${B.eye-6}Q112 ${B.eye+10} 100 ${B.eye-8}Q86 ${B.eye+16} 72 ${B.eye-6}Q58 ${B.eye+12} 46 ${B.eye-6}Q34 ${B.eye+8} 20 ${B.eye-8}Z" fill="${a}"/></g><circle cx="100" cy="${B.top+2}" r="9" fill="#E0334A" stroke="#8a1f3d" stroke-width="2.5"/>`;
+  case 'bb':return `<g clip-path="url(#${id})" fill="#3b2a2a"><circle cx="62" cy="182" r="8"/><circle cx="82" cy="170" r="8"/><circle cx="104" cy="184" r="8"/><circle cx="126" cy="172" r="8"/><circle cx="144" cy="184" r="8"/><circle cx="116" cy="160" r="7"/><circle cx="90" cy="186" r="7"/></g><g clip-path="url(#${id})" fill="#fff" opacity=".5"><circle cx="59" cy="179" r="2.2"/><circle cx="79" cy="167" r="2.2"/><circle cx="123" cy="169" r="2.2"/></g>`;
+  case 'pp':return `<g clip-path="url(#${id})"><circle cx="86" cy="${B.eye+40}" r="10" fill="#D8412F" stroke="#8a2418" stroke-width="2.5"/><circle cx="116" cy="${B.eye+58}" r="10" fill="#D8412F" stroke="#8a2418" stroke-width="2.5"/><circle cx="96" cy="${B.eye+74}" r="9" fill="#D8412F" stroke="#8a2418" stroke-width="2.5"/><circle cx="130" cy="${B.eye+36}" r="8" fill="#D8412F" stroke="#8a2418" stroke-width="2.5"/></g>`;
   default:return '';
  }
 }
-let PALINK='#1c1d33';
+let PALINK='#1c1d33',CURN='';
 function make(row){
  const [name,cat,bk,tp,ey,mo,pt,pl,ex]=row.split('|');
- const [c,a]=PAL[pl]||pl.split(',');const B=BODY[bk];
+ const [p1,p2]=pl.split(','),pb=PAL[p1]||[p1,p1],c=pb[0],a=p2||pb[1];const B=BODY[bk];
  const anc={top:B.top,eye:B.eye,mouth:B.mouth,hw:Math.min(B.hw,58),ay:150,aw:B.hw+4,er:9};
  if(NOHAT.has(tp))anc.nh=1;
  if(ey==='cy'){anc.nf=1}
  const svg=()=>{
-  const [df,u]=G(c),id='k'+(gid++),[df2,u2]=G(lt(c,.35));
+  CURN=name;const [df,u]=G(c),id='k'+(gid++),[df2,u2]=G(lt(c,.35));
   const ey_=EYES[ey](B.eye,c,a),mouthY=B.mouth;
   let s=`<defs>${df}${df2}<clipPath id="${id}"><path d="${B.d}"/></clipPath></defs><ellipse cx="100" cy="196" rx="54" ry="8" fill="#000" opacity=".13"/>`;
   s+=`<g transform="translate(0 ${B.top-54})">${TOP[tp](c,a)}</g>`;
@@ -2194,9 +2219,68 @@ Chomper|Monsters|bl|pl|an|fg|bl|magenta
 Spooky|Monsters|eg|no|wd|oo|bl|pearl
 Fangster|Monsters|bl|ct|an|fg|bl|coal
 Bugsy|Monsters|eg|at|tr|sm|sp|olive
+Pixel Builder|Gamers|bx|mn|px|pm|px|lemon
+Block Miner|Gamers|bx|mn|px|pm|pn|rust
+Cyber Ninja|Gamers|bl|no|an|no|hb|ink,#FF3D6E
+Night Ninja|Gamers|bl|no|an|no|hb|coal,#31E3FF
+Streamer|Gamers|bl|hs|wd|sm|gc|royal
+Headset Hero|Gamers|bl|hs|rd|sm|bl|cobalt
+Pro Gamer|Gamers|bx|cs|cy|no|gc|magenta
+Hacker|Gamers|bl|hd|cy|no|px|coal
+Hoodie Hero|Gamers|bl|hd|rd|sm|bl|plum
+Speedrunner|Gamers|bl|sk|an|sm|bo|sky,#FFD23F
+Dungeon Knight|Gamers|bx|kn|rd|sm|pn|steel,#E0334A
+Boss Bot|Gamers|bx|at|cy|no|gc|steel
+Retro Bot|Gamers|bx|at|px|pm|px|neon
+Lucky Slime|Gamers|cl|no|rd|sm|sl|lime,#B6F23C
+Pixel Slime|Gamers|bl|no|px|pm|sl|mint,#8EF7DC
+Loot Goblin|Gamers|bl|el|an|fg|bl|gold
+Quest Hero|Gamers|bl|sk|an|sm|sr|ember,#7A3E9D
+Pixel Prince|Gamers|bx|pc|px|pm|px|royal
+Pixel Princess|Gamers|bx|pc|px|pm|hr|bubble
+Glitch|Gamers|bx|no|px|pm|pn|neon
+Arcade Kid|Gamers|bl|bc|gl|sm|gc|sunset,#31E3FF
+Goal Striker|Sports|bl|sk|an|sm|jr|green,#E23B3B
+Goalie|Sports|bl|bc|wd|sm|jr|yellow,#2F6BEA
+Dribbler|Sports|bl|mh|an|sm|jr|ember,#2A5BD7
+Slam Dunk|Sports|bn|mh|rd|sm|jr|royal,#FFC21A
+Race Driver|Sports|bl|hm|cy|no|bo|red,#E23B3B
+Speedster|Sports|bl|hm|rd|sm|bo|sun,#2F6BEA
+Skater|Sports|bl|bc|an|sm|st|teal,#FF7A1A
+Swimmer|Sports|dr|no|cy|sm|bl|ocean
+Trophy Champion|Sports|bl|pc|st|sm|jr|gold,#E23B3B
+Cyclist|Sports|bl|hm|gl|sm|bo|lime,#2F6BEA
+DJ Beat|Trendy|bl|hs|cy|sm|bl|magenta
+Cyber Kitty|Trendy|bl|cs|cy|no|bl|neon
+Neon Fox|Trendy|bl|ct|an|fg|bl|neon,#FF3DCB|mz
+Hoverboarder|Trendy|bl|bc|rd|sm|bo|cobalt,#FF3DCB
+Drone Pilot|Trendy|bl|hs|cy|no|gr|steel
+Glow Star|Trendy|bl|no|st|sm|sr|night,#7DF0FF
+Holo Kid|Trendy|bl|sk|wd|sm|fc|ice,#B58CFF
+Lightning|Trendy|bl|sk|an|sm|bo|storm,#FFE14D
+Anime Hero|Trendy|bl|sk|wd|sm|sr|sunset,#31E3FF
+Rock Star|Trendy|bl|mh|gl|fg|bl|magenta,#FF3D6E
+Donut|Foodies|bl|no|rd|sm|dn|bubble,#FF8AD8
+Choco Donut|Foodies|bl|no|rd|sm|dn|cocoa,#6B3A22
+Boba Buddy|Foodies|bn|sw|rd|sm|bb|sand,#FF7EB6
+Pizza Pal|Foodies|gm|no|rd|sm|pp|gold
+Ice Cream|Foodies|dr|no|rd|sm|ic|bubble,#FF8AD8
+Mint Cream|Foodies|dr|no|rd|sm|ic|mint,#8EF7DC
+Cactus Pal|Foodies|bn|fw|rd|sm|sp|jade,#FF7EB6
+Axolotl|Cool Pets|bl|ax|rd|sm|bl|bubble,#FF4D9A|mz
+Capybara|Cool Pets|bx|no|sl|sm|bl|cocoa,#E8B26B|mz
+Frog Prince|Cool Pets|bl|fg|wd|sm|bl|leaf,#C6F068
+Panda Pal|Cool Pets|bl|rd|rd|sm|mk|white,#1c1d33|mz
+Red Panda|Cool Pets|bl|ct|rd|sm|bl|rust|mz
+Sleepy Sloth|Cool Pets|bl|rd|sl|sm|mk|sand,#8B5E34|mz
+River Otter|Cool Pets|bl|rd|rd|sm|bl|cocoa|mz
+Shiba|Cool Pets|bl|ct|rd|sm|bl|sunset|mz
+Hamster|Cool Pets|bl|rd|rd|sm|bl|sand|mz
+Narwhal|Cool Pets|dr|uh|rd|sm|bl|sky
+Duckling|Cool Pets|eg|no|rd|sm|bl|yellow|bk
 `.trim().split('\n');
 ROWS.forEach(make);
-CHARS.cats=['Animals','Heroes','Robots','Elements','Fantasy','Space','Monsters'];
+CHARS.cats=['Animals','Heroes','Robots','Elements','Fantasy','Space','Monsters','Gamers','Sports','Trendy','Foodies','Cool Pets'];
 })();
 
 /* ===== Monster avatar generator (original characters, procedural SVG) ===== */
