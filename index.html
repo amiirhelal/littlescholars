@@ -4704,6 +4704,14 @@ async function loadHtmlAsg(box) {
     let nOpen = 0, nSub = 0, total = 0;
     if (isC) { total = ros.length; ros.forEach(p => { const rr = rs.find(v => v.sid === p.id), op = os.find(v => v.sid === p.id); if (rr) nSub++; if (rr || op) nOpen++; det.append(rowOf(p.name + (new Set(ros.map(q => q.cls)).size > 1 ? ' (' + p.cls + ')' : ''), p.id, op, rr)); }); }
     else { const names = [...new Set([...os.map(v => v.name), ...rs.map(v => v.name)].map(n => n.toLowerCase()))]; names.forEach(n => { const rr = rs.find(v => v.name.toLowerCase() === n), op = os.find(v => v.name.toLowerCase() === n); if (rr) nSub++; nOpen++; det.append(rowOf((rr || op).name, null, op, rr)); }); if (!names.length) det.append(h('div', { class: 'hint' }, 'Nobody has opened it yet.')); }
+    /* finished list, always visible: avatar, name, time, score pill (same look as quiz results) */
+    const fin = h('div', { class: 'pg-sec ok hf-fin' + (rs.length ? '' : ' hide'), style: { marginTop: '12px', marginBottom: '0' } },
+      h('div', { class: 'pg-sh' }, h('b', null, '✓ Finished'), h('span', null, rs.length)));
+    const finRows = isC ? ros.map(p => ({ nm: p.name + (new Set(ros.map(q => q.cls)).size > 1 ? ' (' + p.cls + ')' : ''), p, rr: rs.find(v => v.sid === p.id) })).filter(e => e.rr) : rs.map(v => ({ nm: v.name, p: null, rr: v }));
+    finRows.sort((a, b) => (b.rr.total > 0 ? b.rr.score / b.rr.total : -1) - (a.rr.total > 0 ? a.rr.score / a.rr.total : -1));
+    finRows.forEach(e => fin.append(h('div', { class: 'pg-row' }, h('span', { class: 'pg-av', html: e.p ? pgAv(e.p) : '' }), h('span', { class: 'pg-nm' }, e.nm, h('small', null, new Date(e.rr.created_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))),
+      e.rr.total > 0 ? h('span', { class: 'pill ' + (e.rr.score / e.rr.total >= .5 ? 'ok' : 'warn') }, e.rr.score + '/' + e.rr.total) : null,
+      isC ? h('button', { class: 'btn sm', title: 'Let this student do it again', onclick: async () => { if (await ask('Let ' + e.nm + ' do it again?', 'His submission is removed so he can open the link and submit again.', 'Allow again', true)) { await window.__sb.from('asg_res').delete().eq('id', e.rr.id); loadHtmlAsg(box); } } }, 'Retry') : null)));
     const who = isC ? (x.classes && x.classes.length > 1 ? 'Classes ' + x.classes.join(' + ') : 'Class ' + (x.classes || [])[0]) + ' · ' + nOpen + ' opened · ' + nSub + ' of ' + total + ' submitted' : (x.student ? 'For ' + x.student + ' · ' : '') + nOpen + ' opened · ' + nSub + ' submitted';
     box.append(h('div', { class: 'card' }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('div', null, h('h3', { style: { fontSize: '20px' } }, x.title), h('div', { class: 'hint' }, who + (x.closed ? ' · closed' : ''))),
       h('div', { class: 'row' },
@@ -4711,7 +4719,7 @@ async function loadHtmlAsg(box) {
         h('button', { class: 'btn sm', onclick: () => det.classList.toggle('hide') }, 'Details'),
         h('button', { class: 'btn sm', onclick: () => copyText(link) }, 'Copy link'),
         h('button', { class: 'btn sm', onclick: async () => { await window.__sb.from('asg').update({ closed: !x.closed }).eq('code', x.code); loadHtmlAsg(box); } }, x.closed ? 'Open again' : 'Close'),
-        h('button', { class: 'btn sm bad', onclick: async () => { if (await ask('Delete this link?', 'The link stops working and its results are deleted.', 'Delete', true)) { await window.__sb.from('asg').delete().eq('code', x.code); await window.__sb.from('asg_open').delete().eq('code', x.code); loadHtmlAsg(box); } } }, 'Delete'))), det));
+        h('button', { class: 'btn sm bad', onclick: async () => { if (await ask('Delete this link?', 'The link stops working and its results are deleted.', 'Delete', true)) { await window.__sb.from('asg').delete().eq('code', x.code); await window.__sb.from('asg_open').delete().eq('code', x.code); loadHtmlAsg(box); } } }, 'Delete'))), fin, det));
   });
 }
 
