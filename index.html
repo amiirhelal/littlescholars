@@ -1259,6 +1259,8 @@ body[data-view=board].rail #bar>*{flex-shrink:0}
 .pg-opt .seg.sm{flex-wrap:wrap;background:rgba(27,42,134,.1)}.pg-opt .seg.sm button{color:var(--brand)}.pg-opt .seg.sm button.on{background:#fff}
 
 #grid.fit{gap:12px}#grid.fit .avw{width:var(--avw);height:calc(var(--avw)*1.045)}#grid.fit .stu{padding:10px 6px}#grid.fit .badge{min-width:30px;height:30px;font-size:15px}
+
+.hv-top .spw .spwa{width:46px;height:46px}.hv-top .spw{padding:3px 12px 3px 5px}.hv-top .spw .spwn{font-size:22px}.sc-pts{font-family:"Display",sans-serif;font-size:20px;color:#1F9D55;margin:8px 0}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -4475,7 +4477,7 @@ async function homeSync() {
   try {
     const { data: rs, error } = await window.__sb.from('asg_res').select('id,code,sid,name,pts,score,created_at').eq('applied', false).not('sid', 'is', null);
     if (error || !rs || !rs.length) return;
-    const { data: as } = await window.__sb.from('asg').select('code,title,cat,roster').in('code', [...new Set(rs.map(r => r.code))]);
+    const { data: as } = await window.__sb.from('asg').select('code,title,cat,roster,hcat:quiz->>hcat').in('code', [...new Set(rs.map(r => r.code))]);
     const am = {}; (as || []).forEach(x => { am[x.code] = x; });
     const got = [];
     for (const r of rs) {
@@ -4485,7 +4487,8 @@ async function homeSync() {
       /* a second try only adds what beats the best earlier try, so the student keeps the higher of the two */
       const pr = ((x.roster || []).find(p => p.id === r.sid) || {}).hist || [], perS = r.score > 0 ? r.pts / r.score : 0;
       const best = pr.reduce((m, h0) => Math.max(m, h0.p != null ? h0.p : Math.round((h0.s || 0) * perS)), 0), add = Math.max(0, (r.pts || 0) - best);
-      if (S.students[r.sid] && add > 0 && x.cat && catById(x.cat)) { quizAward({ [r.sid]: add }, x.cat, iso(new Date(r.created_at)), 'Home quiz (' + x.title + (pr.length ? ', ' + pgOrd(pr.length + 1) + ' try' : '') + ')'); got.push({ ...r, pts: add }); }
+      const ac = x.cat === 'html' ? x.hcat : x.cat;
+      if (S.students[r.sid] && add > 0 && ac && catById(ac)) { quizAward({ [r.sid]: add }, ac, iso(new Date(r.created_at)), 'Home quiz (' + x.title + (pr.length ? ', ' + pgOrd(pr.length + 1) + ' try' : '') + ')'); got.push({ ...r, pts: add }); }
     }
     if (got.length) { toast(got.length === 1 ? `${got[0].name.split(' ')[0]} earned +${got[0].pts} at home` : `${got.length} students earned points from a home quiz`); SND.plus(); if (S.view === 'quiz') { const bx = $('#asgBox'); if (bx) loadAsg(bx); } }
   } catch (e) { console.error(e); } finally { _hsBusy = false; syncRosters(); }
@@ -4758,8 +4761,8 @@ function hfAssign(id) {
     if (isClass && !roster.length) return toast('There are no students in that class yet');
     b.disabled = true; b.textContent = 'Creating…'; const src = await hfSrc(id); if (!src) { b.disabled = false; b.textContent = 'Create link'; return toast('Could not read the file'); }
     const code = asgCode(), nm = who.value.trim();
-    const row = { code, title: f.title, student: isClass ? '' : nm, cat: 'html', quiz: { q: [], secs: 0, html: src, hmin: st.min, hreq: st.req }, reveal: false };
-    if (isClass) Object.assign(row, { kind: 'class', pts: 0, classes: ids, roster });
+    const row = { code, title: f.title, student: isClass ? '' : nm, cat: 'html', quiz: { q: [], secs: 0, html: src, hmin: st.min, hreq: st.req, hcat: ((S.cfg.cats || []).find(c => c.id === 'participation' && c.on !== false) || (S.cfg.cats || []).find(c => c.on !== false && c.type !== 'check' && c.type !== 'attendance') || {}).id || '' }, reveal: false };
+    if (isClass) Object.assign(row, { kind: 'class', pts: 1, classes: ids, roster });
     const { error } = await window.__sb.from('asg').insert(row);
     if (error) { toast('Could not create the link: ' + error.message); b.disabled = false; b.textContent = 'Create link'; return; }
     const link = asgLink(code), lbl = isClass ? (ids.length > 1 ? 'everyone' : 'class ' + ids[0]) : nm;
@@ -4771,7 +4774,7 @@ function hfAssign(id) {
 }
 async function loadHtmlAsg(box) {
   box.innerHTML = ''; box.append(h('h2', { class: 'qz-h2' }, 'Shared pages'), h('div', { class: 'hint' }, 'Loading…'));
-  const [a, r, o] = await Promise.all([window.__sb.from('asg').select('code,title,student,closed,created_at,kind,classes,roster,cat,pts').eq('cat', 'html').order('created_at', { ascending: false }), window.__sb.from('asg_res').select('id,code,name,score,total,created_at,sid,detail').order('created_at', { ascending: false }), window.__sb.from('asg_open').select('code,k,sid,name,first_at,last_at,secs,scroll,clicks,filled,total')]);
+  const [a, r, o] = await Promise.all([window.__sb.from('asg').select('code,title,student,closed,created_at,kind,classes,roster,cat,pts').eq('cat', 'html').order('created_at', { ascending: false }), window.__sb.from('asg_res').select('id,code,name,score,total,pts,created_at,sid,detail').order('created_at', { ascending: false }), window.__sb.from('asg_open').select('code,k,sid,name,first_at,last_at,secs,scroll,clicks,filled,total')]);
   box.innerHTML = ''; box.append(h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('h2', { class: 'qz-h2' }, 'Shared pages'), h('button', { class: 'btn sm', onclick: () => loadHtmlAsg(box) }, 'Refresh')));
   if (a.error || r.error || o.error) { box.append(h('div', { class: 'card' }, 'Could not load: ' + ((a.error || r.error || o.error).message))); return; }
   if (!a.data.length) { box.append(h('div', { class: 'card' }, h('p', { style: { margin: 0 } }, 'Nothing shared yet. Press “Share” on a file.'))); return; }
@@ -4782,7 +4785,7 @@ async function loadHtmlAsg(box) {
       return h('div', { class: 'li' }, h('b', { class: 'grow' }, name), h('span', { class: 'pill ' + (rr ? 'ok' : op ? 'warn' : '') }, st),
         op || rr ? h('span', { class: 'hint' }, hfMin(d.secs) + ' min · read ' + (d.scroll || 0) + '%' + (rr && rr.total > 0 ? ' · score ' + rr.score + '/' + rr.total : '') + (d.total ? ' · answers ' + Math.min(d.filled || 0, d.total) + '/' + d.total : '') + ' · ' + (d.clicks || 0) + ' taps') : null,
         h('span', { class: 'hint' }, rr ? hfAgo(rr.created_at) : op ? hfAgo(op.last_at) : ''),
-        isC && rr ? h('button', { class: 'btn sm', title: 'Let this student do it again', onclick: async e => { e.stopPropagation(); if (await ask('Let ' + name + ' do it again?', 'His submission is removed so he can open the link and submit again.', 'Allow again', true)) { await window.__sb.from('asg_res').delete().eq('id', rr.id); loadHtmlAsg(box); } } }, 'Retry') : null);
+        isC && rr ? h('button', { class: 'btn sm', title: 'Let this student do it again', onclick: async e => { e.stopPropagation(); if (await ask('Let ' + name + ' do it again?', 'His submission is removed so he can open the link and submit again.', 'Allow again', true)) { await grantRetry(x, rr); loadHtmlAsg(box); } } }, 'Retry') : null);
     };
     const det = h('div', { class: 'hide', style: { marginTop: '12px' } });
     let nOpen = 0, nSub = 0, total = 0;
@@ -4795,7 +4798,7 @@ async function loadHtmlAsg(box) {
     finRows.sort((a, b) => (b.rr.total > 0 ? b.rr.score / b.rr.total : -1) - (a.rr.total > 0 ? a.rr.score / a.rr.total : -1));
     finRows.forEach(e => fin.append(h('div', { class: 'pg-row' }, h('span', { class: 'pg-av', html: e.p ? pgAv(e.p) : '' }), h('span', { class: 'pg-nm' }, e.nm, h('small', null, new Date(e.rr.created_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))),
       e.rr.total > 0 ? h('span', { class: 'pill ' + (e.rr.score / e.rr.total >= .5 ? 'ok' : 'warn') }, e.rr.score + '/' + e.rr.total) : null,
-      isC ? h('button', { class: 'btn sm', title: 'Let this student do it again', onclick: async () => { if (await ask('Let ' + e.nm + ' do it again?', 'His submission is removed so he can open the link and submit again.', 'Allow again', true)) { await window.__sb.from('asg_res').delete().eq('id', e.rr.id); loadHtmlAsg(box); } } }, 'Retry') : null)));
+      isC ? h('button', { class: 'btn sm', title: 'Let this student do it again', onclick: async () => { if (await ask('Let ' + e.nm + ' do it again?', 'His submission is removed so he can open the link and submit again.', 'Allow again', true)) { await grantRetry(x, e.rr); loadHtmlAsg(box); } } }, 'Retry') : null)));
     const who = isC ? (x.classes && x.classes.length > 1 ? 'Classes ' + x.classes.join(' + ') : 'Class ' + (x.classes || [])[0]) + ' · ' + nOpen + ' opened · ' + nSub + ' of ' + total + ' submitted' : (x.student ? 'For ' + x.student + ' · ' : '') + nOpen + ' opened · ' + nSub + ' submitted';
     box.append(h('div', { class: 'card' }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('div', null, h('h3', { style: { fontSize: '20px' } }, x.title), h('div', { class: 'hint' }, who + (x.closed ? ' · closed' : ''))),
       h('div', { class: 'row' },
@@ -4917,14 +4920,14 @@ async function soloBoot(code) { window.__solo = true;
     const fr = h('iframe', { class: 'hv-f', title: A.title, allow: 'autoplay; clipboard-write', sandbox: 'allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads' }); fr.srcdoc = src;
     const chip = (ok, t) => h('span', { class: 'hv-c' + (ok ? ' ok' : '') }, (ok ? '✓ ' : '○ ') + t), chips = h('div', { class: 'hv-cs' });
     const sub = h('button', { class: 'qbig go hv-s', disabled: true, onclick: submit }, 'Submit');
-    const bar = h('div', { class: 'hv-bar' }, chips, sub), top = h('div', { class: 'hv-top' }, h('b', null, A.title), h('span', { class: 'sp' }), h('span', { class: 'hv-n' }, st.name));
+    const bar = h('div', { class: 'hv-bar' }, chips, sub), top = h('div', { class: 'hv-top' }, h('b', null, A.title), h('span', { class: 'sp' }), live() ? petWidget() : h('span', { class: 'hv-n' }, st.name));
     const wrap = h('div', { class: 'hv' }, top, fr, bar);
     let sentAt = '', done = false;
     const rd = () => V.scroll >= 90, tm = () => V.secs >= need, an = () => !req || !V.total || V.filled >= V.total;
     const ready = () => rd() && tm() && an();
     const paint = () => { chips.innerHTML = ''; chips.append(...[chip(rd(), 'Read to the end'), need ? chip(tm(), 'Time ' + Math.floor(V.secs / 60) + ':' + String(V.secs % 60).padStart(2, '0') + ' / ' + Math.floor(need / 60) + ':00') : null, req && V.total ? chip(an(), 'Answers ' + Math.min(V.filled, V.total) + ' / ' + V.total) : null].filter(Boolean)); sub.disabled = !ready() || done; };
     const sendHb = async () => { const sig = JSON.stringify(V); if (sig === sentAt || done) return; sentAt = sig; try { await rpc('asg_hopen', { p_code: code, p_name: st.name, p_sid: st.sid || null, p_st: V }); } catch (e) { sentAt = ''; } };
-    window.addEventListener('message', e => { const d = e.data; if (!d || !d.cqt || e.source !== fr.contentWindow) return; V.scroll = Math.max(V.scroll, d.scroll | 0); V.clicks = Math.max(V.clicks, d.clicks | 0); V.filled = Math.max(V.filled, d.filled | 0); V.total = Math.max(V.total, d.total | 0); if (d.sc && d.sc.t > 0) { V.score = Math.round(d.sc.s * 10) / 10; V.qt = d.sc.t | 0; } paint(); });
+    window.addEventListener('message', e => { const d = e.data; if (!d || !d.cqt || e.source !== fr.contentWindow) return; V.scroll = Math.max(V.scroll, d.scroll | 0); V.clicks = Math.max(V.clicks, d.clicks | 0); V.filled = Math.max(V.filled, d.filled | 0); V.total = Math.max(V.total, d.total | 0); if (d.sc && d.sc.t > 0) { V.score = Math.round(d.sc.s * 10) / 10; V.qt = d.sc.t | 0; if (live() && !done) { const tgt = Math.floor(V.score) * (+A.pts || 1); if (tgt > st.earn) petEarn(tgt - st.earn); } } paint(); });
     const tick = setInterval(() => { if (done) return clearInterval(tick); if (!document.hidden) { V.secs++; if (V.secs % 5 === 0 || V.secs < 3) paint(); } if (V.secs % 20 === 0 || V.secs === 2) sendHb(); }, 1000);
     document.addEventListener('visibilitychange', () => { if (document.hidden) sendHb(); });
     async function submit() {
@@ -4933,7 +4936,7 @@ async function soloBoot(code) { window.__solo = true;
       if (!r) { sub.disabled = false; sub.textContent = 'Submit'; return toast('No connection. Try again'); }
       if (r.error && r.error !== 'done') { sub.disabled = false; sub.textContent = 'Submit'; return toast(r.error === 'closed' ? 'This page was closed by your teacher' : 'Please check your name and try again'); }
       done = true; mark(); SND.level(); root.classList.add('done');
-      screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('div', { class: 'slogo', html: LOGOF }), h('h1', null, 'Submitted!'), V.qt > 0 ? h('div', { class: 'sc-big' }, h('b', null, V.score + ' / ' + V.qt), h('small', null, 'Your result')) : null, h('p', null, 'Well done, ' + st.name.split(' ')[0] + '. Your teacher can see ' + (V.qt > 0 ? 'your result' : 'that you finished') + '. You can close this page.'))), foot());
+      screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('div', { class: 'slogo', html: LOGOF }), h('h1', null, 'Submitted!'), V.qt > 0 ? h('div', { class: 'sc-big' }, h('b', null, V.score + ' / ' + V.qt), h('small', null, 'Your result')) : null, live() && r.pts > 0 ? h('p', { class: 'sc-pts' }, '+' + r.pts + ' point' + (r.pts === 1 ? '' : 's') + ' for your monster!') : null, h('p', null, 'Well done, ' + st.name.split(' ')[0] + '. Your teacher can see ' + (V.qt > 0 ? 'your result' : 'that you finished') + '. You can close this page.'))), foot());
       burst(root, 70);
     }
     screen(wrap); paint(); sendHb();
