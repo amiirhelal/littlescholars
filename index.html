@@ -3820,7 +3820,6 @@ function renderQuiz() {
   m.append(h('div', { class: 'qz-hero' },
     h('div', null, h('h1', null, 'Quiz Arena'), h('p', null, `Show questions on the board with a countdown, tap who got it right, and watch the leaderboard move. Class ${cls ? cls.name : ''} is selected at the top.`)),
     h('div', { class: 'sp' }),
-    window.__SUPA ? h('button', { class: 'btn gold big', onclick: () => { location.href = 'spellbee.html'; } }, '🐝 Spelling Bee Arena') : null,
     h('button', { class: 'btn', onclick: openQuizImport }, 'Paste quiz'),
     h('button', { class: 'btn', onclick: () => openQuizEditor() }, 'Write it myself'),
     window.__SUPA ? h('button', { class: 'btn gold big', onclick: () => modal('Create a quiz with Claude', h('div', null, h('p', null, 'In a chat with Claude, send the topic, or upload the PDF, Word file or photos the questions must come from. Say how many questions and which types you want.'), h('p', null, 'Claude writes the quiz and adds it to this page. It appears in your list straight away, ready to play live.')), { footer: close => [h('button', { class: 'btn pri', onclick: close }, 'OK')] }) }, 'How to create a quiz') : h('button', { class: 'btn gold big', onclick: openQuizAI }, 'Create with AI')));
@@ -4713,6 +4712,7 @@ function renderHtmlFiles() {
   m.append(h('div', { class: 'qz-hero' },
     h('div', null, h('h1', null, 'HTML Files'), h('p', null, 'Share any HTML page exactly as it is. The student reads it, answers inside it, and presses Submit at the end. You see who opened it, how long they stayed and who submitted.')),
     h('div', { class: 'sp' }), pick, h('button', { class: 'btn gold big', onclick: () => pick.click() }, 'Add an HTML file')));
+  if (window.__SUPA) { m.append(h('h2', { class: 'qz-h2' }, 'Live games')); m.append(h('div', { class: 'qz-grid' }, h('div', { class: 'qz-card' }, h('div', { class: 'qz-meta' }, 'Live game · you run it on the board'), h('h3', null, 'Spelling Bee Arena'), h('p', { class: 'hint', style: { margin: '4px 0 10px' } }, 'Rounds 1 to 3 for 2A and 2B. Your saved progress stays on this device.'), h('div', { class: 'row' }, h('button', { class: 'btn pri sm', onclick: () => { location.href = 'spellbee.html'; } }, 'Open the game'))))); }
   if (!list.length) m.append(h('div', { class: 'card qz-empty' }, h('h2', null, 'No HTML files yet'), h('p', null, 'Press “Add an HTML file” and choose a file, or send it to Claude in a chat and it appears here.')));
   else {
     m.append(h('h2', { class: 'qz-h2' }, 'Your files'));
