@@ -265,9 +265,22 @@ function cloudSave(){
 }
 function clearSave(){clearTimeout(cloudT);try{localStorage.removeItem(KEY)}catch(e){}CLOUD=null;if(DB){try{DB.doc('game/current').delete().catch(()=>{})}catch(e){}}}
 async function cloudInit(){
-  try{if(typeof claude==='undefined'){setSync('💾 Saved on this device only');return}DB=await claude.use('db');if(!DB){setSync('💾 Saved on this device only');return}
+  try{
+    /* same Supabase project and same sign-in as the main page, so the game is saved online and survives a wiped browser */
+    const U='https://jendxvqzmqofjqcbpnjv.supabase.co',K='sb_publishable_e6HRR7vaWQ6JTeWqZjiGPA_xLvSy-wY',PX='https://little-scholars-sync.netlify.app/sb';
+    if(!window.supabase){await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';sc.onload=ok;sc.onerror=no;document.head.append(sc);setTimeout(no,8000)})}
+    let via='';try{via=localStorage.getItem('cq_route')||''}catch(e){}
+    const sb=window.supabase.createClient(U,K,{global:{fetch:(u,o)=>{const x=String(u&&u.url||u);return fetch(via==='proxy'&&x.startsWith(U)?PX+x.slice(U.length):u,o)}},auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+    const {data:ss}=await sb.auth.getSession();
+    if(!ss||!ss.session){setSync('💾 Saved on this device only. Sign in on the main page to save online');return}
+    DB={doc:p=>({
+      async get(){const {data,error}=await sb.from('docs').select('data').eq('path',p).maybeSingle();if(error)throw error;return {exists:!!data,data:()=>data&&data.data}},
+      async set(d){const {error}=await sb.from('docs').upsert({path:p,data:JSON.parse(JSON.stringify(d))});if(error)throw error},
+      async delete(){const {error}=await sb.from('docs').delete().eq('path',p);if(error)throw error}})};
     const snap=await DB.doc('game/current').get();if(snap.exists)CLOUD=snap.data();
-    setSync('☁ Saved online');if(!S)render()}catch(e){DB=null}
+    setSync('☁ Saved online');if(S&&!CLOUD){cloudSave()}
+    if(!S||(CLOUD&&(CLOUD.savedAt||0)>(S.savedAt||0)))render()
+  }catch(e){DB=null;setSync('💾 Saved on this device only')}
 }
 const SP={R1:10,R2:20,R3:30};
 const ptsOf=(s,k)=>s.res[k]?s.res[k].filter(x=>x.ok).length*(SP[k]||0):null;
