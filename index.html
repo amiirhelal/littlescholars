@@ -4850,9 +4850,9 @@ function sbRender() {
     h('button', { class: 'qb', html: icon('x'), 'aria-label': 'Close', onclick: sbClose })));
   const side = h('div', { class: 'sb3-side' }, h('h3', null, 'Spelling Bee points'), R.a.map((s, n) => h('div', { class: 'sb3-row' + (SB.nx && SB.nx.sid === s ? ' cur' : '') }, h('b', null, R.pos[s]), qAv(s), h('span', { class: 'nm' }, S.students[s].name), h('b', { class: 'pt' }, R.t[s]))));
   const main = h('div', { class: 'sb3-main' });
-  if (SB.view === 'res' || !SB.nx) main.append(sbResults(R, !SB.nx)); else main.append(sbTurn(SB.nx));
+  if (SB.view === 'res' || !SB.nx) main.append(sbResults(R, !SB.nx || SB.nx.k === 't')); else main.append(sbTurn(SB.nx));
   root.append(h('div', { class: 'sb3-body' }, main, side));
-  if (SB.view === 'play' && SB.nx && SB.auto && SB.sayNext !== sbKey(SB.nx)) { SB.sayNext = sbKey(SB.nx); setTimeout(() => sbSay(sbWordOf(SB.nx)[0]), 350); }
+  if (SB.view === 'play' && SB.nx && SB.auto && SB.sayNext !== sbKey(SB.nx)) { SB.sayNext = sbKey(SB.nx); const wd = sbWordOf(SB.nx)[0]; setTimeout(() => { if (SB.root) sbSay(wd); }, 350); }
 }
 const sbKey = nx => nx.k + nx.sid + (nx.n ?? sbT().length) + sbEv().length;
 function sbTurn(nx) {
