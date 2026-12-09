@@ -556,10 +556,14 @@ function renderMenu(app){
   $('mpdf').onclick=exportPDF;$('mfull').onclick=()=>{S.back='menu';S.screen='report';render()};$('msave').onclick=exportProgress;$('mload').onclick=loadProgressFile;
   app.querySelectorAll('.mcard button:not([disabled])').forEach(b=>b.onclick=()=>{ac();S.attendFor=+b.dataset.i;S.screen='attend';save();render()});
 }
+function legacySave(){try{const r=localStorage.getItem('sbee_grade2_v2');return r?JSON.parse(r):null}catch(e){return null}}
+const ansCount=x=>x?(x.students||[]).reduce((a,s)=>a+Object.values(s.res||{}).reduce((b,v)=>b+v.length,0),0):0;
 function renderSetup(app){
   const saved=load();
+  const lg=legacySave(),rec=(lg&&ansCount(lg)>ansCount(saved))?lg:null;
   const sv=saved?(()=>{const d=saved.done||[];const r=[(d[0]&&d[1])?'Round 1 ✔':'Round 1 …',(d[2]&&d[3])?'Round 2 ✔':'Round 2 …',d[4]?'Round 3 ✔':'Round 3 …'];return `<div class="card" style="margin-bottom:14px;border-color:var(--gold);box-shadow:0 0 26px rgba(255,210,74,.35)"><h2 style="margin:0 0 4px;font-size:28px">Continue your competition</h2><p style="color:var(--mut);margin:0 0 10px">Saved ${saved.savedAt?new Date(saved.savedAt).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):''} · ${r.join(' · ')}</p><button class="big" id="resume">▶ Continue</button></div>`})():'';
-  app.innerHTML=sv+`<div class="card"><div class="hero"><div class="shapes"><i style="color:var(--tri)">△</i><i style="color:var(--cir)">○</i><i style="color:var(--crs)">✕</i><i style="color:var(--sqr)">□</i></div>
+  const rv=rec?`<div class="card" style="margin-bottom:14px;border-color:#ffc21a"><b>Older save found on this device</b> (${ansCount(rec)} answers, newer than the online one)<br><button class="big" id="recov" style="margin-top:10px">♻ Recover it</button></div>`:'';
+  app.innerHTML=rv+sv+`<div class="card"><div class="hero"><div class="shapes"><i style="color:var(--tri)">△</i><i style="color:var(--cir)">○</i><i style="color:var(--crs)">✕</i><i style="color:var(--sqr)">□</i></div>
   <h1>Spelling Bee Arena</h1><div class="by">Hosted by ${TEACHER}</div>
   <p>Grade 2 · Classes 2A &amp; 2B. Everyone plays every round and nobody is out. Rounds 1 and 2 are played inside each class; Round 3 is the grade-wide final. The 3 students with the most points win, and tiebreaker words decide 1st, 2nd and 3rd.</p></div>
   <div class="set">
@@ -575,6 +579,7 @@ function renderSetup(app){
   app.querySelectorAll('.stu input').forEach(i=>i.onchange=()=>i.closest('.stu').classList.toggle('off',!i.checked));
   $('lf').onclick=loadProgressFile;
   $('go').onclick=()=>{if(saved&&!$('go').dataset.sure){$('go').dataset.sure=1;$('go').textContent='Tap again: this ERASES the saved competition';return}ac();sndTrophy();if(saved)clearSave();const abs=[...app.querySelectorAll('.stu input')].filter(i=>!i.checked).map(i=>i.dataset.id);newGame(abs,{W:+$('cW').value});render()};
+  if(rec)$('recov').onclick=()=>{S=rec;if(!S.done)S.done=[false,false,false,false,false];save();render()};
   if(saved)$('resume').onclick=()=>{S=saved;if(!S.done)S.done=[false,false,false,false,false];render();if(S.pending)showStandings(true)};
 }
 function renderPlay(app){
