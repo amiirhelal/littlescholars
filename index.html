@@ -4994,12 +4994,13 @@ async function loadHtmlAsg(box) {
   if (!a.data.length) { box.append(h('div', { class: 'card' }, h('p', { style: { margin: 0 } }, 'Nothing shared yet. Press “Share” on a file.'))); return; }
   a.data.forEach(x => {
     const rs = r.data.filter(v => v.code === x.code), os = o.data.filter(v => v.code === x.code), link = asgLink(x.code), isC = x.kind === 'class', ros = x.roster || [];
+    const retryLink = (nm, name) => h('button', { class: 'btn sm', title: 'Copy a link that lets him do it once more', onclick: async e => { e.stopPropagation(); const n = rs.filter(o => String(o.name).trim().toLowerCase() === String(nm).trim().toLowerCase()).length + 1; await copyText(link + '?r=' + n); toast('Retry link copied. Send it only to ' + (name || nm) + '.'); } }, 'Retry');
     const rowOf = (name, sid, op, rr) => {
       const st = rr ? 'Submitted' : op ? 'Reading' : 'Not opened', d = rr ? (rr.detail || {}) : op || {};
       return h('div', { class: 'li' }, h('b', { class: 'grow' }, name), h('span', { class: 'pill ' + (rr ? 'ok' : op ? 'warn' : '') }, st),
         op || rr ? h('span', { class: 'hint' }, hfMin(d.secs) + ' min · read ' + (d.scroll || 0) + '%' + (rr && rr.total > 0 ? ' · score ' + rr.score + '/' + rr.total : '') + (d.total ? ' · answers ' + Math.min(d.filled || 0, d.total) + '/' + d.total : '') + ' · ' + (d.clicks || 0) + ' taps') : null,
         h('span', { class: 'hint' }, rr ? hfAgo(rr.created_at) : op ? hfAgo(op.last_at) : ''),
-        isC && rr ? h('button', { class: 'btn sm', title: 'Let this student do it again', onclick: async e => { e.stopPropagation(); if (await ask('Let ' + name + ' do it again?', 'His submission is removed so he can open the link and submit again.', 'Allow again', true)) { await grantRetry(x, rr); loadHtmlAsg(box); } } }, 'Retry') : null);
+        isC && rr ? h('button', { class: 'btn sm', title: 'Let this student do it again', onclick: async e => { e.stopPropagation(); if (await ask('Let ' + name + ' do it again?', 'His submission is removed so he can open the link and submit again.', 'Allow again', true)) { await grantRetry(x, rr); loadHtmlAsg(box); } } }, 'Retry') : (!isC && rr ? retryLink(rr.name || name) : null));
     };
     const det = h('div', { class: 'hide', style: { marginTop: '12px' } });
     let nOpen = 0, nSub = 0, total = 0;
@@ -5012,7 +5013,7 @@ async function loadHtmlAsg(box) {
     finRows.sort((a, b) => (b.rr.total > 0 ? b.rr.score / b.rr.total : -1) - (a.rr.total > 0 ? a.rr.score / a.rr.total : -1));
     finRows.forEach(e => fin.append(h('div', { class: 'pg-row' }, h('span', { class: 'pg-av', html: e.p ? pgAv(e.p) : '' }), h('span', { class: 'pg-nm' }, e.nm, h('small', null, new Date(e.rr.created_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))),
       e.rr.total > 0 ? h('span', { class: 'pill ' + (e.rr.score / e.rr.total >= .5 ? 'ok' : 'warn') }, e.rr.score + '/' + e.rr.total) : null,
-      isC ? h('button', { class: 'btn sm', title: 'Let this student do it again', onclick: async () => { if (await ask('Let ' + e.nm + ' do it again?', 'His submission is removed so he can open the link and submit again.', 'Allow again', true)) { await grantRetry(x, e.rr); loadHtmlAsg(box); } } }, 'Retry') : null)));
+      isC ? h('button', { class: 'btn sm', title: 'Let this student do it again', onclick: async () => { if (await ask('Let ' + e.nm + ' do it again?', 'His submission is removed so he can open the link and submit again.', 'Allow again', true)) { await grantRetry(x, e.rr); loadHtmlAsg(box); } } }, 'Retry') : retryLink(e.nm))));
     const who = isC ? (x.classes && x.classes.length > 1 ? 'Classes ' + x.classes.join(' + ') : 'Class ' + (x.classes || [])[0]) + ' · ' + nOpen + ' opened · ' + nSub + ' of ' + total + ' submitted' : (x.student ? 'For ' + x.student + ' · ' : '') + nOpen + ' opened · ' + nSub + ' submitted';
     box.append(h('div', { class: 'card' }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('div', null, h('h3', { style: { fontSize: '20px' } }, x.title), h('div', { class: 'hint' }, who + (x.closed ? ' · closed' : ''))),
       h('div', { class: 'row' },
