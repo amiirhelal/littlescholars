@@ -217,25 +217,8 @@ const BASE_STAGES=[
  {key:'R2',round:2,cls:'2B',label:'Round 2 · Class 2B',pts:20,pool:'R2'},
  {key:'R3',round:3,cls:'ALL',label:'Round 3 · Grade 2 Final',pts:30,pool:'R3'}
 ];
-const KEY='sbee_grade2_v2';
-/* ---- Class Quest: Round 1 already played (2A and 2B) ---- */
-(function(){try{
- if(localStorage.getItem('sbee_seeded'))return; localStorage.setItem('sbee_seeded','1');
- if(localStorage.getItem(KEY))return;
- const ok={'Baraa Essam Hamdolai':5,'Faisal Abdullah Al-Shoumi':5,'Yazan Abdulmajid Al-Jarrari':5,'Zaid Mahmoud Najm':4,'Omar Ibrahim Adel Al-Maghazi':4,'Abdullah Mohammed Zahid Nasrallah':3,'Youssef Majed Abdullah':2,'Fares Issa Hefzi':1,'Ibrahim Alawi Al-Saqqaf':1,'Eyad Siraj Ibrahim Sabbagh':1,
-  'Sami Ahmed Afesh':5,'Adam Salah Salem':5,'Saleh Omar Al-Omari':3,'Karam Mohammed Barghout':3,'Omar Ahmed Bin Kedah':2,'Abdulqader Ahmed Al-Kherd':2,'Hamzah Ibrahim Khayyat':1,'Youssef Mohammed Zaini':1};
- const students=[],log=[];let n=0;
- Object.keys(CLASSES).forEach(cls=>{CLASSES[cls].forEach((nm,i)=>{
-   const id=cls+(i+1),k=ok[nm]||0,res=[];
-   for(let j=0;j<5;j++){res.push({word:WORDS.R1[(n*5+j)%WORDS.R1.length][0],ok:j<k})}
-   n++;
-   res.forEach(r=>log.push({sid:id,key:'R1',word:r.word,ok:r.ok,gain:r.ok?10:0,tb:0}));
-   students.push({id,name:nm,cls,present:true,pts:k*10,tb:0,out:null,res:{R1:res}});
- })});
- const st=BASE_STAGES.map(x=>Object.assign({},x));
- const S0={students,cfg:{W:5},stages:st,si:1,queue:[],qi:0,wi:0,words:[],log,screen:'menu',contenders:[],tbCount:0,usedTB:[],podium:null,pending:null,back:'menu',done:[true,true,false,false,false],savedAt:Date.now()};
- localStorage.setItem(KEY,JSON.stringify(S0));
-}catch(e){}})();
+const KEY='sbee_grade2_v3';
+
 
 
 /* ============ HELPERS ============ */
@@ -248,7 +231,7 @@ const stg=()=>S.stages[S.si];
 const isTB=st=>String(st.key).startsWith('TB');
 const curW=()=>isTB(stg())?1:S.cfg.W;
 const firstName=n=>n.split(' ')[0];
-let DB=null,CLOUD=null,syncMsg='',cloudT=null,cloudBusy=false;
+let DB=null,CLOUD=null,syncMsg='',cloudT=null,cloudBusy=false,lastCloud=0,stale=false;
 function setSync(m){syncMsg=m;const e=$('sync');if(e)e.textContent=m}
 function save(){if(S)S.savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}cloudSave()}
 function load(){let L=null;try{const r=localStorage.getItem(KEY);L=r?JSON.parse(r):null}catch(e){}
@@ -258,7 +241,7 @@ function cloudSave(){
   cloudT=setTimeout(async()=>{
     if(!S)return;if(cloudBusy){cloudSave();return}
     cloudBusy=true;
-    try{const snap=JSON.parse(JSON.stringify(S));await DB.doc('game/current').set({savedAt:snap.savedAt||Date.now(),state:snap});setSync('☁ Saved online')}
+    try{const cur=await DB.doc('game/current').get();if(cur.exists&&((cur.data()||{}).savedAt||0)>lastCloud){stale=true;setSync('⚠ Another screen saved newer progress. NOT saved online. Reload this page');return}const snap=JSON.parse(JSON.stringify(S));lastCloud=snap.savedAt||Date.now();await DB.doc('game/current').set({savedAt:snap.savedAt||Date.now(),state:snap});setSync('☁ Saved online')}
     catch(e){setSync('⚠ Not saved online (kept on this device)')}
     finally{cloudBusy=false}
   },1200);
@@ -277,7 +260,7 @@ async function cloudInit(){
       async get(){const {data,error}=await sb.from('docs').select('data').eq('path',p).maybeSingle();if(error)throw error;return {exists:!!data,data:()=>data&&data.data}},
       async set(d){const {error}=await sb.from('docs').upsert({path:p,data:JSON.parse(JSON.stringify(d))});if(error)throw error},
       async delete(){const {error}=await sb.from('docs').delete().eq('path',p);if(error)throw error}})};
-    const snap=await DB.doc('game/current').get();if(snap.exists)CLOUD=snap.data();
+    const snap=await DB.doc('game/current').get();if(snap.exists){CLOUD=snap.data();lastCloud=CLOUD.savedAt||0}
     setSync('☁ Saved online');if(S&&!CLOUD){cloudSave()}
     if(!S||(CLOUD&&(CLOUD.savedAt||0)>(S.savedAt||0)))render()
   }catch(e){DB=null;setSync('💾 Saved on this device only')}
