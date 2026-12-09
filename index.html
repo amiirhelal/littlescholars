@@ -1288,6 +1288,8 @@ body[data-view=board].rail #bar>*{flex-shrink:0}
 @media(max-width:900px){.sb3-body{grid-template-columns:1fr}.sb3-side{max-height:none}}
 
 .sb3-last{display:inline-block;margin-bottom:10px;padding:5px 16px;border-radius:99px;font-weight:800;animation:sb3fade 3.2s forwards}.sb3-last.g{background:#1F9D55}.sb3-last.r{background:#D9473F}@keyframes sb3fade{0%,70%{opacity:1}100%{opacity:0}}
+
+.pk-opt .l.cb{border-radius:6px}.pk-opt.pick .l.cb{background:#0E7C86;color:#fff;border-color:#0E7C86}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -3795,6 +3797,8 @@ function qNormQ(x) {
     return p.length >= 2 ? fin({ type: 'match', t, pairs: p }) : null;
   }
   if (ty === 'order') { const l = (it || []).map(v => String(v ?? '').trim()).filter(Boolean).slice(0, 7); return l.length >= 2 ? fin({ type: 'order', t, items: l }) : null; }
+  if (x.type === 'multi') { const o = (opts || []).map(v => String(v ?? '').trim()).filter(Boolean).slice(0, 6), a = (Array.isArray(ans0) ? ans0 : []).map(Number).filter(n => Number.isInteger(n) && n >= 0 && n < o.length); return o.length >= 3 && a.length >= 2 && a.length < o.length ? fin({ type: 'multi', t, o, a, n: a.length }) : null; }
+  if (x.type === 'two') { const ps = (Array.isArray(x.parts) ? x.parts : []).map(p => { const o = (p && p.o || []).map(v => String(v ?? '').trim()).filter(Boolean).slice(0, 4), a = Number(p && p.a); return p && String(p.q || '').trim() && o.length >= 2 && Number.isInteger(a) && a >= 0 && a < o.length ? { q: String(p.q).trim(), o, a, ...(p.hint ? { hint: String(p.hint) } : {}) } : null; }); return ps.length === 2 && ps.every(Boolean) ? fin({ type: 'two', t, parts: ps }) : null; }
   if (ty === 'tf') { let v = ans0; if (typeof v === 'string') v = /^(t|true|yes|correct)$/i.test(v.trim()) ? true : /^(f|false|no|wrong)$/i.test(v.trim()) ? false : null; if (typeof v !== 'boolean') return null; return fin({ type: 'tf', t, o: ['True', 'False'], a: v ? 0 : 1 }); }
   if (ty === 'open' || (ty === 'gap' && !Array.isArray(opts))) { const a = String(Array.isArray(ans0) ? ans0[0] : ans0 ?? '').trim(); const kw = Array.isArray(x.kw || x.keywords) ? (x.kw || x.keywords).map(v => String(v).trim()).filter(Boolean) : []; return a ? fin({ type: ty, t, ans: a, ...(kw.length ? { kw } : {}) }) : null; }
   let o = (opts || []).map(v => String(v ?? '').trim()).filter(Boolean).slice(0, 4), a = ans0;
@@ -3817,7 +3821,7 @@ function qShowEl(q) {
   if (s.k === 'poem') return h('div', { class: 'qsh poem' }, h('div', { class: 'pti' }, s.ti || ''), (s.st || []).map(st => h('p', null, st.map((l, k) => [k ? h('br') : null, l]))));
   return h('div', { class: 'qsh ' + (s.k === 'word' ? 'word' : s.k === 'line' ? 'line' : 'big') }, String(s.v || ''));
 }
-const packX = o => ({ story: o.story, vocab: o.vocab, skills: o.skills, pack: o.pack, sect: o.sect, skn: o.skn, badges: o.badges });
+const packX = o => ({ story: o.story, vocab: o.vocab, skills: o.skills, pack: o.pack, sect: o.sect, skn: o.skn, badges: o.badges, nodef: o.nodef, pwafter: o.pwafter });
 function qNormQuiz(raw) {
   if (Array.isArray(raw)) raw = { q: raw };
   const list = raw && (raw.q || raw.questions); if (!Array.isArray(list) || !list.length) throw new Error('No questions found');
@@ -3827,7 +3831,7 @@ function qNormQuiz(raw) {
   const story = (Array.isArray(raw.story) ? raw.story : typeof raw.story === 'string' ? raw.story.split(/\n+/) : []).map(v => String(v ?? '').trim()).filter(Boolean).slice(0, 30);
   const vocab = (Array.isArray(raw.vocab) ? raw.vocab : []).map(v => Array.isArray(v) ? { w: v[0], d: v[1], e: v[2] } : v).filter(v => v && String(v.w || '').trim()).map(v => ({ w: String(v.w).trim(), d: String(v.d || '').trim(), e: String(v.e || '').trim() })).slice(0, 20);
   const skills = (Array.isArray(raw.skills) ? raw.skills : []).filter(v => v && String(v.t || '').trim()).map(v => ({ t: String(v.t).trim(), x: String(v.x || '').trim() })).slice(0, 10);
-  const pk = raw.pack === true ? { pack: true, ...(Array.isArray(raw.sect) ? { sect: raw.sect.filter(v => v && Number.isInteger(v.at)).map(v => ({ at: v.at, t: String(v.t || ''), s: String(v.s || '') })) } : {}), ...(raw.skn && typeof raw.skn === 'object' ? { skn: raw.skn } : {}), ...(raw.badges && typeof raw.badges === 'object' ? { badges: raw.badges } : {}) } : {};
+  const pk = raw.pack === true ? { pack: true, ...(Array.isArray(raw.sect) ? { sect: raw.sect.filter(v => v && Number.isInteger(v.at)).map(v => ({ at: v.at, t: String(v.t || ''), s: String(v.s || '') })) } : {}), ...(raw.skn && typeof raw.skn === 'object' ? { skn: raw.skn } : {}), ...(raw.badges && typeof raw.badges === 'object' ? { badges: raw.badges } : {}), ...(raw.nodef === true ? { nodef: true } : {}), ...(raw.pwafter === true ? { pwafter: true } : {}) } : {};
   return { ...pk, ...(story.length ? { story } : {}), ...(vocab.length ? { vocab } : {}), ...(skills.length ? { skills } : {}), title: String(raw.title || 'Untitled quiz').trim().slice(0, 80), topic: String(raw.topic || '').trim().slice(0, 60), secs: QSECS.includes(secs) ? secs : 20, q, made: Date.now() };
 }
 async function qSave(id, doc) {
@@ -4132,7 +4136,7 @@ function openQuizSetup(qid) {
 
 /* ---- the live game ---- */
 function startQuiz(quiz, o) {
-  const qs = o.shuffleQ ? qShuffle(quiz.q) : quiz.q.slice();
+  const base = quiz.q.filter(v => v.type !== 'multi' && v.type !== 'two'), qs = o.shuffleQ ? qShuffle(base) : base.slice();
   const dup = new Set(), seen = new Set(); o.ids.forEach(s => { const f = firstName(S.students[s].name).toLowerCase(); seen.has(f) ? dup.add(f) : seen.add(f); });
   const multi = new Set(o.ids.map(x => S.students[x].cls)).size > 1;
   G = { quiz, qs, i: 0, phase: 'ask', ...o, date: S.date, marks: qs.map(() => new Set()), sp: qs.map(() => null), spun: qs.map(() => false), pick: qs.map(() => -1), shuf: [], turns: !!o.turns, queues: {}, left: o.secs, paused: false, timer: null, saved: false, rows: {}, nm: s => dup.has(firstName(S.students[s].name).toLowerCase()) ? shortName(S.students[s].name) + (multi ? ' (' + S.students[s].cls + ')' : '') : firstName(S.students[s].name) };
@@ -5180,7 +5184,7 @@ async function soloBoot(code) { window.__solo = true;
     if (!cls) { const chk = () => upd(); inp.oninput = chk; chk(); inp.onkeydown = e => { if (e.key === 'Enter') go.click(); }; }
   }
 
-  const qSpeech = (n, q) => { const a = ['Question ' + n + '.', q.t], L = 'ABCDEF'; const ty = q.type || 'mc'; if (ty === 'pick') { a.push('Tap the right words.'); q.words.forEach(w => a.push(w)); return a; } if (ty === 'match') { a.push('Match each one. Choose from: ' + [...new Set(q.right)].join('. ')); q.left.forEach(t => a.push(t)); } else if (ty === 'order') { a.push('Put these in order.'); q.items.forEach(t => a.push(t)); } else if (q.o) q.o.forEach((t, k) => { const sy = qOptSay(t); if (sy) a.push(L[k] + '. ' + sy); }); return a; };
+  const qSpeech = (n, q) => { const a = ['Question ' + n + '.', q.t], L = 'ABCDEF'; const ty = q.type || 'mc'; if (ty === 'two') { q.parts.forEach((p, j) => { a.push('Part ' + 'AB'[j] + '. ' + p.q); p.o.forEach((t, k) => a.push(L[k] + '. ' + t)); }); return a; } if (ty === 'multi') { a.push('Choose ' + q.n + ' answers.'); q.o.forEach((t, k) => a.push(L[k] + '. ' + t)); return a; } if (ty === 'pick') { a.push('Tap the right words.'); q.words.forEach(w => a.push(w)); return a; } if (ty === 'match') { a.push('Match each one. Choose from: ' + [...new Set(q.right)].join('. ')); q.left.forEach(t => a.push(t)); } else if (ty === 'order') { a.push('Put these in order.'); q.items.forEach(t => a.push(t)); } else if (q.o) q.o.forEach((t, k) => { const sy = qOptSay(t); if (sy) a.push(L[k] + '. ' + sy); }); return a; };
   function ask() {
     clearInterval(st.timer); TTSX.stop();
     const i = st.i, q = Q[i], ty = q.type || 'mc', tiles = !!q.o, last = i === Q.length - 1;
@@ -5280,7 +5284,7 @@ async function soloBoot(code) { window.__solo = true;
     };
     const matchQ = (i, q) => {
       const body = h('div', null), { c, f } = card(i, q, body), ss = [], mk = []; let chn = 0;
-      const opts = q.right.slice();
+      const opts = [...new Set(q.right)];
       q.left.forEach((l, k) => { const sel = h('select', { 'aria-label': l }, h('option', { value: '' }, 'Choose…'), opts.map(o => h('option', { value: o }, o))); ss.push(sel); body.append(h('div', { class: 'pk-ri' }, h('div', null, l, TTSX.ok ? [' ', TTSX.hear(l)] : null), sel)); });
       const go = h('button', { class: 'pk-btn', type: 'button', onclick: async () => {
         const vals = ss.map(x => x.value); chn++; if (P.first[i] === undefined) P.first[i] = vals.slice();
@@ -5305,30 +5309,68 @@ async function soloBoot(code) { window.__solo = true;
       });
       return c;
     };
-    const build = (i, q) => q.type === 'match' ? matchQ(i, q) : q.type === 'order' ? orderQ(i, q) : mcQ(i, q);
+    const multiQ = (i, q) => {
+      let at = 0, fin = false, cnt = false, go; const sl = new Set(), bs = [], body = h('div', { class: 'pk-opts' }), { c, f } = card(i, q, body);
+      body.append(h('div', { class: 'pk-note', style: { fontWeight: '800' } }, 'Choose ' + q.n + ' answers.'));
+      q.o.forEach((t, k) => {
+        const b = h('button', { class: 'pk-opt', type: 'button', 'aria-pressed': 'false', onclick: () => {
+          if (fin || b.disabled) return;
+          if (sl.has(k)) { sl.delete(k); b.classList.remove('pick'); b.setAttribute('aria-pressed', 'false'); } else { if (sl.size >= q.n) return; sl.add(k); b.classList.add('pick'); b.setAttribute('aria-pressed', 'true'); }
+          go.disabled = sl.size !== q.n;
+        } }, h('span', { class: 'l cb' }, L[k]), h('span', { class: 'tx' }, t), TTSX.ok ? TTSX.hear(t) : null);
+        bs.push(b); body.append(b);
+      });
+      go = h('button', { class: 'pk-btn', type: 'button', disabled: true, onclick: async () => {
+        const ks = [...sl], picks = ks.map(k => q.o[k]); at++; if (P.first[i] === undefined) P.first[i] = picks;
+        const r = await chk(i, picks); if (!r || r.error) { at--; toast('No connection. Try again.'); return; }
+        if (r.ok) { fin = true; bs.forEach(b => { b.disabled = true; }); ks.forEach(k => { bs[k].classList.remove('pick'); bs[k].classList.add('ok'); }); if (!cnt) unit(q.skill, true); add(at === 1 ? 10 : 4); fb(f, true, at === 1 ? 'Both right! +10 XP' : 'Got both!', q.why); P.done++; hud(); go.disabled = true; }
+        else { if (!cnt) { cnt = true; unit(q.skill, false); } ks.forEach((k, j) => { bs[k].classList.remove('pick'); bs[k].disabled = true; if (r.rows[j]) bs[k].classList.add('ok'); else { bs[k].classList.add('bad'); sl.delete(k); } }); go.disabled = sl.size !== q.n; fb(f, false, 'One of your picks is not right. Pick again!', q.hint ? 'Hint: ' + q.hint : ''); shake(c); }
+      } }, 'Check my answers');
+      c.insertBefore(h('div', { class: 'pk-go' }, go), f); return c;
+    };
+    const twoQ = (i, q) => {
+      let mis = 0, cnt = false; const body = h('div'), { c, f } = card(i, q, body); P.first[i] = [];
+      const part = j => {
+        const p = q.parts[j], opts = h('div', { class: 'pk-opts' }), bs = [];
+        const box = h('div', { style: { marginTop: '12px' } }, h('div', { class: 'pk-note', style: { fontWeight: '800' } }, 'Part ' + 'AB'[j] + ': ' + p.q, TTSX.ok ? [' ', TTSX.hear(p.q)] : null), opts);
+        p.o.forEach((t, k) => {
+          const b = h('button', { class: 'pk-opt', type: 'button', onclick: async () => {
+            if (b.disabled) return; if (P.first[i][j] === undefined) P.first[i][j] = t;
+            const r = await chk(i, { p: j, v: t }); if (!r || r.error) { toast('No connection. Try again.'); return; }
+            if (r.ok) { b.classList.add('ok'); bs.forEach(x => { x.disabled = true; }); if (j === 0) { f.className = 'pk-fb'; f.textContent = ''; part(1); } else { if (!cnt) unit(q.skill, true); add(mis === 0 ? 12 : 5); fb(f, true, mis === 0 ? 'Both parts right! +12 XP' : 'Got both parts!', q.why); P.done++; hud(); } }
+            else { mis++; if (!cnt) { cnt = true; unit(q.skill, false); } b.classList.add('bad'); b.disabled = true; fb(f, false, 'Not this one. Try again!', p.hint ? 'Hint: ' + p.hint : ''); shake(c); }
+          } }, h('span', { class: 'l' }, L[k]), h('span', { class: 'tx' }, t), TTSX.ok ? TTSX.hear(t) : null);
+          bs.push(b); opts.append(b);
+        });
+        body.append(box);
+      };
+      part(0); return c;
+    };
+    const build = (i, q) => q.type === 'match' ? matchQ(i, q) : q.type === 'order' ? orderQ(i, q) : q.type === 'multi' ? multiQ(i, q) : q.type === 'two' ? twoQ(i, q) : mcQ(i, q);
     /* reading part */
     const re = V.length ? new RegExp('\\b(' + V.map(v => v.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'gi') : null;
     const mkStory = () => {
-      const meaning = h('div', { class: 'pk-mean' }, 'Tap a ', h('b', null, 'highlighted'), ' word to hear it and see what it means.');
-      const showW = v => { meaning.innerHTML = ''; meaning.classList.add('on'); meaning.append(h('b', null, v.w), ' ', v.d, v.e ? h('em', null, 'Example: ' + v.e) : null); TTSX.say([{ t: v.w, rate: .55 }, { t: v.w }, v.d, 'For example: ' + v.e]); };
+      const meaning = h('div', { class: 'pk-mean' }, 'Tap a ', h('b', null, 'highlighted'), A.nodef ? ' word to hear it. Use the clues to guess its meaning!' : ' word to hear it and see what it means.');
+      const showW = v => { if (!A.nodef) { meaning.innerHTML = ''; meaning.classList.add('on'); meaning.append(h('b', null, v.w), ' ', v.d, v.e ? h('em', null, 'Example: ' + v.e) : null); } if (A.nodef) { meaning.innerHTML = ''; meaning.classList.add('on'); meaning.append(h('b', null, v.w), ' Use the clues in the text to guess what it means.'); TTSX.say([{ t: v.w, rate: .55 }, { t: v.w }]); } else TTSX.say([{ t: v.w, rate: .55 }, { t: v.w }, v.d, 'For example: ' + v.e]); };
       const card = h('div', { class: 'pk-card pk-story' }, h('div', { class: 'pk-ls' }, TTSX.ok ? [TTSX.btn(() => STORY, 'Listen to the text'), TTSX.slowBtn(), TTSX.stopBtn()] : null));
       STORY.forEach((t, k) => { const p = h('p', null, h('span', { class: 'pn' }, k + 1)); let last = 0, m; if (re) re.lastIndex = 0; while (re && (m = re.exec(t))) { p.append(t.slice(last, m.index)); const v = byW[m[0].toLowerCase()]; p.append(h('button', { class: 'vw', type: 'button', onclick: () => showW(v) }, m[0])); last = m.index + m[0].length; } p.append(t.slice(last)); card.append(p); });
       card.append(meaning); return card;
     };
     const storyCard = mkStory();
     const skillsCard = (A.skills || []).length ? h('div', { class: 'pk-card' }, h('h3', null, 'Skills in this pack'), h('p', { class: 'pk-note' }, 'Read how each skill works. The questions will check them.'), A.skills.map(x => h('div', { class: 'pk-sk' }, h('b', null, x.t), h('p', null, x.x)))) : null;
-    const wordsCard = V.length ? h('div', { class: 'pk-card' }, h('h3', null, 'Power Words'), TTSX.ok ? h('div', { class: 'pk-ls' }, TTSX.btn(() => V.flatMap(v => [{ t: v.w, rate: .5 }, { t: v.w }, v.d, 'For example: ' + v.e]), 'Listen to all the words')) : null,
+    const wordsCard = V.length ? h('div', { class: 'pk-card' }, h('h3', null, A.pwafter ? 'Check your guesses: Power Words' : 'Power Words'), TTSX.ok ? h('div', { class: 'pk-ls' }, TTSX.btn(() => V.flatMap(v => [{ t: v.w, rate: .5 }, { t: v.w }, v.d, 'For example: ' + v.e]), 'Listen to all the words')) : null,
       V.map(v => h('div', { class: 'pk-w' }, h('div', { class: 'wh' }, h('b', null, v.w), TTSX.ok ? TTSX.btn(() => [{ t: v.w, rate: .5 }, { t: v.w }, v.d, 'For example: ' + v.e], 'Hear it') : null), h('span', null, v.d), v.e ? h('em', null, 'Example: ' + v.e) : null))) : null;
     const qwrap = h('div', { class: 'pk-qs hide' });
     const sect = {}; (A.sect || []).forEach(x => { sect[x.at] = x; });
     Q.forEach((q, i) => { if (sect[i]) qwrap.append(h('div', { class: 'pk-sect' }, h('h2', null, sect[i].t), h('p', null, sect[i].s), sect[i].w ? h('div', { class: 'pk-watch' }, h('p', null, sect[i].w), TTSX.ok ? TTSX.btn(() => [sect[i].w], 'Listen') : null) : null)); qwrap.append(build(i, q)); });
+    if (A.pwafter && wordsCard) qwrap.append(wordsCard);
     const done = h('button', { class: 'qbig go', style: { margin: '18px auto 8px', display: 'block' }, onclick: () => results() }, 'See my results'); qwrap.append(done);
     const sheet = h('div', { class: 'pk-sheet', role: 'region', 'aria-label': 'The text' }, h('div', { class: 'pk-sheet-h' }, h('b', null, 'The text')), (() => { const c = mkStory(); c.classList.add('in'); return c; })());
     const tog = h('button', { class: 'pk-tog hide', type: 'button', 'aria-expanded': 'false', onclick: () => { const on = !sheet.classList.contains('open'); sheet.classList.toggle('open', on); tog.setAttribute('aria-expanded', String(on)); tog.textContent = on ? 'Hide the text' : 'Show the text'; document.body.classList.toggle('pk-sheet-on', on); if (!on) TTSX.stop(); SND.tap(); } }, 'Show the text');
     const ready = h('button', { class: 'qbig go pk-ready', onclick: () => { ready.remove(); qwrap.classList.remove('hide'); tog.classList.remove('hide'); TTSX.stop(); setTimeout(() => qwrap.scrollIntoView({ behavior: calmMo() ? 'auto' : 'smooth', block: 'start' }), 60); } }, 'I have read everything. Show the questions');
     screen(top, h('div', { class: 'pk' }, h('h2', { class: 'pk-title' }, A.title), h('p', { class: 'pk-sub' }, 'Read first. Then answer the questions below. Tap any word to hear it.'),
-      TTSX.ok ? h('div', { class: 'pk-ls c' }, TTSX.btn(() => [A.title, ...STORY, ...V.flatMap(v => [v.w, v.d, 'For example: ' + v.e]), ...Q.flatMap((q, i) => qSpeech(i + 1, q))], 'Listen to everything'), TTSX.slowBtn(), TTSX.stopBtn()) : null,
-      skillsCard, storyCard, wordsCard, ready, qwrap), foot());
+      TTSX.ok ? h('div', { class: 'pk-ls c' }, TTSX.btn(() => [A.title, ...STORY, ...(A.pwafter ? [] : V.flatMap(v => [v.w, v.d, 'For example: ' + v.e])), ...Q.flatMap((q, i) => qSpeech(i + 1, q)), ...(A.pwafter ? V.flatMap(v => [v.w, v.d, 'For example: ' + v.e]) : [])], 'Listen to everything'), TTSX.slowBtn(), TTSX.stopBtn()) : null,
+      skillsCard, storyCard, A.pwafter ? null : wordsCard, ready, qwrap), foot());
     root.append(sheet, tog); root.classList.add('pkm'); hud();
     async function results() {
       TTSX.stop(); clearInterval(st.timer);
