@@ -1261,6 +1261,33 @@ body[data-view=board].rail #bar>*{flex-shrink:0}
 #grid.fit{gap:12px}#grid.fit .avw{width:var(--avw);height:calc(var(--avw)*1.045)}#grid.fit .stu{padding:10px 6px}#grid.fit .badge{min-width:30px;height:30px;font-size:15px}
 
 .hv-top .spw .spwa{width:46px;height:46px}.hv-top .spw{padding:3px 12px 3px 5px}.hv-top .spw .spwn{font-size:22px}.sc-pts{font-family:"Display",sans-serif;font-size:20px;color:#1F9D55;margin:8px 0}
+
+/* Spelling Bee Round 3 */
+.sb3-body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:6px 18px 18px;min-height:0}
+.sb3-main{display:flex;align-items:center;justify-content:center;min-width:0}
+.sb3-card{width:100%;max-width:820px;background:rgba(255,255,255,.12);border-radius:26px;padding:22px 26px;text-align:center;border:3px solid transparent;transition:border-color .3s,background .3s}
+.sb3-card.okf{border-color:#32d17f;background:rgba(50,209,127,.18)}.sb3-card.badf{border-color:#ff6b6b;background:rgba(255,107,107,.16)}
+.sb3-who{display:flex;align-items:center;gap:18px;justify-content:center;text-align:left;flex-wrap:wrap}
+.sb3-who h1{font-family:"Display",sans-serif;font-size:clamp(24px,3.4vw,40px);margin:0}.sb3-who p{margin:4px 0 0;opacity:.9;font-weight:700}
+.sb3-big .qav{width:clamp(96px,14vw,150px);height:clamp(96px,14vw,150px);box-shadow:0 0 0 5px var(--gold)}
+.sb3-tb{display:inline-block;background:var(--gold);color:#3A2A00;font-weight:800;border-radius:99px;padding:4px 16px;margin-bottom:10px}
+.sb3-pips{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}.sb3-pips i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;background:rgba(255,255,255,.16)}
+.sb3-pips i.g{background:#1F9D55}.sb3-pips i.r{background:#D9473F}.sb3-pips i.now{background:#fff;color:#2437C8}
+.sb3-word{margin:14px 0}.sb3-word .wd{font-family:"Display",sans-serif;font-size:clamp(44px,8vw,96px);line-height:1.05;letter-spacing:.02em}.sb3-word .sn{font-size:clamp(16px,2vw,22px);opacity:.92;margin:8px auto 0;max-width:640px}
+.sb3-word .hid{filter:blur(14px);user-select:none}
+.sb3-say{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.sb3-act{display:flex;gap:16px;justify-content:center}.sb3-act button{flex:1;max-width:300px;padding:18px 10px;border-radius:20px;font-family:"Display",sans-serif;font-size:clamp(22px,3vw,32px);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.22)}
+.sb3-good{background:#1F9D55}.sb3-bad{background:#D9473F}.sb3-act button:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.sb3-side{background:rgba(255,255,255,.1);border-radius:20px;padding:12px;overflow:auto;max-height:calc(100vh - 90px)}.sb3-side h3{margin:2px 6px 8px;font-family:"Display",sans-serif;font-size:17px}
+.sb3-row{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:12px;font-weight:700;font-size:14px}.sb3-row.cur{background:rgba(255,200,61,.28)}.sb3-row b:first-child{width:22px;text-align:center}.sb3-row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sb3-row .pt{color:var(--gold)}
+.sb3-res{width:100%;max-width:820px;text-align:center}.sb3-res h1{font-family:"Display",sans-serif}.sb3-tie{background:rgba(255,200,61,.2);border-radius:18px;padding:14px;margin-top:14px}.sb3-tie button{margin-top:10px}
+.sb3-undo:disabled{opacity:.4}
+.sb3-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}.sb3-pk{padding:16px 8px;border-radius:16px;border:2px solid var(--line,#ccd);display:flex;flex-direction:column;gap:4px;align-items:center;font-size:18px}.sb3-pk.on{border-color:#2437C8;background:#eef0ff}
+.sb3-att{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin:8px 0 14px;max-height:42vh;overflow:auto}.sb3-ck{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:10px;border:1px solid var(--line,#dde)}
+.sb3-tabs{display:flex;gap:8px;margin-bottom:10px}.sb3-tw{max-height:60vh;overflow:auto}.sb3-t{width:100%;border-collapse:collapse}.sb3-t th,.sb3-t td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line,#e3e6f0)}.sb3-nm{display:inline-flex;align-items:center;gap:8px}.sb3-tot{font-weight:800}
+@media(max-width:900px){.sb3-body{grid-template-columns:1fr}.sb3-side{max-height:none}}
+
+.sb3-last{display:inline-block;margin-bottom:10px;padding:5px 16px;border-radius:99px;font-weight:800;animation:sb3fade 3.2s forwards}.sb3-last.g{background:#1F9D55}.sb3-last.r{background:#D9473F}@keyframes sb3fade{0%,70%{opacity:1}100%{opacity:0}}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -3820,6 +3847,8 @@ function renderQuiz() {
   m.append(h('div', { class: 'qz-hero' },
     h('div', null, h('h1', null, 'Quiz Arena'), h('p', null, `Show questions on the board with a countdown, tap who got it right, and watch the leaderboard move. Class ${cls ? cls.name : ''} is selected at the top.`)),
     h('div', { class: 'sp' }),
+    h('button', { class: 'btn gold', onclick: openSpellingBeeR3 }, 'Spelling Bee · Round 3'),
+    h('button', { class: 'btn', onclick: openSbLeaderboard }, 'Spelling Bee leaderboard'),
     h('button', { class: 'btn', onclick: openQuizImport }, 'Paste quiz'),
     h('button', { class: 'btn', onclick: () => openQuizEditor() }, 'Write it myself'),
     window.__SUPA ? h('button', { class: 'btn gold big', onclick: () => modal('Create a quiz with Claude', h('div', null, h('p', null, 'In a chat with Claude, send the topic, or upload the PDF, Word file or photos the questions must come from. Say how many questions and which types you want.'), h('p', null, 'Claude writes the quiz and adds it to this page. It appears in your list straight away, ready to play live.')), { footer: close => [h('button', { class: 'btn pri', onclick: close }, 'OK')] }) }, 'How to create a quiz') : h('button', { class: 'btn gold big', onclick: openQuizAI }, 'Create with AI')));
@@ -4700,6 +4729,191 @@ function openProgress(x, rs) {
     h('label', { class: 'pg-chk' }, h('input', { type: 'checkbox', checked: true, onchange: e => { marks = e.target.checked; } }), 'Show marks in the picture'));
   modal(x.title, h('div', null, body, bar), { size: 'mid', onclose: () => { if (changed) { const bx = $('#asgBox'); if (bx) loadAsg(bx); } }, footer: close => [h('button', { class: 'btn', onclick: close }, 'Close'), h('button', { class: 'btn', onclick: () => busy('Making picture', () => mk('save')) }, 'Save picture (PNG)'), h('button', { class: 'btn pri', onclick: () => busy('Making picture', () => mk('share')) }, 'Share')] });
 }
+
+window.SB_R3=[["plead","I will plead with Dad to let me stay up late."],["offspring","A baby bird is the offspring of its parents."],["snatch","The seagull tried to snatch my sandwich."],["challenging","The puzzle was challenging, but I finished it."],["succeed","If you practice, you will succeed."],["history","We read about the history of our city."],["united","The team was united and played together."],["writer","The writer wrote a funny story."],["purchase","Dad will purchase a new bike for me."],["value","Good friends are of great value to me."],["dazzling","The fireworks were dazzling."],["scurry","Little mice scurry across the floor."],["feast","We had a big feast for Eid."],["moonlight","The lake shone in the moonlight."],["discover","Scientists discover new animals."],["exclaim","Children exclaim with joy when they see snow."],["public","The park is open to the public."],["record","I will record my voice on the tablet."],["worth","This book is worth reading."],["imagination","Use your imagination to draw a monster."],["mammal","A whale is a mammal, not a fish."],["remarkable","The boy made remarkable progress."],["explode","Be careful, the balloon might explode."],["heroes","Firefighters are heroes in our town."],["form","Please fill out this form."],["rules","We follow the rules in class."],["invent","I want to invent a flying car."],["system","Our solar system has eight planets."],["create","Let's create a poster together."]];window.SB_TB=[["journey","Our journey to the beach was long."],["mountain","We climbed the tall mountain."],["brilliant","That was a brilliant idea!"],["enormous","An elephant is enormous."],["curious","The curious kitten looked inside the box."],["treasure","The pirates hid the treasure."],["celebrate","We celebrate my birthday every year."],["courage","It takes courage to try something new."],["important","It is important to drink water."],["library","I borrow books from the school library."],["favorite","Blue is my favorite color."],["popular","Football is a popular game."],["vegetable","A carrot is a vegetable."],["beautiful","The garden is beautiful in spring."],["different","A cat and a dog are different animals."],["question","May I ask a question?"],["gentle","Be gentle with the baby kitten."],["powerful","A lion is a powerful animal."],["kingdom","The king lived in a big kingdom."],["special","Today is a special day for us."],["jungle","Monkeys live in the jungle."],["strange","I heard a strange noise last night."],["whisper","Please whisper in the library."],["surprise","We planned a surprise party for Mom."]];
+
+/* ---- Spelling Bee · Round 3 inside Quiz Arena ----
+   Saved in the database (doc sbee/r3) so every screen sees the same game. Points come from:
+   Round 1 + 2 saved by the Spelling Bee game (doc game/current), plus 30 per correct Round 3 word.
+   Every word asked also adds 1 participation point to the Class Quest record (and undo takes it back). */
+const SB = { path: 'sbee/r3', W: 5, PTS: 30, doc: null, base: {}, parts: {}, root: null, scope: 'both', absent: {}, poll: null, busy: false, showWord: true, auto: true, flash: null, view: 'play', over: false };
+const sbNorm = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+const sbSids = () => Object.keys(S.students).filter(s => ['2A', '2B'].includes(S.students[s].cls));
+const sbInScope = sid => SB.scope === 'both' || S.students[sid].cls === SB.scope;
+async function sbLoadBase() {
+  const byName = {}; Object.keys(S.students).forEach(s => { byName[sbNorm(S.students[s].name)] = s; });
+  SB.base = {}; SB.parts = {};
+  try {
+    const sn = await DB.doc('game/current').get(), st = sn.exists ? (sn.data() || {}).state : null;
+    ((st && st.students) || []).forEach(x => {
+      const sid = byName[sbNorm(x.name)]; if (!sid) return; const r = x.res || {}, ok = k => (r[k] || []).filter(z => z.ok).length;
+      SB.parts[sid] = { r1: ok('R1') * 10, r2: ok('R2') * 20, p: x.pts || 0 }; SB.base[sid] = (ok('R1') * 10 + ok('R2') * 20);
+    });
+  } catch (e) { console.warn('sb base', e); }
+}
+async function sbLoad() {
+  let d = null;
+  try { const sn = await DB.doc(SB.path).get(); d = sn.exists ? sn.data() : null; } catch (e) { }
+  SB.doc = d && d.ev ? d : { v: 1, ev: [], order: [], asg: {}, absent: {} };
+  const all = sbSids(); const have = new Set(SB.doc.order);
+  qShuffle(all.filter(s => !have.has(s))).forEach(s => SB.doc.order.push(s));
+  SB.doc.order = SB.doc.order.filter(s => S.students[s]);
+  SB.doc.asg = SB.doc.asg || {}; all.forEach(s => { if (!SB.doc.asg[s]) SB.doc.asg[s] = qShuffle([...Array(window.SB_R3.length).keys()]).slice(0, SB.W); });
+  SB.absent = SB.doc.absent || {};
+}
+async function sbSave(mut) {
+  /* read the newest copy, apply one change, write it back: two screens cannot overwrite each other's answers */
+  if (SB.busy) return false; SB.busy = true;
+  try {
+    let cur = null; try { const sn = await DB.doc(SB.path).get(); cur = sn.exists ? sn.data() : null; } catch (e) { }
+    if (cur && cur.ev) { SB.doc.ev = cur.ev; SB.doc.order = cur.order || SB.doc.order; SB.doc.asg = Object.assign({}, SB.doc.asg, cur.asg || {}); SB.doc.absent = cur.absent || SB.doc.absent; }
+    mut(SB.doc); SB.absent = SB.doc.absent || {};
+    await DB.doc(SB.path).set(JSON.parse(JSON.stringify(SB.doc))); return true;
+  } catch (e) { toast('Could not save. Check the connection and try again.'); return false; }
+  finally { SB.busy = false; }
+}
+const sbEv = () => SB.doc.ev, sbW = () => sbEv().filter(e => e.k === 'w'), sbT = () => sbEv().filter(e => e.k === 't');
+function sbTotals() {
+  const t = {}, tb = {}; sbSids().forEach(s => { t[s] = SB.base[s] || 0; tb[s] = 0; });
+  sbEv().forEach(e => { if (!S.students[e.sid]) return; if (e.k === 'w' && e.ok) t[e.sid] += SB.PTS; if (e.k === 't' && e.ok) tb[e.sid]++; });
+  return { t, tb };
+}
+const sbCount = sid => sbW().filter(e => e.sid === sid).length;
+const sbPresent = () => sbSids().filter(s => sbInScope(s) && !SB.absent[s]);
+const sbDone = sid => sbCount(sid) >= SB.W;
+function sbRank(list) {
+  const { t, tb } = sbTotals(); const a = list.slice().sort((x, y) => t[y] - t[x] || tb[y] - tb[x] || S.students[x].name.localeCompare(S.students[y].name));
+  const pos = {}; a.forEach((s, i) => { pos[s] = i && t[s] === t[a[i - 1]] && tb[s] === tb[a[i - 1]] ? pos[a[i - 1]] : i + 1; });
+  return { a, pos, t, tb };
+}
+/* who is next: round-robin, one word each, five passes */
+function sbNext() {
+  const pres = SB.doc.order.filter(s => sbPresent().includes(s));
+  for (let p = 0; p < SB.W; p++) for (const sid of pres) { const c = sbCount(sid); if (c <= p && c < SB.W) return { k: 'w', sid, n: c }; }
+  const g = sbTieGroup(); if (g) {
+    const tc = sid => sbT().filter(e => e.sid === sid).length, mx = Math.max(...g.map(tc)); const low = g.find(s => tc(s) < mx); return { k: 't', sid: low || g[0], group: g };
+  }
+  return null;
+}
+/* ties for 1st to 3rd place among everyone who has finished Round 3 */
+function sbTieGroup() {
+  const fin = sbSids().filter(s => !SB.absent[s] && sbDone(s)); if (fin.length < 2) return null;
+  if (sbSids().some(s => sbInScope(s) && !SB.absent[s] && !sbDone(s))) return null;
+  const R = sbRank(fin); let i = 0;
+  while (i < R.a.length && i < 3) { let j = i; while (j + 1 < R.a.length && R.pos[R.a[j + 1]] === R.pos[R.a[i]]) j++; if (j > i) return R.a.slice(i, j + 1); i = j + 1; }
+  return null;
+}
+const sbWordOf = nx => nx.k === 'w' ? window.SB_R3[SB.doc.asg[nx.sid][nx.n] % window.SB_R3.length] : window.SB_TB[sbT().length % window.SB_TB.length];
+const sbStamp = e => ({ k: e.k, sid: e.sid, w: e.w, ok: e.ok, id: uid(), at: Date.now(), d: S.date });
+async function sbMark(ok) {
+  if (SB.busy || SB.over) return; const nx = SB.nx; if (!nx) return; const w = sbWordOf(nx); const ev = sbStamp({ k: nx.k, sid: nx.sid, w: w[0], ok });
+  if (ok) SND.save && SND.save(); else SND.buzz && SND.buzz();
+  const saved = await sbSave(d => { d.ev.push(ev); }); if (!saved) return;
+  if (ev.k === 'w') quizAward({ [ev.sid]: 1 }, 'participation', ev.d, 'Spelling Bee word (participation)');
+  SB.flash = { sid: ev.sid, ok, w: ev.w, k: ev.k }; sbRender();
+}
+async function sbUndo() {
+  if (SB.busy) return; const last = sbEv()[sbEv().length - 1]; if (!last) return;
+  const nm = S.students[last.sid] ? S.students[last.sid].name : 'student';
+  if (!await ask('Undo the last answer?', `${nm} · “${last.w}” marked ${last.ok ? 'correct' : 'wrong'}. It will be removed${last.k === 'w' ? ' and the participation point taken back' : ''}.`, 'Undo', true)) return;
+  const saved = await sbSave(d => { d.ev.pop(); }); if (!saved) return;
+  if (last.k === 'w') quizAward({ [last.sid]: -1 }, 'participation', last.d || S.date, 'Undo Spelling Bee word (participation)');
+  SB.over = false; SB.view = 'play'; SB.flash = null; sbRender(); toast('Last answer undone');
+}
+function sbSay(txt) { try { TTSX.say([{ t: txt }]); } catch (e) { } }
+function sbBoardRows() {
+  const ids = sbSids().filter(s => sbInScope(s) && !SB.absent[s]); return sbRank(ids);
+}
+function sbLeaderboardModal() {
+  const R = sbRank(sbSids().filter(s => !SB.absent[s] || true)); let tab = SB.scope === 'both' ? 'all' : SB.scope;
+  const box = h('div'); const paint = () => {
+    box.innerHTML = ''; const ids = sbSids().filter(s => tab === 'all' || S.students[s].cls === tab); const Q = sbRank(ids);
+    box.append(h('div', { class: 'sb3-tabs' }, ['all', '2A', '2B'].map(k => h('button', { class: 'btn' + (tab === k ? ' pri' : ''), onclick: () => { tab = k; paint(); } }, k === 'all' ? 'Grade 2' : 'Class ' + k))),
+      h('div', { class: 'sb3-tw' }, h('table', { class: 'sb3-t' }, h('tr', null, ['#', 'Student', 'Class', 'Round 1', 'Round 2', 'Round 3', 'Total'].map(x => h('th', null, x))),
+        Q.a.map(s => { const p = SB.parts[s] || { r1: 0, r2: 0 }, r3 = sbW().filter(e => e.sid === s && e.ok).length * SB.PTS, hasR3 = sbCount(s) > 0;
+          return h('tr', null, h('td', null, Q.pos[s]), h('td', null, h('span', { class: 'sb3-nm' }, qAv(s), S.students[s].name)), h('td', null, S.students[s].cls), h('td', null, p.r1), h('td', null, p.r2), h('td', null, hasR3 ? r3 : '–'), h('td', { class: 'sb3-tot' }, Q.t[s])); }))));
+  }; paint(); modal('Spelling Bee leaderboard', box, { size: 'lg' });
+}
+function sbPips(sid) {
+  const ev = sbW().filter(e => e.sid === sid); return h('div', { class: 'sb3-pips' }, [...Array(SB.W).keys()].map(i => h('i', { class: ev[i] ? (ev[i].ok ? 'g' : 'r') : (i === ev.length ? 'now' : '') }, ev[i] ? (ev[i].ok ? '✔' : '✘') : i + 1)));
+}
+function sbRender() {
+  if (!SB.root) return; const root = SB.root; root.innerHTML = '';
+  const pres = sbPresent(), played = sbW().filter(e => pres.includes(e.sid)).length, total = pres.length * SB.W; SB.nx = sbNext();
+  const R = sbBoardRows(), clsName = SB.scope === 'both' ? '2A + 2B' : SB.scope;
+  root.append(h('div', { class: 'qzg-top' }, h('b', { class: 'ttl' }, 'Spelling Bee · Round 3'), h('span', { class: 'cnt' }, 'Class ' + clsName + ' · ' + Math.min(played, total) + ' of ' + total + ' words'),
+    h('div', { class: 'prog' }, h('i', { style: { width: (total ? played / total * 100 : 0) + '%' } })), h('div', { class: 'sp' }),
+    h('button', { class: 'qb sb3-undo', disabled: !sbEv().length, onclick: sbUndo }, '↶ Undo'),
+    h('button', { class: 'qb', onclick: sbLeaderboardModal }, 'Leaderboard'),
+    h('button', { class: 'qb', onclick: () => { SB.view = SB.view === 'res' ? 'play' : 'res'; sbRender(); } }, SB.view === 'res' ? 'Back to game' : 'Results'),
+    h('button', { class: 'qb', html: icon(SND.muted ? 'mute' : 'sound'), 'aria-label': 'Sound', onclick: e => { SND.muted = !SND.muted; e.currentTarget.innerHTML = icon(SND.muted ? 'mute' : 'sound'); } }),
+    h('button', { class: 'qb', html: icon('x'), 'aria-label': 'Close', onclick: sbClose })));
+  const side = h('div', { class: 'sb3-side' }, h('h3', null, 'Spelling Bee points'), R.a.map((s, n) => h('div', { class: 'sb3-row' + (SB.nx && SB.nx.sid === s ? ' cur' : '') }, h('b', null, R.pos[s]), qAv(s), h('span', { class: 'nm' }, S.students[s].name), h('b', { class: 'pt' }, R.t[s]))));
+  const main = h('div', { class: 'sb3-main' });
+  if (SB.view === 'res' || !SB.nx) main.append(sbResults(R, !SB.nx)); else main.append(sbTurn(SB.nx));
+  root.append(h('div', { class: 'sb3-body' }, main, side));
+  if (SB.view === 'play' && SB.nx && SB.auto && SB.sayNext !== sbKey(SB.nx)) { SB.sayNext = sbKey(SB.nx); setTimeout(() => sbSay(sbWordOf(SB.nx)[0]), 350); }
+}
+const sbKey = nx => nx.k + nx.sid + (nx.n ?? sbT().length) + sbEv().length;
+function sbTurn(nx) {
+  const st = S.students[nx.sid], w = sbWordOf(nx), R = sbBoardRows(), isT = nx.k === 't';
+  const f = SB.flash; SB.flash = null;
+  const card = h('div', { class: 'sb3-card' },
+    f && S.students[f.sid] ? h('div', { class: 'sb3-last ' + (f.ok ? 'g' : 'r') }, (f.ok ? '✔ ' : '✘ ') + S.students[f.sid].name + ' · “' + f.w + '” ' + (f.ok ? (f.k === 'w' ? 'correct, +' + SB.PTS : 'correct') : 'wrong')) : null,
+    isT ? h('div', { class: 'sb3-tb' }, 'Tiebreaker word · sudden death') : null,
+    h('div', { class: 'sb3-who' }, h('span', { class: 'sb3-big' }, qAv(nx.sid)), h('div', null, h('h1', null, st.name), h('p', null, 'Class ' + st.cls + ' · Spelling Bee total ', h('b', null, R.t[nx.sid]), isT ? '' : ' · +' + SB.PTS + ' for a correct word'))),
+    isT ? null : sbPips(nx.sid),
+    h('div', { class: 'sb3-word' }, h('div', { class: 'wd' + (SB.showWord ? '' : ' hid') }, w[0]), h('p', { class: 'sn' + (SB.showWord ? '' : ' hid') }, w[1])),
+    h('div', { class: 'sb3-say' },
+      h('button', { class: 'qb', onclick: () => sbSay(w[0]) }, '🔊 Say the word'), h('button', { class: 'qb', onclick: () => sbSay(w[1]) }, '🔊 Say the sentence'),
+      h('button', { class: 'qb', onclick: () => { SB.showWord = !SB.showWord; sbRender(); } }, SB.showWord ? 'Hide word' : 'Show word'),
+      h('button', { class: 'qb', 'aria-pressed': String(SB.auto), onclick: () => { SB.auto = !SB.auto; sbRender(); } }, 'Auto-read: ' + (SB.auto ? 'on' : 'off'))),
+    h('div', { class: 'sb3-act' }, h('button', { class: 'sb3-bad', onclick: () => sbMark(false) }, '✘ Wrong'), h('button', { class: 'sb3-good', onclick: () => sbMark(true) }, '✔ Correct')));
+  return card;
+}
+function sbResults(R, finished) {
+  const top = R.a.slice(0, 3), box = h('div', { class: 'sb3-res' });
+  const pod = h('div', { class: 'qz-pod' }); [1, 0, 2].forEach(n => { const s = top[n]; if (!s) return; pod.append(h('div', { class: 'pd p' + (n + 1) }, qAv(s), h('b', null, S.students[s].name), h('span', { class: 'pts' }, R.t[s] + ' points'), h('div', { class: 'blk' }, R.pos[s]))); });
+  box.append(h('h1', null, finished ? 'Round 3 complete!' : 'Standings so far'), h('p', { class: 'sub' }, 'Spelling Bee points: Round 1 + Round 2 + Round 3'), pod);
+  const g = finished ? sbTieGroup() : null;
+  if (g) box.append(h('div', { class: 'sb3-tie' }, h('b', null, 'Tie for the top 3: '), g.map(s => S.students[s].name).join(', '), h('div', null, 'Play tiebreaker words, one each, until it is settled.'), h('button', { class: 'qbig go', onclick: () => { SB.view = 'play'; sbRender(); } }, 'Start the tiebreaker')));
+  else if (finished) box.append(h('p', { class: 'sb3-note' }, sbSids().some(s => !SB.absent[s] && !sbDone(s)) ? 'The other class has not played Round 3 yet. Their results will join this leaderboard when they do.' : 'No ties for the top 3.'));
+  return box;
+}
+async function sbClose() { clearInterval(SB.poll); SB.root && SB.root.remove(); document.body.classList.remove('qz-on'); SB.root = null; document.removeEventListener('keydown', SB.key); if (S.view === 'quiz') renderQuiz(); }
+function sbStart() {
+  SB.over = false; SB.view = 'play'; SB.sayNext = null; SB.root = h('div', { class: 'qzg sb3' }); document.body.append(SB.root); document.body.classList.add('qz-on');
+  SB.key = e => { if (!SB.root || document.querySelector('#modal-root .mk')) return; if (e.key === 'Escape') sbClose(); };
+  document.addEventListener('keydown', SB.key); sbRender();
+  /* the other screen's answers show up here within a few seconds */
+  SB.poll = setInterval(async () => {
+    if (SB.busy || !SB.root) return; try { const sn = await DB.doc(SB.path).get(), d = sn.exists ? sn.data() : null; if (d && d.ev && d.ev.length !== sbEv().length || (d && d.ev && d.ev.length && sbEv().length && d.ev[d.ev.length - 1].id !== sbEv()[sbEv().length - 1].id)) { SB.doc.ev = d.ev; SB.doc.absent = d.absent || SB.doc.absent; SB.absent = SB.doc.absent || {}; sbRender(); } } catch (e) { }
+  }, 4000);
+}
+async function openSpellingBeeR3() {
+  if (typeof DB === 'undefined' || !DB) { toast('Sign in first.'); return; }
+  await sbLoadBase(); await sbLoad();
+  const chosen = { v: null }, ab = {}; sbSids().forEach(s => { ab[s] = !!SB.absent[s]; });
+  const body = h('div', { class: 'sb3-setup' });
+  const paint = () => {
+    body.innerHTML = '';
+    const dn = c => sbSids().filter(s => S.students[s].cls === c && sbDone(s) ).length, tot = c => sbSids().filter(s => S.students[s].cls === c).length;
+    body.append(h('p', null, 'Which class is playing Round 3 now?'), h('div', { class: 'sb3-pick' }, ['2A', '2B', 'both'].map(k => h('button', { class: 'sb3-pk' + (chosen.v === k ? ' on' : ''), onclick: () => { chosen.v = k; paint(); } },
+      h('b', null, k === 'both' ? 'Both classes' : 'Class ' + k), h('small', null, k === 'both' ? dn('2A') + dn('2B') + ' of ' + (tot('2A') + tot('2B')) + ' finished' : dn(k) + ' of ' + tot(k) + ' finished')))));
+    if (chosen.v) {
+      body.append(h('p', null, 'Untick anyone who is absent today.'));
+      body.append(h('div', { class: 'sb3-att' }, sbSids().filter(s => chosen.v === 'both' || S.students[s].cls === chosen.v).sort((a, b) => S.students[a].cls.localeCompare(S.students[b].cls) || S.students[a].name.localeCompare(S.students[b].name)).map(s =>
+        h('label', { class: 'sb3-ck' }, h('input', Object.assign({ type: 'checkbox', onchange: e => { ab[s] = !e.target.checked; } }, ab[s] ? {} : { checked: 'checked' })), qAv(s), h('span', null, S.students[s].name, sbDone(s) ? ' (finished)' : '')))));
+      body.append(h('button', { class: 'btn pri big', onclick: async () => {
+        SB.scope = chosen.v; await sbSave(d => { d.absent = d.absent || {}; sbSids().forEach(s => { if (chosen.v === 'both' || S.students[s].cls === chosen.v) { if (ab[s]) d.absent[s] = true; else delete d.absent[s]; } }); });
+        m.close(); sbStart();
+      } }, 'Start Round 3'));
+    }
+  };
+  const m = modal('Spelling Bee · Round 3', body, { size: 'lg' }); paint();
+}
+
+async function openSbLeaderboard() { if (typeof DB === 'undefined' || !DB) { toast('Sign in first.'); return; } await sbLoadBase(); await sbLoad(); sbLeaderboardModal(); }
 
 /* ================= HTML Files: share any web page as it is, see who opened it, how long, and who submitted ================= */
 const hfMin = s => { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
