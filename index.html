@@ -5142,6 +5142,7 @@ async function loadHtmlAsg(box, quiet) {
     box.append(h('div', { class: 'card' }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('div', null, h('h3', { style: { fontSize: '20px' } }, x.title), h('div', { class: 'hint' }, who + (x.closed ? ' · closed' : ''))),
       h('div', { class: 'row' },
         h('button', { class: 'btn pri sm', onclick: () => isC ? openProgress(x, rs) : modal('Who finished: ' + x.title, h('div', null, rs.length ? hfWho(rs, os) : h('p', { class: 'hint' }, 'Nobody has finished yet.')), { footer: close => [h('button', { class: 'btn pri', onclick: close }, 'Close')] }) }, 'Who finished (' + rs.length + ')'),
+        h('button', { class: 'btn sm', onclick: () => hfEdit(x, () => loadHtmlAsg(box)) }, 'Edit'),
         h('button', { class: 'btn sm', onclick: () => det.classList.toggle('hide') }, 'Details'),
         h('button', { class: 'btn sm', onclick: () => copyText(link) }, 'Copy link'),
         h('button', { class: 'btn sm', onclick: async () => { await window.__sb.from('asg').update({ closed: !x.closed }).eq('code', x.code); loadHtmlAsg(box); } }, x.closed ? 'Open again' : 'Close'),
@@ -5150,7 +5151,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v89';
+const APP_V = 'cq-v90';
 let HL = null;
 const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
@@ -5280,6 +5281,36 @@ function hfWho(rs, os) {
   rs.slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).forEach(v => { const k = String(v.name).trim().toLowerCase(); if (seen.has(k)) return; seen.add(k); rows.push(h('div', { class: 'li' }, h('b', { class: 'grow' }, '✓ ' + v.name), h('span', { class: 'hint' }, hfAgo(v.created_at)), v.total > 0 ? h('span', { class: 'pill ' + (v.score / v.total >= .5 ? 'ok' : 'warn') }, v.score + '/' + v.total) : h('span', { class: 'pill warn' }, 'no score'))); });
   const still = os.filter(v => !seen.has(String(v.name).trim().toLowerCase()));
   return h('div', null, h('h4', null, 'Finished (' + rows.length + ')'), ...rows, still.length ? h('h4', { style: { marginTop: '14px' } }, 'Still reading (' + still.length + ')') : null, ...still.map(v => h('div', { class: 'li' }, h('b', { class: 'grow' }, v.name), h('span', { class: 'hint' }, v.qt > 0 ? 'score so far ' + v.score + '/' + v.qt : ''))));
+}
+
+async function hfEdit(x, done) {
+  const { data, error } = await window.__sb.from('asg').select('quiz').eq('code', x.code).single();
+  if (error || !data) return toast('Could not open it: ' + (error && error.message || ''));
+  const qz = data.quiz || {}, isC = x.kind === 'class', play = (S.cfg.cats || []).filter(c => c.on !== false && c.type !== 'check' && c.type !== 'attendance');
+  const st = { title: x.title, min: qz.hmin ?? 2, req: qz.hreq !== false, pts: +x.pts || 0, cat: qz.hcat || (play[0] || {}).id, file: '' };
+  const form = h('div'), seg = (opts, cur, on) => h('div', { class: 'seg' }, opts.map(([v, l]) => h('button', { class: v === cur ? 'on' : '', onclick: () => { on(v); draw(); } }, l)));
+  const ti = h('input', { type: 'text', value: st.title, maxlength: 80, style: { width: '100%' }, oninput: e => { st.title = e.target.value; } });
+  const files = Object.entries(S.htmls || {});
+  const draw = () => {
+    form.innerHTML = '';
+    form.append(h('div', { class: 'fld' }, h('label', null, 'Title'), ti),
+      h('div', { class: 'fld' }, h('label', null, 'Submit unlocks after at least'), seg([[0, 'No wait'], [1, '1 min'], [2, '2 min'], [3, '3 min'], [5, '5 min'], [10, '10 min']], st.min, v => { st.min = v; })),
+      h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: st.req, onchange: e => { st.req = e.target.checked; } }), 'Every answer box on the page must be filled before Submit'));
+    if (isC) form.append(h('div', { class: 'fld' }, h('label', null, 'Points for each mark the page gives'), seg([[0, 'No points'], [1, '+1'], [2, '+2'], [3, '+3']], st.pts, v => { st.pts = v; })),
+      h('div', { class: 'fld' }, h('label', null, 'Save the points to'), h('select', { onchange: e => { st.cat = e.target.value; } }, play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name)))));
+    form.append(h('div', { class: 'fld' }, h('label', null, 'Page'), h('select', { onchange: e => { st.file = e.target.value; } }, h('option', { value: '' }, 'Keep the page as it is'), files.map(([id, f]) => h('option', { value: id, selected: id === st.file }, 'Replace with: ' + f.title)))),
+      h('p', { class: 'hint' }, 'The link stays the same. Results and points already given do not change.'));
+  };
+  draw();
+  modal('Edit shared page', form, { footer: close => [h('button', { class: 'btn', onclick: close }, 'Cancel'), h('button', { class: 'btn pri', onclick: async e => {
+    const b = e.currentTarget, t = st.title.trim(); if (!t) return toast('Write a title'); b.disabled = true;
+    const q = { ...qz, hmin: st.min, hreq: st.req }; if (isC && st.cat) q.hcat = st.cat;
+    if (st.file) { const src = await hfSrc(st.file); if (!src) { b.disabled = false; return toast('Could not read that file'); } q.html = src; }
+    const upd = { title: t, quiz: q }; if (isC) upd.pts = st.pts;
+    const { error } = await window.__sb.from('asg').update(upd).eq('code', x.code);
+    if (error) { b.disabled = false; return toast('Could not save: ' + error.message); }
+    close(); toast('Saved'); done && done();
+  } }, 'Save changes')] });
 }
 
 /* ================= parent portal ================= */
