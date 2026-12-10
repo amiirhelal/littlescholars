@@ -4962,7 +4962,10 @@ function renderHtmlFiles() {
         h('button', { class: 'btn', onclick: async () => { const src = await hfSrc(id); if (!src) return toast('Could not open it'); const u = URL.createObjectURL(new Blob([src], { type: 'text/html' })); window.open(u, '_blank'); setTimeout(() => URL.revokeObjectURL(u), 60000); } }, 'Preview'),
         h('button', { class: 'ib', title: 'Delete', 'aria-label': 'Delete', html: icon('trash'), onclick: async () => { if (await ask('Delete this file?', 'Links already shared keep working. They have their own copy.', 'Delete', true)) { try { await DB.doc('html/' + id).delete(); await DB.doc('htmlsrc/' + id).delete(); delete S.htmls[id]; renderHtmlFiles(); } catch (e) { toast('Could not delete: ' + (e && e.message || e)); } } } })))));
   }
-  if (window.__sb) { const box = h('div', { id: 'hfBox' }); m.append(box); loadHtmlAsg(box); }
+  if (window.__sb) {
+    const box = h('div', { id: 'hfBox' }); m.append(box); loadHtmlAsg(box);
+    clearInterval(window.__hfPoll); window.__hfPoll = setInterval(() => { if (!box.isConnected || S.view !== 'html') return clearInterval(window.__hfPoll); if (document.querySelector('#modal-root .mk, #modal-root .modal') || HL) return; loadHtmlAsg(box, true); }, 5000);
+  }
 }
 async function hfAdd(file) {
   if (file.size > 3e6) return toast('That file is too big (over 3 MB)');
@@ -5009,8 +5012,8 @@ function hfAssign(id) {
     form.classList.add('hide'); b.remove(); const bx = $('#hfBox'); if (bx) loadHtmlAsg(bx);
   } }, 'Create link')] });
 }
-async function loadHtmlAsg(box) {
-  box.innerHTML = ''; box.append(h('h2', { class: 'qz-h2' }, 'Shared pages'), h('div', { class: 'hint' }, 'Loading…'));
+async function loadHtmlAsg(box, quiet) {
+  if (!quiet) { box.innerHTML = ''; box.append(h('h2', { class: 'qz-h2' }, 'Shared pages'), h('div', { class: 'hint' }, 'Loading…')); }
   const [a, r, o] = await Promise.all([window.__sb.from('asg').select('code,title,student,closed,created_at,kind,classes,roster,cat,pts').eq('cat', 'html').order('created_at', { ascending: false }), window.__sb.from('asg_res').select('id,code,name,score,total,pts,created_at,sid,detail').order('created_at', { ascending: false }), window.__sb.from('asg_open').select('code,k,sid,name,first_at,last_at,secs,scroll,clicks,filled,total,score,qt')]);
   box.innerHTML = ''; box.append(h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('h2', { class: 'qz-h2' }, 'Shared pages'), h('button', { class: 'btn sm', onclick: () => loadHtmlAsg(box) }, 'Refresh')));
   if (a.error || r.error || o.error) { box.append(h('div', { class: 'card' }, 'Could not load: ' + ((a.error || r.error || o.error).message))); return; }
@@ -5067,9 +5070,11 @@ async function loadHtmlAsg(box) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
+const APP_V = 'cq-v87';
 let HL = null;
 const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
+  try { const t = await fetch('sw.js', { cache: 'no-store' }).then(r => r.text()), m = /V='([^']+)'/.exec(t); if (m && m[1] !== APP_V && !await ask('Newer version available', 'This screen is running an old version (' + APP_V + '). Reload now to get the latest fixes?', 'Reload now')) { } else if (m && m[1] !== APP_V) return void location.reload(); } catch (e) { }
   const src0 = await hfSrc(hx.id); if (!src0) return toast('Could not open the file');
   let src = src0, k = src.toLowerCase().lastIndexOf('</body>'); src = k >= 0 ? src.slice(0, k) + HTML_TRK + HL_TRK + src.slice(k) : src + HTML_TRK + HL_TRK;
   const dup = new Set(), seen = new Set(); o.ids.forEach(s => { const f = firstName(S.students[s].name).toLowerCase(); seen.has(f) ? dup.add(f) : seen.add(f); });
@@ -5153,7 +5158,7 @@ function hlDraw() {
   if (!L.body) {
     L.turnEl = h('span', { class: 'cnt' });
     L.body = h('div', { class: 'hl-body' }, L.fr, side);
-    L.root.innerHTML = ''; L.root.append(h('div', { class: 'qzg-top' }, h('b', { class: 'ttl' }, L.hx.title), L.turnEl, h('div', { class: 'sp' }),
+    L.root.innerHTML = ''; L.root.append(h('div', { class: 'qzg-top' }, h('b', { class: 'ttl' }, L.hx.title), L.turnEl, h('small', { style: { opacity: .6 } }, APP_V), h('div', { class: 'sp' }),
       h('button', { class: 'qb', onclick: () => hlFinish() }, 'Finish'), h('button', { class: 'qb', html: icon('x'), 'aria-label': 'Close', onclick: hlClose })), L.body);
   } else L.body.replaceChild(side, L.body.lastChild);
   L.turnEl.textContent = 'Turn ' + L.turns;
