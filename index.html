@@ -3206,7 +3206,7 @@ function renderBoard() {
   main.append(grid);
 }
 function cardEl(sid) {
-  const st = S.students[sid], t = S.tot[sid] || 0, att = attOf(sid), admin = isAdmin();
+  const st = S.students[sid], t = (S.tot[sid] || 0) + ((typeof LIVEP !== 'undefined' && LIVEP[sid]) || 0), att = attOf(sid), admin = isAdmin();
   const sc = catById(S.sel), fast = admin && S.mode === 'fast';
   const c = h('div', { class: 'stu' + (att === 'a' || att === 'e' ? ' absent' : '') + (admin ? '' : ' ro'), 'data-id': sid, tabindex: 0, role: 'button', 'aria-label': st.name, onclick: () => { if (Date.now() - _lastTap < 700) return; cardTap(sid); }, onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cardTap(sid); } } });
   c.append(h('div', { class: 'avw', html: stuSvg(sid) + `<span class="badge${t < 0 ? ' neg' : ''}">${t}</span>` }));
@@ -4639,9 +4639,40 @@ async function syncRosters() {
     }
   } catch (e) { console.error(e); }
 }
+/* live points: while a student is still answering a class link, show the points they have right now on the board (display only; real points are added on Submit by homeSync) */
+const LIVEP = {}; let _lpBusy = false;
+async function liveSync() {
+  if (_lpBusy || !window.__sb || !isAdmin() || S.view !== 'board' || !Object.keys(S.students).length) return; _lpBusy = true;
+  try {
+    const since = new Date(Date.now() - 3 * 60000).toISOString();
+    const { data: os } = await window.__sb.from('asg_open').select('code,sid,score,last_at').gte('last_at', since).gt('score', 0).not('sid', 'is', null);
+    const next = {};
+    if (os && os.length) {
+      const codes = [...new Set(os.map(o => o.code))];
+      const [{ data: as }, { data: rs }] = await Promise.all([window.__sb.from('asg').select('code,kind,pts').in('code', codes).eq('kind', 'class'), window.__sb.from('asg_res').select('code,sid').in('code', codes)]);
+      const pm = {}; (as || []).forEach(a => { if (+a.pts > 0) pm[a.code] = Math.min(+a.pts, 20); });
+      const done = new Set((rs || []).map(r => r.code + '|' + r.sid));
+      os.forEach(o => { if (pm[o.code] && !done.has(o.code + '|' + o.sid) && S.students[o.sid]) next[o.sid] = (next[o.sid] || 0) + Math.floor(o.score) * pm[o.code]; });
+    }
+    const ids = new Set([...Object.keys(LIVEP), ...Object.keys(next)]);
+    ids.forEach(sid => {
+      const a = LIVEP[sid] || 0, b = next[sid] || 0; if (a === b) return;
+      if (b) LIVEP[sid] = b; else delete LIVEP[sid];
+      const card = refreshCard(sid); if (b > a && card) livePop(card, b - a, sid);
+    });
+  } catch (e) { console.error(e); } finally { _lpBusy = false; }
+}
+function livePop(card, d, sid) {
+  SND.plus(); if (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  card.classList.remove('bounce'); void card.offsetWidth; card.classList.add('bounce');
+  card.append(h('div', { class: 'pop p' }, '+' + d));
+  const cols = ['#FFC83D', '#2B3FC2', '#1F9D55', '#F06FA3', '#3E9BE0']; for (let i = 0; i < 9; i++) { const a = Math.random() * 6.28, r = 40 + Math.random() * 50; card.append(h('i', { class: 'spark', style: { left: '50%', top: '38%', background: cols[i % 5], '--dx': Math.cos(a) * r + 'px', '--dy': Math.sin(a) * r - 20 + 'px' } })); }
+  setTimeout(() => card.querySelectorAll('.pop,.spark').forEach(x => x.remove()), 1100);
+}
 function startHomeSync() {
   if (_hs) return; homeSync();
   _hs = setInterval(() => { if (!document.hidden) homeSync(); }, 20000);
+  setInterval(() => { if (!document.hidden) liveSync(); }, 4000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) homeSync(); });
 }
 async function openAsgDetail(v) {
@@ -5156,7 +5187,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v93';
+const APP_V = 'cq-v92';
 let HL = null;
 const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
