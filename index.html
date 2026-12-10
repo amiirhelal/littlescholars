@@ -1292,6 +1292,20 @@ body[data-view=board].rail #bar>*{flex-shrink:0}
 .pk-opt .l.cb{border-radius:6px}.pk-opt.pick .l.cb{background:#0E7C86;color:#fff;border-color:#0E7C86}
 
 .pg-sec.warn .pg-sh b{color:#B45309}.pg-sec.warn .pg-sh span{background:#FFF0D1;color:#B45309}
+.hl-body{flex:1;display:flex;gap:14px;padding:4px 14px 14px;min-height:0}
+.hl-f{flex:1;min-width:0;border:0;border-radius:16px;background:#fff}
+.hl-side{width:310px;flex:none;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.hl-who{display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:rgba(255,255,255,.14);border:3px solid var(--tc,#FFC83D)}
+.hl-who small{display:block;opacity:.85}.hl-who b{font-family:"Display",sans-serif;font-size:22px}
+.hl-sc{text-align:center;background:#FFF6E3;color:#1B2150;border-radius:16px;padding:10px}
+.hl-gain{display:block;font-family:"Display",sans-serif;font-size:52px;line-height:1.1}
+.hl-det{color:#5A6190}
+.hl-adj{display:flex;align-items:center;justify-content:center;gap:12px}
+.hl-h{font-weight:800;opacity:.85;margin-top:4px}
+.hl-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.1)}.hl-row.on{background:rgba(255,200,61,.3)}
+.hl-row .qnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hl-list{display:flex;flex-direction:column;gap:6px}
+@media(max-width:800px){.hl-body{flex-direction:column}.hl-f{min-height:55vh}.hl-side{width:auto}}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -4079,8 +4093,8 @@ function openQuizEditor(id, seed, ext) {
   });
 }
 /* ---- setup: class, mode, students, teams ---- */
-function openQuizSetup(qid) {
-  const quiz = S.quizzes[qid]; if (!quiz) return;
+function openQuizSetup(qid, hx) {
+  const quiz = hx ? { title: hx.title, secs: 0 } : S.quizzes[qid]; if (!quiz) return;
   const play = (S.cfg.cats || []).filter(c => c.on !== false && c.type !== 'check' && c.type !== 'attendance');
   const st = { clss: new Set([S.cls]), mode: LS.get('qz_mode') === 'team' ? 'team' : 'single', how: LS.get('qz_how') === 'seat' ? 'seat' : 'all', turns: false, sel: new Set(), secs: quiz.secs ?? 20, pts: 1, cat: (play.find(c => c.id === 'participation') || play[0] || {}).id, shuffleQ: false, nt: 3, asg: {} };
   const allIds = () => activeClasses().filter(c => st.clss.has(c.id)).flatMap(c => classStudents(c.id));
@@ -4115,11 +4129,11 @@ function openQuizSetup(qid) {
       box.append(h('div', { class: 'fld' }, h('label', null, 'Teams'), h('div', { class: 'qz-quick' }, seg([2, 3, 4, 5, 6].map(n => [n, n + ' teams']), st.nt, v => { st.nt = v; deal(); draw(); }), h('button', { class: 'btn sm', onclick: () => { deal(); draw(); } }, 'Shuffle teams')), cols, h('p', { class: 'hint' }, 'Tap a student to move them to the next team.')));
     }
     box.append(h('div', { class: 'qz-row' },
-      h('div', { class: 'fld' }, h('label', null, 'Time per question'), seg(QSECS.slice(0, 7).map(v => [v, v ? v + 's' : 'Off']), st.secs, v => { st.secs = v; draw(); })),
-      h('div', { class: 'fld' }, h('label', null, 'Points for a right answer'), seg([1, 2, 3].map(v => [v, '+' + v]), st.pts, v => { st.pts = v; draw(); }))));
+      hx ? null : h('div', { class: 'fld' }, h('label', null, 'Time per question'), seg(QSECS.slice(0, 7).map(v => [v, v ? v + 's' : 'Off']), st.secs, v => { st.secs = v; draw(); })),
+      h('div', { class: 'fld' }, h('label', null, hx ? 'Points for each mark the page gives' : 'Points for a right answer'), seg([1, 2, 3].map(v => [v, '+' + v]), st.pts, v => { st.pts = v; draw(); }))));
     const sel = h('select', { onchange: e => { st.cat = e.target.value; } }, play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name)));
     box.append(h('div', { class: 'qz-row' }, h('div', { class: 'fld' }, h('label', null, 'Save the points to'), sel),
-      h('label', { class: 'qz-ck' }, h('input', { type: 'checkbox', checked: st.shuffleQ, onchange: e => { st.shuffleQ = e.target.checked; } }), 'Shuffle the questions')));
+      hx ? null : h('label', { class: 'qz-ck' }, h('input', { type: 'checkbox', checked: st.shuffleQ, onchange: e => { st.shuffleQ = e.target.checked; } }), 'Shuffle the questions')));
   };
   draw();
   modal(quiz.title, box, {
@@ -4130,9 +4144,10 @@ function openQuizSetup(qid) {
         if (!st.cat) return toast('Choose where to save the points');
         if (st.mode === 'team' && ids.length < st.nt) return toast('You need at least one student per team');
         const teams = st.mode === 'team' ? Array.from({ length: st.nt }, (_, t) => ({ name: QTEAM[t][0], color: QTEAM[t][1], members: ids.filter(s => st.asg[s] === t) })) : null;
+        if (hx) { close(); return startHtmlLive(hx, { mode: st.mode === 'team' ? 'team' : 'seat', ids, teams, pts: st.pts, cat: st.cat, cls: [...st.clss] }); }
         close(); startQuiz(quiz, { mode: st.mode === 'team' ? 'team' : 'seat', turns: st.mode === 'team', ids, teams, secs: st.secs, pts: st.pts, cat: st.cat, cls: [...st.clss], shuffleQ: st.shuffleQ });
       }
-    }, 'Start quiz')]
+    }, hx ? 'Start' : 'Start quiz')]
   });
 }
 
@@ -4942,6 +4957,7 @@ function renderHtmlFiles() {
       h('h3', null, f.title),
       h('div', { class: 'qz-act' },
         h('button', { class: 'btn pri', onclick: () => hfAssign(id) }, h('span', { html: icon('share') }), 'Share'),
+        h('button', { class: 'btn gold', onclick: () => openQuizSetup(null, { id, title: f.title }) }, 'Play live'),
         h('button', { class: 'btn', onclick: async () => { const src = await hfSrc(id); if (!src) return toast('Could not open it'); const u = URL.createObjectURL(new Blob([src], { type: 'text/html' })); window.open(u, '_blank'); setTimeout(() => URL.revokeObjectURL(u), 60000); } }, 'Preview'),
         h('button', { class: 'ib', title: 'Delete', 'aria-label': 'Delete', html: icon('trash'), onclick: async () => { if (await ask('Delete this file?', 'Links already shared keep working. They have their own copy.', 'Delete', true)) { try { await DB.doc('html/' + id).delete(); await DB.doc('htmlsrc/' + id).delete(); delete S.htmls[id]; renderHtmlFiles(); } catch (e) { toast('Could not delete: ' + (e && e.message || e)); } } } })))));
   }
@@ -5049,6 +5065,94 @@ async function loadHtmlAsg(box) {
   });
 }
 
+/* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
+let HL = null;
+async function startHtmlLive(hx, o) {
+  const src0 = await hfSrc(hx.id); if (!src0) return toast('Could not open the file');
+  let src = src0, k = src.toLowerCase().lastIndexOf('</body>'); src = k >= 0 ? src.slice(0, k) + HTML_TRK + src.slice(k) : src + HTML_TRK;
+  const dup = new Set(), seen = new Set(); o.ids.forEach(s => { const f = firstName(S.students[s].name).toLowerCase(); seen.has(f) ? dup.add(f) : seen.add(f); });
+  const multi = new Set(o.ids.map(x => S.students[x].cls)).size > 1, team = o.mode === 'team';
+  HL = { hx, o, team, tot: {}, turns: 0, cur: null, base: 0, last: undefined, tt: undefined, adj: 0, queues: {}, date: S.date, saved: false, over: false,
+    nm: s => dup.has(firstName(S.students[s].name).toLowerCase()) ? shortName(S.students[s].name) + (multi ? ' (' + S.students[s].cls + ')' : '') : firstName(S.students[s].name) };
+  const L = HL;
+  L.pick = (pool, qk) => { let qu = L.queues[qk]; if (!qu || !qu.length) qu = L.queues[qk] = qShuffle(pool); return qu.pop(); };
+  L.root = h('div', { class: 'qzg hl' }); document.body.append(L.root); document.body.classList.add('qz-on');
+  L.fr = h('iframe', { class: 'hl-f', title: hx.title, allow: 'autoplay; clipboard-write', sandbox: 'allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads' });
+  L.load = () => { L.last = undefined; L.base = 0; L.fr.srcdoc = src; };
+  L.msg = e => {
+    const d = e.data; if (!d || !d.cqt || !L || e.source !== L.fr.contentWindow) return;
+    if (d.sc && isFinite(d.sc.s) && d.sc.t > 0) { L.last = +d.sc.s; L.tt = +d.sc.t; } hlRefresh();
+  };
+  window.addEventListener('message', L.msg);
+  L.load(); hlNext(true);
+}
+const hlKey = () => HL.team ? HL.cur.t : HL.cur.sid;
+const hlGain = () => { const L = HL; if (!L.cur) return 0; const dl = L.last === undefined ? 0 : Math.max(0, L.last - L.base); return Math.max(0, Math.round((dl + L.adj) * 10) / 10 * L.o.pts); };
+function hlCommit() { const L = HL; if (!L.cur) return; const g = hlGain(), key = hlKey(); L.tot[key] = (L.tot[key] || 0) + g; L.cur.got = g; }
+function hlNext(first) {
+  const L = HL; if (!first) hlCommit();
+  const o = L.o;
+  if (L.team) { const ts = o.teams.map((t, k) => k).filter(k => o.teams[k].members.length), t = L.pick(ts, 'tt'); L.cur = { t, sid: L.pick(o.teams[t].members, 'tm' + t) }; }
+  else L.cur = { sid: L.pick(o.ids, 'seat') };
+  L.turns++; L.base = L.last === undefined ? 0 : L.last; L.adj = 0; hlDraw();
+}
+function hlRows() {
+  const L = HL, o = L.o, k0 = hlKey();
+  const rows = L.team ? o.teams.map((t, k) => ({ key: k, name: t.name, color: t.color, sub: t.members.length + ' students' })) : o.ids.map(s => ({ key: s, sid: s, name: L.nm(s) }));
+  rows.forEach(r => { r.pts = (L.tot[r.key] || 0) + (!L.over && L.cur && r.key === k0 ? hlGain() : 0); });
+  return rows.sort((a, b) => b.pts - a.pts || String(a.name).localeCompare(b.name));
+}
+function hlDraw() {
+  const L = HL; if (!L || L.over) return;
+  const c = L.cur, o = L.o, tm = L.team ? o.teams[c.t] : null;
+  const card = h('div', { class: 'hl-who', style: tm ? { '--tc': tm.color } : {} }, qAv(c.sid), h('div', null, h('small', null, tm ? tm.name + ' plays' : 'Now playing'), h('b', null, L.nm(c.sid))));
+  L.gainEl = h('b', { class: 'hl-gain' }); L.detEl = h('small', { class: 'hint hl-det' }); L.list = h('div', { class: 'hl-list' });
+  const adj = (d) => h('button', { class: 'qb', onclick: () => { L.adj += d; hlRefresh(); } }, (d > 0 ? '+' : '−') + '1');
+  const side = h('div', { class: 'hl-side' }, card,
+    h('div', { class: 'hl-sc' }, h('small', null, 'Points this turn'), L.gainEl, L.detEl),
+    h('div', { class: 'hl-adj' }, adj(-1), h('span', null, 'Adjust'), adj(1)),
+    h('button', { class: 'qbig go', onclick: () => { SND.reveal(); hlNext(); } }, 'Next turn'),
+    h('button', { class: 'qb', onclick: () => { L.adj = 0; L.load(); } }, 'Restart the page'),
+    h('div', { class: 'hl-h' }, 'Scoreboard'), L.list);
+  if (!L.body) {
+    L.turnEl = h('span', { class: 'cnt' });
+    L.body = h('div', { class: 'hl-body' }, L.fr, side);
+    L.root.innerHTML = ''; L.root.append(h('div', { class: 'qzg-top' }, h('b', { class: 'ttl' }, L.hx.title), L.turnEl, h('div', { class: 'sp' }),
+      h('button', { class: 'qb', onclick: () => hlFinish() }, 'Finish'), h('button', { class: 'qb', html: icon('x'), 'aria-label': 'Close', onclick: hlClose })), L.body);
+  } else L.body.replaceChild(side, L.body.lastChild);
+  L.turnEl.textContent = 'Turn ' + L.turns;
+  hlRefresh(true);
+}
+function hlRefresh(force) {
+  const L = HL; if (!L || L.over || !L.gainEl) return;
+  const g = hlGain(); L.gainEl.textContent = '+' + g;
+  L.detEl.textContent = L.last === undefined ? 'No score seen yet. If the page shows none, use the +1 button.' : `Page score: ${L.last} of ${L.tt}`;
+  L.list.innerHTML = ''; const k0 = hlKey();
+  hlRows().forEach((r, n) => L.list.append(h('div', { class: 'hl-row' + (r.key === k0 ? ' on' : '') }, h('b', null, n + 1), r.sid ? qAv(r.sid) : h('span', { class: 'qtb', style: { background: r.color } }, r.name.replace(/^Team /, '')), h('span', { class: 'qnm' }, r.name), h('b', { class: 'qpt' }, r.pts))));
+}
+function hlAward() {
+  const L = HL, map = {}; if (L.team) L.o.teams.forEach((t, k) => { const n = L.tot[k] || 0; if (n) t.members.forEach(m => { map[m] = n; }); }); else L.o.ids.forEach(s => { const n = L.tot[s] || 0; if (n) map[s] = n; });
+  return map;
+}
+function hlFinish() {
+  const L = HL; if (!L || L.over) return; hlCommit(); L.over = true;
+  const rows = hlRows(), award = hlAward(), total = Object.values(award).reduce((a, b) => a + b, 0), cat = catById(L.o.cat);
+  const save = h('button', { class: 'qbig go', onclick: e => { quizAward(award, L.o.cat, L.date, `HTML game points (${L.hx.title})`); L.saved = true; e.currentTarget.disabled = true; e.currentTarget.textContent = 'Saved ✓'; SND.save(); toast(`Saved to ${fmtDay(L.date)}: ${cat.name}`); } }, total ? `Save points to ${fmtDay(L.date)}` : 'No points to save');
+  if (!total) save.disabled = true;
+  L.root.innerHTML = ''; L.root.classList.add('done');
+  L.root.append(h('div', { class: 'qz-res' }, h('h1', null, 'Game complete!'), h('p', { class: 'sub' }, L.hx.title),
+    h('div', { class: 'qz-rank' }, rows.map((r, n) => h('div', { class: 'qz-row3' }, h('b', null, n + 1), r.sid ? qAv(r.sid) : h('span', { class: 'qtb', style: { background: r.color } }, r.name.replace(/^Team /, '')), h('span', { class: 'qnm' }, r.name), h('b', null, r.pts)))),
+    h('div', { class: 'qz-save' }, L.team && total ? h('p', null, 'Every member of a team gets that team’s points.') : null, h('p', null, total ? `${Object.keys(award).length} students will receive points in “${cat.name}”.` : ''), save),
+    h('div', { class: 'qz-end' }, h('button', { class: 'qb', onclick: () => hlClose(true) }, 'Close'), h('button', { class: 'qb', onclick: () => { const hx = L.hx; hlClose(true); openQuizSetup(null, hx); } }, 'Play again'))));
+  SND.level();
+}
+async function hlClose(force) {
+  const L = HL; if (!L) return;
+  if (!force && !L.over && Object.keys(L.tot).length + (L.cur ? 1 : 0) && !await ask('Close the game?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
+  if (!force && L.over && !L.saved && Object.keys(hlAward()).length && !await ask('Close the game?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
+  window.removeEventListener('message', L.msg); L.root.remove(); document.body.classList.remove('qz-on'); HL = null;
+}
+
 /* ================= parent portal ================= */
 let parWk = null;
 function parentGate(msg) {
@@ -5101,6 +5205,7 @@ function renderParent() {
 }
 
 /* ===== Assigned quiz: a student opens the link, no login, same game experience as in class ===== */
+const HTML_TRK = '<script>(function(){var P=parent,c=0,mx=0;function sc(){return mx}function send(){var tot=0,fil=0,seen={};document.querySelectorAll("input,select,textarea").forEach(function(e){var t=(e.type||"").toLowerCase();if(/hidden|button|submit|reset|image|file|checkbox|range|color/.test(t))return;if(t==="radio"){var n=e.name||"r";if(seen[n]===undefined)seen[n]=0;if(e.checked)seen[n]=1;return}if(e.offsetParent===null)return;tot++;if(e.tagName==="SELECT"){if(e.selectedIndex>0)fil++}else if(e.value&&String(e.value).trim())fil++});for(var k in seen){tot++;if(seen[k])fil++}var g=grade();if(g&&(g.k==="pg"||g.k==="sc")){fil=g.d;tot=g.t}P.postMessage({cqt:1,scroll:Math.round(sc()*100),clicks:c,filled:fil,total:tot,sc:g},"*")}function nz(v){return String(v||"").toLowerCase().replace(/[^a-z0-9\\u0600-\\u06ff ]/g," ").replace(/\\s+/g," ").trim()}function yes(e){var v=e.getAttribute("data-correct");return v!==null&&v!=="false"&&v!=="0"}function grade(){try{var w=window.cqScore;if(w&&+w.total>0)return{s:+w.score,t:+w.total,k:"file"};var WP=window.P,WS=window.S;if(WS&&WP&&WP.length&&WP[0]&&WP[0].qs&&WS.length===WP.length){var T=0,C=0,D=0,i,j;for(i=0;i<WP.length;i++){T+=WP[i].qs.length;C+=WS[i].score;for(j=0;j<WS[i].done.length;j++)if(WS[i].done[j])D++}return{s:C,t:T,k:"pg",d:D}}var WC=window.SC;if(WC&&+WC.total>0&&typeof WC.got==="number"){var dn=0,kk;for(kk in (WC.done||{}))dn++;return{s:WC.got,t:+WC.total,k:"sc",d:dn}}var ns=["score","points","correct","right","got","stars"],nt=["total","max","maxScore","totalQuestions","numQuestions","questionCount"],i1,j1,x1,y1,ob,oi,on=["state","game","G","STATE","quiz","Quiz","app","App"];for(i1=0;i1<ns.length;i1++)for(j1=0;j1<nt.length;j1++){x1=window[ns[i1]];y1=window[nt[j1]];if(typeof x1==="number"&&typeof y1==="number"&&y1>0&&y1<=500&&x1>=0&&x1<=y1)return{s:x1,t:y1,k:"gl"}}for(oi=0;oi<on.length;oi++){ob=window[on[oi]];if(!ob||typeof ob!=="object")continue;for(i1=0;i1<ns.length;i1++)for(j1=0;j1<nt.length;j1++){x1=ob[ns[i1]];y1=ob[nt[j1]];if(typeof x1==="number"&&typeof y1==="number"&&y1>0&&y1<=500&&x1>=0&&x1<=y1)return{s:x1,t:y1,k:"gl"}}}var els=document.querySelectorAll("[id*=score i],[class*=score i],[id^=star i],[class~=star],[class~=stars],[id*=point i],[class*=point i],[id*=result i],[id*=mark i]"),ei,bst=null,mm;for(ei=0;ei<els.length;ei++){if(els[ei].offsetParent===null)continue;mm=/(\\d+(?:\\.\\d+)?)\\s*(?:\\/|out of)\\s*(\\d+)/i.exec(els[ei].textContent||"");if(mm&&/page|question|step|level|round|slide|week|day|lesson/i.test(els[ei].textContent))mm=null;if(mm&&+mm[2]>0&&+mm[2]<=500&&+mm[1]<=+mm[2])bst={s:+mm[1],t:+mm[2],k:"dom"}}if(bst)return bst;var t=0,o=0,seen={};document.querySelectorAll("input,select,textarea").forEach(function(e){var ty=(e.type||"").toLowerCase();if(e.tagName==="SELECT"){var os=[].slice.call(e.options);if(!os.some(function(x){return x.hasAttribute("data-correct")}))return;t++;var so=os[e.selectedIndex];if(so&&yes(so))o++;return}if(ty==="radio"){var n=e.name||"r";if(!document.querySelector("input[name=\\""+n+"\\"][data-correct]"))return;if(seen[n]===undefined){seen[n]=1;t++}if(e.checked&&yes(e))o++;return}var a=e.getAttribute("data-answer");if(a===null||/hidden|button|submit|reset|checkbox/.test(ty))return;t++;var v=nz(e.value);if(v&&a.split("|").some(function(x){return nz(x)===v}))o++});if(t>0)return{s:o,t:t,k:"key"};var tx=(document.body&&document.body.innerText||"").slice(0,200000),m,r=null,re=/(?:score|result|you got|you scored|marks?|points?|total)\\D{0,25}?(\\d+(?:\\.\\d+)?)\\s*(?:\\/|out of)\\s*(\\d+)|(\\d+(?:\\.\\d+)?)\\s*(?:\\/|out of)\\s*(\\d+)\\s*(?:correct|right|questions)/gi;while((m=re.exec(tx))){var a1=+(m[1]||m[3]),b1=+(m[2]||m[4]);if(b1>0&&b1<=500&&a1<=b1)r={s:a1,t:b1,k:"text"}}return r}catch(x){return null}}function chk(el){var d=el.scrollHeight-el.clientHeight;if(d<=24)return;var r=el.scrollTop/d;if(r>mx)mx=r}document.addEventListener("scroll",function(e){var t=e.target;chk(t===document||!t.scrollHeight?(document.scrollingElement||document.documentElement):t);send()},true);document.addEventListener("click",function(){c++},true);document.addEventListener("input",send,true);document.addEventListener("change",send,true);function init(){var d=document.scrollingElement||document.documentElement;if(d.scrollHeight-d.clientHeight<=24)mx=1;send()}window.addEventListener("load",function(){setTimeout(init,600)});setInterval(send,2500)})();<\/script>';
 const SOLO_OWNER = 'Mr. Amir Helal';
 async function soloBoot(code) { window.__solo = true;
   document.body.classList.add('qz-on', 'solo-on');
@@ -5154,7 +5259,7 @@ async function soloBoot(code) { window.__solo = true;
   /* ===== HTML page: the page runs as it is, we only watch reading time, scrolling and answers, then the student submits ===== */
   function htmlPlay() {
     const need = Math.round((+A.hmin || 0) * 60), req = A.hreq !== false, V = { secs: 0, scroll: 0, clicks: 0, filled: 0, total: 0, score: 0, qt: 0 };
-    const trk = '<script>(function(){var P=parent,c=0,mx=0;function sc(){return mx}function send(){var tot=0,fil=0,seen={};document.querySelectorAll("input,select,textarea").forEach(function(e){var t=(e.type||"").toLowerCase();if(/hidden|button|submit|reset|image|file|checkbox|range|color/.test(t))return;if(t==="radio"){var n=e.name||"r";if(seen[n]===undefined)seen[n]=0;if(e.checked)seen[n]=1;return}if(e.offsetParent===null)return;tot++;if(e.tagName==="SELECT"){if(e.selectedIndex>0)fil++}else if(e.value&&String(e.value).trim())fil++});for(var k in seen){tot++;if(seen[k])fil++}var g=grade();if(g&&(g.k==="pg"||g.k==="sc")){fil=g.d;tot=g.t}P.postMessage({cqt:1,scroll:Math.round(sc()*100),clicks:c,filled:fil,total:tot,sc:g},"*")}function nz(v){return String(v||"").toLowerCase().replace(/[^a-z0-9\\u0600-\\u06ff ]/g," ").replace(/\\s+/g," ").trim()}function yes(e){var v=e.getAttribute("data-correct");return v!==null&&v!=="false"&&v!=="0"}function grade(){try{var w=window.cqScore;if(w&&+w.total>0)return{s:+w.score,t:+w.total,k:"file"};var WP=window.P,WS=window.S;if(WS&&WP&&WP.length&&WP[0]&&WP[0].qs&&WS.length===WP.length){var T=0,C=0,D=0,i,j;for(i=0;i<WP.length;i++){T+=WP[i].qs.length;C+=WS[i].score;for(j=0;j<WS[i].done.length;j++)if(WS[i].done[j])D++}return{s:C,t:T,k:"pg",d:D}}var WC=window.SC;if(WC&&+WC.total>0&&typeof WC.got==="number"){var dn=0,kk;for(kk in (WC.done||{}))dn++;return{s:WC.got,t:+WC.total,k:"sc",d:dn}}var ns=["score","points","correct","right","got","stars"],nt=["total","max","maxScore","totalQuestions","numQuestions","questionCount"],i1,j1,x1,y1,ob,oi,on=["state","game","G","STATE","quiz","Quiz","app","App"];for(i1=0;i1<ns.length;i1++)for(j1=0;j1<nt.length;j1++){x1=window[ns[i1]];y1=window[nt[j1]];if(typeof x1==="number"&&typeof y1==="number"&&y1>0&&y1<=500&&x1>=0&&x1<=y1)return{s:x1,t:y1,k:"gl"}}for(oi=0;oi<on.length;oi++){ob=window[on[oi]];if(!ob||typeof ob!=="object")continue;for(i1=0;i1<ns.length;i1++)for(j1=0;j1<nt.length;j1++){x1=ob[ns[i1]];y1=ob[nt[j1]];if(typeof x1==="number"&&typeof y1==="number"&&y1>0&&y1<=500&&x1>=0&&x1<=y1)return{s:x1,t:y1,k:"gl"}}}var els=document.querySelectorAll("[id*=score i],[class*=score i],[id^=star i],[class~=star],[class~=stars],[id*=point i],[class*=point i],[id*=result i],[id*=mark i]"),ei,bst=null,mm;for(ei=0;ei<els.length;ei++){if(els[ei].offsetParent===null)continue;mm=/(\\d+(?:\\.\\d+)?)\\s*(?:\\/|out of)\\s*(\\d+)/i.exec(els[ei].textContent||"");if(mm&&/page|question|step|level|round|slide|week|day|lesson/i.test(els[ei].textContent))mm=null;if(mm&&+mm[2]>0&&+mm[2]<=500&&+mm[1]<=+mm[2])bst={s:+mm[1],t:+mm[2],k:"dom"}}if(bst)return bst;var t=0,o=0,seen={};document.querySelectorAll("input,select,textarea").forEach(function(e){var ty=(e.type||"").toLowerCase();if(e.tagName==="SELECT"){var os=[].slice.call(e.options);if(!os.some(function(x){return x.hasAttribute("data-correct")}))return;t++;var so=os[e.selectedIndex];if(so&&yes(so))o++;return}if(ty==="radio"){var n=e.name||"r";if(!document.querySelector("input[name=\\""+n+"\\"][data-correct]"))return;if(seen[n]===undefined){seen[n]=1;t++}if(e.checked&&yes(e))o++;return}var a=e.getAttribute("data-answer");if(a===null||/hidden|button|submit|reset|checkbox/.test(ty))return;t++;var v=nz(e.value);if(v&&a.split("|").some(function(x){return nz(x)===v}))o++});if(t>0)return{s:o,t:t,k:"key"};var tx=(document.body&&document.body.innerText||"").slice(0,200000),m,r=null,re=/(?:score|result|you got|you scored|marks?|points?|total)\\D{0,25}?(\\d+(?:\\.\\d+)?)\\s*(?:\\/|out of)\\s*(\\d+)|(\\d+(?:\\.\\d+)?)\\s*(?:\\/|out of)\\s*(\\d+)\\s*(?:correct|right|questions)/gi;while((m=re.exec(tx))){var a1=+(m[1]||m[3]),b1=+(m[2]||m[4]);if(b1>0&&b1<=500&&a1<=b1)r={s:a1,t:b1,k:"text"}}return r}catch(x){return null}}function chk(el){var d=el.scrollHeight-el.clientHeight;if(d<=24)return;var r=el.scrollTop/d;if(r>mx)mx=r}document.addEventListener("scroll",function(e){var t=e.target;chk(t===document||!t.scrollHeight?(document.scrollingElement||document.documentElement):t);send()},true);document.addEventListener("click",function(){c++},true);document.addEventListener("input",send,true);document.addEventListener("change",send,true);function init(){var d=document.scrollingElement||document.documentElement;if(d.scrollHeight-d.clientHeight<=24)mx=1;send()}window.addEventListener("load",function(){setTimeout(init,600)});setInterval(send,2500)})();<\/script>';
+    const trk = HTML_TRK;
     let src = String(A.html), k = src.toLowerCase().lastIndexOf('</body>'); src = k >= 0 ? src.slice(0, k) + trk + src.slice(k) : src + trk;
     const fr = h('iframe', { class: 'hv-f', title: A.title, allow: 'autoplay; clipboard-write', sandbox: 'allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads' }); fr.srcdoc = src;
     const chip = (ok, t) => h('span', { class: 'hv-c' + (ok ? ' ok' : '') }, (ok ? '✓ ' : '○ ') + t), chips = h('div', { class: 'hv-cs' });
