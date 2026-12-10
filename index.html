@@ -5068,7 +5068,7 @@ async function loadHtmlAsg(box) {
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
 let HL = null;
-const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
+const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
   const src0 = await hfSrc(hx.id); if (!src0) return toast('Could not open the file');
   let src = src0, k = src.toLowerCase().lastIndexOf('</body>'); src = k >= 0 ? src.slice(0, k) + HTML_TRK + HL_TRK + src.slice(k) : src + HTML_TRK + HL_TRK;
@@ -5082,6 +5082,7 @@ async function startHtmlLive(hx, o) {
   L.fr = h('iframe', { class: 'hl-f', title: hx.title, allow: 'autoplay; clipboard-write', sandbox: 'allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads' });
   L.load = () => { L.last = undefined; L.base = 0; L.dd = undefined; L.d0 = 0; L.fr.srcdoc = src; };
   L.msg = e => {
+    if (L && e.source === L.fr.contentWindow && e.data && e.data.cqnext) { if (L.cur && !L.spinEl && !L.rotT && !L.over) L.rotT = setTimeout(() => { L.rotT = null; if (HL === L && L.cur && !L.spinEl && !L.over) hlNext(); }, 150); return; }
     const d = e.data; if (!d || !d.cqt || !L || e.source !== L.fr.contentWindow) return;
     if (d.sc && isFinite(d.sc.s) && d.sc.t > 0) { L.last = +d.sc.s; L.tt = +d.sc.t; L.dd = d.sc.d; L.kd = d.sc.k; }
     try { const w = L.cur || L.pend; L.fr.contentWindow.postMessage({ cqname: w ? L.nm(w.sid) : '' }, '*'); } catch (x) { }
@@ -5090,6 +5091,8 @@ async function startHtmlLive(hx, o) {
     hlRefresh();
   };
   window.addEventListener('message', L.msg);
+  L.key = e => { if (!HL || HL.over || !HL.spinEl || /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName)) return; if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); const g = HL.spinEl.querySelector('.go'); if (g) g.click(); } else if (e.key === 'Escape') hlClose(); };
+  document.addEventListener('keydown', L.key);
   L.load(); hlNext(true);
 }
 const hlKey = () => !HL.cur ? null : HL.team ? HL.cur.t : HL.cur.sid;
@@ -5110,7 +5113,7 @@ function hlSpin(final) {
   const card = h('div', { class: 'qz-spin' }), face = h('div', { class: 'face' }), nm = h('b', null, ''), badge = h('span', { class: 'tbadge hide' });
   card.append(face, nm, badge);
   const ctl = h('div', { class: 'qz-spinctl' }), land = h('div', { class: 'qz-land' });
-  L.spinEl = h('div', { class: 'hl-spin' }, h('div', { class: 'qz-spinbox' }, h('small', null, 'Turn ' + (L.turns + 1)), h('h1', null, team ? 'Which team? Who plays?' : 'Who will play?'), card, land, ctl));
+  L.spinEl = h('div', { class: 'hl-spin' }, h('div', { class: 'qzg-top' }, h('b', { class: 'ttl' }, L.hx.title), h('div', { class: 'sp' }), h('button', { class: 'qb', onclick: () => hlFinish() }, 'Finish'), h('button', { class: 'qb', html: icon('x'), 'aria-label': 'Close', onclick: hlClose })), h('div', { class: 'qz-spinbox' }, h('small', null, 'Turn ' + (L.turns + 1)), h('h1', null, team ? 'Which team? Who plays?' : 'Who will play?'), card, land, ctl));
   L.root.append(L.spinEl);
   const show = sid => { face.innerHTML = stuSvg(sid, S.tot[sid] ?? 0); nm.textContent = L.nm(sid); };
   const others = ids.length > 1 ? ids.filter(x => x !== final.sid) : ids, total = Math.min(13, 8 + ids.length); let n = 0;
@@ -5119,8 +5122,7 @@ function hlSpin(final) {
     if (n >= total) {
       show(final.sid); card.classList.add('land'); SND.reveal();
       if (team) { const t = o.teams[final.t]; badge.textContent = t.name; badge.style.background = t.color; badge.classList.remove('hide'); land.textContent = `${t.name}: ${L.nm(final.sid)} plays`; land.style.background = t.color; } else land.textContent = `${L.nm(final.sid)} plays`;
-      L.spinT = setTimeout(() => { const g = L.spinEl && L.spinEl.querySelector('.go'); if (g) g.click(); }, 900);
-      ctl.append(h('button', { class: 'qb', onclick: () => { L.pend = hlPickOne(); hlSpin(L.pend); } }, 'Spin again'), h('button', { class: 'qbig go', onclick: () => { L.spinEl.remove(); L.spinEl = null; L.cur = final; L.pend = null; L.turns++; L.base = L.last === undefined ? 0 : L.last; L.d0 = L.dd || 0; L.adj = 0; hlDraw(); } }, 'Start playing'));
+      ctl.append(h('button', { class: 'qb', onclick: () => { L.pend = hlPickOne(); hlSpin(L.pend); } }, 'Spin again'), h('button', { class: 'qbig go', onclick: () => { L.spinEl.remove(); L.spinEl = null; L.cur = final; L.pend = null; L.turns++; L.base = L.last === undefined ? 0 : L.last; L.d0 = L.dd || 0; L.adj = 0; hlDraw(); } }, 'Show the question'));
       return;
     }
     show(n === total - 1 ? others[Math.floor(Math.random() * others.length)] : ids[Math.floor(Math.random() * ids.length)]); SND.tap();
@@ -5173,6 +5175,7 @@ function hlFinish() {
   if (!total) save.disabled = true;
   L.root.innerHTML = ''; L.root.classList.add('done');
   L.root.append(h('div', { class: 'qz-res' }, h('h1', null, 'Game complete!'), h('p', { class: 'sub' }, L.hx.title),
+    h('div', { class: 'qz-pod' }, [1, 0, 2].map(n => { const r = rows[n]; return r ? h('div', { class: 'pd p' + (n + 1) }, r.sid ? qAv(r.sid) : h('span', { class: 'qtb big', style: { background: r.color } }, r.name.replace(/^Team /, '')), h('b', null, r.name), h('span', { class: 'pts' }, r.pts + (r.pts === 1 ? ' point' : ' points')), h('div', { class: 'blk' }, n + 1)) : null; })),
     h('div', { class: 'qz-rank' }, rows.map((r, n) => h('div', { class: 'qz-row3' }, h('b', null, n + 1), r.sid ? qAv(r.sid) : h('span', { class: 'qtb', style: { background: r.color } }, r.name.replace(/^Team /, '')), h('span', { class: 'qnm' }, r.name), h('b', null, r.pts)))),
     h('div', { class: 'qz-save' }, L.team && total ? h('p', null, 'Every member of a team gets that team’s points.') : null, h('p', null, total ? `${Object.keys(award).length} students will receive points in “${cat.name}”.` : ''), save),
     h('div', { class: 'qz-end' }, h('button', { class: 'qb', onclick: () => hlClose(true) }, 'Close'), h('button', { class: 'qb', onclick: () => { const hx = L.hx; hlClose(true); openQuizSetup(null, hx); } }, 'Play again'))));
@@ -5182,7 +5185,7 @@ async function hlClose(force) {
   const L = HL; if (!L) return;
   if (!force && !L.over && Object.keys(L.tot).length + (L.cur ? 1 : 0) && !await ask('Close the game?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
   if (!force && L.over && !L.saved && Object.keys(hlAward()).length && !await ask('Close the game?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
-  clearTimeout(L.spinT); clearTimeout(L.rotT); window.removeEventListener('message', L.msg); L.root.remove(); document.body.classList.remove('qz-on'); HL = null;
+  clearTimeout(L.spinT); clearTimeout(L.rotT); window.removeEventListener('message', L.msg); document.removeEventListener('keydown', L.key); L.root.remove(); document.body.classList.remove('qz-on'); HL = null;
 }
 
 /* ================= parent portal ================= */
