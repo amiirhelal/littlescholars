@@ -5400,8 +5400,7 @@ async function soloBoot(code) { window.__solo = true;
         h('div', { class: 'pk-card c' }, h('div', { style: { fontSize: '56px' } }, '🏆'), h('h1', null, 'Round complete'), h('p', null, st.name + ' finished ' + A.title + '!'), h('div', { class: 'pk-big' }, P.xp + ' XP'), h('p', { class: 'cfx' }, 'Rank: ' + rank()), h('p', null, 'First-try score: ' + r.score + ' / ' + r.total), pet, r.pts ? h('div', { class: 'spts' }, h('b', null, '+' + r.pts), h('span', null, 'added to your monster')) : null),
         h('div', { class: 'pk-card' }, h('h3', null, 'Skill scores'), bars),
         Object.keys(bad).length ? h('div', { class: 'pk-card' }, h('h3', null, 'Badges'), Object.keys(bad).map(k => h('span', { class: 'pk-badge' + (pc(k) >= 80 ? '' : ' off') }, bad[k])), h('p', { class: 'pk-note' }, 'Grey badges are waiting for you. Score 80% or more in a skill to unlock them.')) : null,
-        h('div', { class: 'pk-card' }, h('h3', null, 'My progress check'), h('p', null, 'How easy was the text to read?'), faces, V.length ? [h('p', null, 'Tap the words I still need to practise:'), chips] : null),
-        h('div', { class: 'pk-card' }, h('h3', null, 'Send this to your teacher'), out, h('div', { style: { marginTop: '10px' } }, copy))), foot());
+        h('div', { class: 'pk-card c' }, h('div', { style: { fontSize: '44px' } }, '👏'), h('h2', null, 'Thank you, ' + st.name.split(' ')[0] + '!'), h('p', null, 'You are done now. Your teacher can see your results.'), h('p', { class: 'pk-note' }, 'You can close this page.'))), foot());
       upd(); root.classList.add('done'); SND.level(); burst(root, 70);
     }
   }
