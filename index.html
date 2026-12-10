@@ -4531,7 +4531,7 @@ async function copyText(t) { try { await navigator.clipboard.writeText(t); } cat
 function openAssign(id) {
   const qz = S.quizzes[id], cl = activeClasses();
   const play = (S.cfg.cats || []).filter(c => c.on !== false && c.type !== 'attendance');
-  const st = { mode: 'one', pts: 1, rev: true, cat: ((play.find(c => c.id === 'participation') || play[0]) || {}).id };
+  const st = { mode: 'one', pts: 1, rev: true, secs: +(qz.secs || 0), cat: ((play.find(c => c.id === 'participation') || play[0]) || {}).id };
   const who = h('input', { type: 'text', placeholder: 'Student name, for example Abdullah (optional)', maxlength: 60, style: { width: '100%' } });
   const form = h('div'), out = h('div');
   const seg = (opts, cur, on) => h('div', { class: 'seg' }, opts.map(([v, l]) => h('button', { class: v === cur ? 'on' : '', onclick: () => { on(v); draw(); } }, l)));
@@ -4548,6 +4548,7 @@ function openAssign(id) {
         h('div', { class: 'qz-row' }, h('div', { class: 'fld' }, h('label', null, 'Points for a right answer'), seg([[0, 'No points'], [1, '+1'], [2, '+2'], [3, '+3']], st.pts, v => { st.pts = v; })),
           st.pts ? h('div', { class: 'fld' }, h('label', null, 'Save the points to'), h('select', { onchange: e => { st.cat = e.target.value; } }, play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name)))) : null));
     }
+    form.append(h('div', { class: 'fld' }, h('label', null, 'Time for each question'), seg(QSECS.includes(st.secs) ? QSECS.map(v => [v, v ? v + 's' : 'No timer']) : [[st.secs, st.secs + 's']].concat(QSECS.map(v => [v, v ? v + 's' : 'No timer'])), st.secs, v => { st.secs = v; })));
     form.append(h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: st.rev, onchange: e => { st.rev = e.target.checked; } }), 'Show the correct answers after they submit'));
   };
   draw();
@@ -4557,7 +4558,7 @@ function openAssign(id) {
     const ids = clsIds(), roster = isClass ? Object.keys(S.students).filter(sid => ids.includes(S.students[sid].cls)).sort((x, y) => (S.students[x].cls + S.students[x].name).localeCompare(S.students[y].cls + S.students[y].name)).map(sid => ({ id: sid, name: S.students[sid].name, cls: S.students[sid].cls, av: S.students[sid].av || null, lv: levelOf(S.tot[sid] || 0), tot: S.tot[sid] || 0 })) : [];
     if (isClass && !roster.length) return toast('There are no students in that class yet');
     b.disabled = true; const code = asgCode(), nm = who.value.trim();
-    const row = { code, title: qz.title, student: isClass ? '' : nm, quiz: { q: qz.q, secs: qz.secs || 0, ...packX(qz) }, reveal: st.rev };
+    const row = { code, title: qz.title, student: isClass ? '' : nm, quiz: { q: qz.q, secs: st.secs || 0, ...packX(qz) }, reveal: st.rev };
     if (isClass) Object.assign(row, { kind: 'class', cat: st.pts ? st.cat : null, pts: st.pts, classes: ids, roster });
     const { error } = await window.__sb.from('asg').insert(row);
     if (error) { toast('Could not create the link: ' + error.message); b.disabled = false; return; }
