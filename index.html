@@ -4719,7 +4719,7 @@ const pgOrd = n => n === 2 ? '2nd' : n === 3 ? '3rd' : n + 'th';
 const pgTries = (x, sid) => { const p = (x.roster || []).find(q => q.id === sid); return p && p.tries ? p.tries : 0; };
 async function grantRetry(x, v) {
   const ros = (x.roster || []).map(p => p.id === v.sid ? { ...p, tries: (p.tries || 0) + 1, hist: [...(p.hist || []), { s: v.score, t: v.total, p: v.pts || 0, at: v.created_at }] } : p);
-  const u = await window.__sb.from('asg').update({ roster: ros }).eq('code', x.code); if (u.error) return false;
+  if (!x._pseudo) { const u = await window.__sb.from('asg').update({ roster: ros }).eq('code', x.code); if (u.error) return false; }
   const d = await window.__sb.from('asg_res').delete().eq('id', v.id); if (d.error) return false;
   x.roster = ros; return true;
 }
@@ -5141,7 +5141,7 @@ async function loadHtmlAsg(box, quiet) {
     const who = isC ? (x.classes && x.classes.length > 1 ? 'Classes ' + x.classes.join(' + ') : 'Class ' + (x.classes || [])[0]) + ' · ' + nOpen + ' opened · ' + nSub + ' of ' + total + ' submitted' : (x.student ? 'For ' + x.student + ' · ' : '') + nOpen + ' opened · ' + nSub + ' submitted';
     box.append(h('div', { class: 'card' }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('div', null, h('h3', { style: { fontSize: '20px' } }, x.title), h('div', { class: 'hint' }, who + (x.closed ? ' · closed' : ''))),
       h('div', { class: 'row' },
-        h('button', { class: 'btn pri sm', onclick: () => isC ? openProgress(x, rs) : modal('Who finished: ' + x.title, h('div', null, rs.length ? hfWho(rs, os) : h('p', { class: 'hint' }, 'Nobody has finished yet.')), { footer: close => [h('button', { class: 'btn pri', onclick: close }, 'Close')] }) }, 'Who finished (' + rs.length + ')'),
+        h('button', { class: 'btn pri sm', onclick: () => { if (isC) return openProgress(x, rs); const p = hfPseudo(x, rs, os); openProgress(p.x, p.rs); } }, 'Who finished (' + rs.length + ')'),
         h('button', { class: 'btn sm', onclick: () => hfEdit(x, () => loadHtmlAsg(box)) }, 'Edit'),
         h('button', { class: 'btn sm', onclick: () => det.classList.toggle('hide') }, 'Details'),
         h('button', { class: 'btn sm', onclick: () => copyText(link) }, 'Copy link'),
@@ -5151,7 +5151,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v90';
+const APP_V = 'cq-v91';
 let HL = null;
 const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
@@ -5311,6 +5311,15 @@ async function hfEdit(x, done) {
     if (error) { b.disabled = false; return toast('Could not save: ' + error.message); }
     close(); toast('Saved'); done && done();
   } }, 'Save changes')] });
+}
+
+/* a single-student link has no class roster: build one from the names that opened or submitted it, so it gets the same report and PNG as a class link */
+function hfPseudo(x, rs, os) {
+  const names = [], seen = new Set(), add = n => { const k = String(n || '').trim().toLowerCase(); if (k && !seen.has(k)) { seen.add(k); names.push({ k, n: String(n).trim() }); } };
+  rs.forEach(v => add(v.name)); os.forEach(v => add(v.name)); add(x.student);
+  const roster = names.map(o => ({ id: 'n:' + o.k, name: o.n, cls: '', av: null, lv: 1, tot: 0 }));
+  const rs2 = rs.slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).map(v => ({ ...v, sid: 'n:' + String(v.name).trim().toLowerCase() }));
+  return { x: { ...x, kind: 'class', roster, classes: [], _pseudo: true }, rs: rs2 };
 }
 
 /* ================= parent portal ================= */
