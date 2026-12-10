@@ -5085,9 +5085,11 @@ async function startHtmlLive(hx, o) {
     if (L && e.source === L.fr.contentWindow && e.data && e.data.cqnext) { if (L.cur && !L.spinEl && !L.rotT && !L.over) L.rotT = setTimeout(() => { L.rotT = null; if (HL === L && L.cur && !L.spinEl && !L.over) hlNext(); }, 150); return; }
     const d = e.data; if (!d || !d.cqt || !L || e.source !== L.fr.contentWindow) return;
     if (d.sc && isFinite(d.sc.s) && d.sc.t > 0) { L.last = +d.sc.s; L.tt = +d.sc.t; L.dd = d.sc.d; L.kd = d.sc.k; }
-    try { const w = L.cur || L.pend; L.fr.contentWindow.postMessage({ cqname: w ? L.nm(w.sid) : '' }, '*'); } catch (x) { }
+    try { const w = L.cur || L.pend; L.fr.contentWindow.postMessage({ cqname: L.team ? 'Our teams' : 'Our class' }, '*'); } catch (x) { }
     /* the page moved on to a new question: pass the turn to someone else */
     if (L.cur && !L.spinEl && !L.rotT && L.dd !== undefined && L.dd > (L.d0 || 0) && L.dd < L.tt) { L.rotT = setTimeout(() => { L.rotT = null; if (HL === L && L.cur && !L.spinEl && !L.over) hlNext(); }, L.kd === 'qz' ? 0 : 600); }
+    /* the page reached its end: show everyone's results */
+    if (L.cur && !L.spinEl && !L.over && !L.finT && L.dd !== undefined && L.tt > 0 && L.dd >= L.tt) L.finT = setTimeout(() => { L.finT = null; if (HL === L && !L.over && L.dd >= L.tt) hlFinish(); }, 2500);
     hlRefresh();
   };
   window.addEventListener('message', L.msg);
@@ -5169,7 +5171,7 @@ function hlAward() {
   return map;
 }
 function hlFinish() {
-  const L = HL; if (!L || L.over) return; hlCommit(); clearTimeout(L.spinT); clearTimeout(L.rotT); L.over = true;
+  const L = HL; if (!L || L.over) return; hlCommit(); clearTimeout(L.spinT); clearTimeout(L.rotT); clearTimeout(L.finT); L.over = true;
   const rows = hlRows(), award = hlAward(), total = Object.values(award).reduce((a, b) => a + b, 0), cat = catById(L.o.cat);
   const save = h('button', { class: 'qbig go', onclick: e => { quizAward(award, L.o.cat, L.date, `HTML game points (${L.hx.title})`); L.saved = true; e.currentTarget.disabled = true; e.currentTarget.textContent = 'Saved ✓'; SND.save(); toast(`Saved to ${fmtDay(L.date)}: ${cat.name}`); } }, total ? `Save points to ${fmtDay(L.date)}` : 'No points to save');
   if (!total) save.disabled = true;
@@ -5185,7 +5187,7 @@ async function hlClose(force) {
   const L = HL; if (!L) return;
   if (!force && !L.over && Object.keys(L.tot).length + (L.cur ? 1 : 0) && !await ask('Close the game?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
   if (!force && L.over && !L.saved && Object.keys(hlAward()).length && !await ask('Close the game?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
-  clearTimeout(L.spinT); clearTimeout(L.rotT); window.removeEventListener('message', L.msg); document.removeEventListener('keydown', L.key); L.root.remove(); document.body.classList.remove('qz-on'); HL = null;
+  clearTimeout(L.spinT); clearTimeout(L.rotT); clearTimeout(L.finT); window.removeEventListener('message', L.msg); document.removeEventListener('keydown', L.key); L.root.remove(); document.body.classList.remove('qz-on'); HL = null;
 }
 
 /* ================= parent portal ================= */
@@ -5295,7 +5297,7 @@ async function soloBoot(code) { window.__solo = true;
   function htmlPlay() {
     const need = Math.round((+A.hmin || 0) * 60), req = A.hreq !== false, V = { secs: 0, scroll: 0, clicks: 0, filled: 0, total: 0, score: 0, qt: 0 };
     const trk = HTML_TRK;
-    let src = String(A.html), k = src.toLowerCase().lastIndexOf('</body>'); src = k >= 0 ? src.slice(0, k) + trk + src.slice(k) : src + trk;
+    let src = String(A.html), k = src.toLowerCase().lastIndexOf('</body>'); src = k >= 0 ? src.slice(0, k) + trk + HL_TRK + src.slice(k) : src + trk + HL_TRK;
     const fr = h('iframe', { class: 'hv-f', title: A.title, allow: 'autoplay; clipboard-write', sandbox: 'allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads' }); fr.srcdoc = src;
     const chip = (ok, t) => h('span', { class: 'hv-c' + (ok ? ' ok' : '') }, (ok ? '✓ ' : '○ ') + t), chips = h('div', { class: 'hv-cs' });
     const sub = h('button', { class: 'qbig go hv-s', disabled: true, onclick: submit }, 'Submit');
@@ -5306,7 +5308,7 @@ async function soloBoot(code) { window.__solo = true;
     const ready = () => rd() && tm() && an();
     const paint = () => { chips.innerHTML = ''; chips.append(...[chip(rd(), 'Read to the end'), need ? chip(tm(), 'Time ' + Math.floor(V.secs / 60) + ':' + String(V.secs % 60).padStart(2, '0') + ' / ' + Math.floor(need / 60) + ':00') : null, req && V.total ? chip(an(), 'Answers ' + Math.min(V.filled, V.total) + ' / ' + V.total) : null].filter(Boolean)); sub.disabled = !ready() || done; };
     const sendHb = async () => { const sig = JSON.stringify(V); if (sig === sentAt || done) return; sentAt = sig; try { await rpc('asg_hopen', { p_code: code, p_name: st.name, p_sid: st.sid || null, p_st: V }); } catch (e) { sentAt = ''; } };
-    window.addEventListener('message', e => { const d = e.data; if (!d || !d.cqt || e.source !== fr.contentWindow) return; V.scroll = Math.max(V.scroll, d.scroll | 0); V.clicks = Math.max(V.clicks, d.clicks | 0); V.filled = Math.max(V.filled, d.filled | 0); V.total = Math.max(V.total, d.total | 0); if (d.sc && d.sc.t > 0) { V.score = Math.round(d.sc.s * 10) / 10; V.qt = d.sc.t | 0; if (live() && !done) { const tgt = Math.floor(V.score) * (+A.pts || 1); if (tgt > st.earn) petEarn(tgt - st.earn); } } paint(); });
+    window.addEventListener('message', e => { const d = e.data; if (!d || !d.cqt || e.source !== fr.contentWindow) return; try { if (st.name) fr.contentWindow.postMessage({ cqname: st.name }, '*'); } catch (x) { } V.scroll = Math.max(V.scroll, d.scroll | 0); V.clicks = Math.max(V.clicks, d.clicks | 0); V.filled = Math.max(V.filled, d.filled | 0); V.total = Math.max(V.total, d.total | 0); if (d.sc && d.sc.t > 0) { V.score = Math.round(d.sc.s * 10) / 10; V.qt = d.sc.t | 0; if (live() && !done) { const tgt = Math.floor(V.score) * (+A.pts || 1); if (tgt > st.earn) petEarn(tgt - st.earn); } } paint(); });
     const tick = setInterval(() => { if (done) return clearInterval(tick); if (!document.hidden) { V.secs++; if (V.secs % 5 === 0 || V.secs < 3) paint(); } if (V.secs % 20 === 0 || V.secs === 2) sendHb(); }, 1000);
     document.addEventListener('visibilitychange', () => { if (document.hidden) sendHb(); });
     async function submit() {
