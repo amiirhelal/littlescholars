@@ -5013,8 +5013,8 @@ async function loadHtmlAsg(box) {
     if (isC) { total = ros.length; ros.forEach(p => { const rr = rs.find(v => v.sid === p.id), op = os.find(v => v.sid === p.id); if (rr) nSub++; if (rr || op) nOpen++; det.append(rowOf(p.name + (new Set(ros.map(q => q.cls)).size > 1 ? ' (' + p.cls + ')' : ''), p.id, op, rr)); }); }
     else { const names = [...new Set([...os.map(v => v.name), ...rs.map(v => v.name)].map(n => n.toLowerCase()))]; names.forEach(n => { const rr = rs.find(v => v.name.toLowerCase() === n), op = os.find(v => v.name.toLowerCase() === n); if (rr) nSub++; nOpen++; det.append(rowOf((rr || op).name, null, op, rr)); }); if (!names.length) det.append(h('div', { class: 'hint' }, 'Nobody has opened it yet.')); }
     /* finished list, always visible: avatar, name, time, score pill (same look as quiz results) */
-    const doneKeys = new Set(rs.map(v => isC ? v.sid : String(v.name).trim().toLowerCase()));
-    const liveRows = os.filter(v => !doneKeys.has(isC ? v.sid : String(v.name).trim().toLowerCase()) && v.qt > 0).sort((p, q) => new Date(q.last_at) - new Date(p.last_at));
+    const lastRes = v => rs.filter(x => isC ? x.sid === v.sid : String(x.name).trim().toLowerCase() === String(v.name).trim().toLowerCase()).sort((p, q) => new Date(q.created_at) - new Date(p.created_at))[0];
+    const liveRows = os.filter(v => { const lr = lastRes(v); return v.qt > 0 && (!lr || new Date(v.last_at) - new Date(lr.created_at) > 8000); }).sort((p, q) => new Date(q.last_at) - new Date(p.last_at));
     const live = h('div', { class: 'pg-sec warn hf-fin' + (liveRows.length ? '' : ' hide'), style: { marginTop: '12px', marginBottom: '0' } },
       h('div', { class: 'pg-sh' }, h('b', null, 'In progress (live score)'), h('span', null, liveRows.length)));
     liveRows.forEach(v => live.append(h('div', { class: 'pg-row' }, h('span', { class: 'pg-av' }), h('span', { class: 'pg-nm' }, v.name, h('small', null, hfAgo(v.last_at) + ' · answers ' + Math.min(v.filled || 0, v.total || 0) + '/' + (v.total || 0))), h('span', { class: 'pill ' + (v.score / v.qt >= .5 ? 'ok' : 'warn') }, v.score + '/' + v.qt))));
