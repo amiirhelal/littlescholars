@@ -1306,6 +1306,7 @@ body[data-view=board].rail #bar>*{flex-shrink:0}
 .hl-row .qnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hl-list{display:flex;flex-direction:column;gap:6px}
 @media(max-width:800px){.hl-body{flex-direction:column}.hl-f{min-height:55vh}.hl-side{width:auto}}
+.hl-spin{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(1200px 700px at 20% -10%,#4B3FD6 0,transparent 60%),linear-gradient(160deg,#1C1470,#2437C8 60%,#2F6BEA)}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -5089,12 +5090,37 @@ async function startHtmlLive(hx, o) {
 const hlKey = () => HL.team ? HL.cur.t : HL.cur.sid;
 const hlGain = () => { const L = HL; if (!L.cur) return 0; const dl = L.last === undefined ? 0 : Math.max(0, L.last - L.base); return Math.max(0, Math.round((dl + L.adj) * 10) / 10 * L.o.pts); };
 function hlCommit() { const L = HL; if (!L.cur) return; const g = hlGain(), key = hlKey(); L.tot[key] = (L.tot[key] || 0) + g; L.cur.got = g; }
+function hlPickOne() {
+  const L = HL, o = L.o;
+  if (L.team) { const ts = o.teams.map((t, k) => k).filter(k => o.teams[k].members.length), t = L.pick(ts, 'tt'); return { t, sid: L.pick(o.teams[t].members, 'tm' + t) }; }
+  return { sid: L.pick(o.ids, 'seat') };
+}
 function hlNext(first) {
   const L = HL; if (!first) hlCommit();
-  const o = L.o;
-  if (L.team) { const ts = o.teams.map((t, k) => k).filter(k => o.teams[k].members.length), t = L.pick(ts, 'tt'); L.cur = { t, sid: L.pick(o.teams[t].members, 'tm' + t) }; }
-  else L.cur = { sid: L.pick(o.ids, 'seat') };
-  L.turns++; L.base = L.last === undefined ? 0 : L.last; L.adj = 0; hlDraw();
+  L.cur = null; hlSpin(hlPickOne());
+}
+function hlSpin(final) {
+  const L = HL; clearTimeout(L.spinT); if (L.spinEl) L.spinEl.remove();
+  const o = L.o, team = L.team, ids = o.ids;
+  const card = h('div', { class: 'qz-spin' }), face = h('div', { class: 'face' }), nm = h('b', null, ''), badge = h('span', { class: 'tbadge hide' });
+  card.append(face, nm, badge);
+  const ctl = h('div', { class: 'qz-spinctl' }), land = h('div', { class: 'qz-land' });
+  L.spinEl = h('div', { class: 'hl-spin' }, h('div', { class: 'qz-spinbox' }, h('small', null, 'Turn ' + (L.turns + 1)), h('h1', null, team ? 'Which team? Who plays?' : 'Who will play?'), card, land, ctl));
+  L.root.append(L.spinEl);
+  const show = sid => { face.innerHTML = stuSvg(sid, S.tot[sid] ?? 0); nm.textContent = L.nm(sid); };
+  const others = ids.length > 1 ? ids.filter(x => x !== final.sid) : ids, total = Math.min(26, 14 + ids.length); let n = 0;
+  const step = () => {
+    if (!HL || HL !== L || L.over) return;
+    if (n >= total) {
+      show(final.sid); card.classList.add('land'); SND.reveal();
+      if (team) { const t = o.teams[final.t]; badge.textContent = t.name; badge.style.background = t.color; badge.classList.remove('hide'); land.textContent = `${t.name}: ${L.nm(final.sid)} plays`; land.style.background = t.color; } else land.textContent = `${L.nm(final.sid)} plays`;
+      ctl.append(h('button', { class: 'qb', onclick: () => hlSpin(hlPickOne()) }, 'Spin again'), h('button', { class: 'qbig go', onclick: () => { L.spinEl.remove(); L.spinEl = null; L.cur = final; L.turns++; L.base = L.last === undefined ? 0 : L.last; L.adj = 0; hlDraw(); } }, 'Start playing'));
+      return;
+    }
+    show(n === total - 1 ? others[Math.floor(Math.random() * others.length)] : ids[Math.floor(Math.random() * ids.length)]); SND.tap();
+    n++; L.spinT = setTimeout(step, 70 + Math.pow(n / total, 3) * 330);
+  };
+  step();
 }
 function hlRows() {
   const L = HL, o = L.o, k0 = hlKey();
@@ -5135,7 +5161,7 @@ function hlAward() {
   return map;
 }
 function hlFinish() {
-  const L = HL; if (!L || L.over) return; hlCommit(); L.over = true;
+  const L = HL; if (!L || L.over) return; hlCommit(); clearTimeout(L.spinT); L.over = true;
   const rows = hlRows(), award = hlAward(), total = Object.values(award).reduce((a, b) => a + b, 0), cat = catById(L.o.cat);
   const save = h('button', { class: 'qbig go', onclick: e => { quizAward(award, L.o.cat, L.date, `HTML game points (${L.hx.title})`); L.saved = true; e.currentTarget.disabled = true; e.currentTarget.textContent = 'Saved ✓'; SND.save(); toast(`Saved to ${fmtDay(L.date)}: ${cat.name}`); } }, total ? `Save points to ${fmtDay(L.date)}` : 'No points to save');
   if (!total) save.disabled = true;
@@ -5150,7 +5176,7 @@ async function hlClose(force) {
   const L = HL; if (!L) return;
   if (!force && !L.over && Object.keys(L.tot).length + (L.cur ? 1 : 0) && !await ask('Close the game?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
   if (!force && L.over && !L.saved && Object.keys(hlAward()).length && !await ask('Close the game?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
-  window.removeEventListener('message', L.msg); L.root.remove(); document.body.classList.remove('qz-on'); HL = null;
+  clearTimeout(L.spinT); window.removeEventListener('message', L.msg); L.root.remove(); document.body.classList.remove('qz-on'); HL = null;
 }
 
 /* ================= parent portal ================= */
