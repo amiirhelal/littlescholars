@@ -1313,6 +1313,10 @@ body[data-view=board].rail #bar>*{flex-shrink:0}
 .hl-who .pop.n{color:#ff7b7b}
 .hl-side{padding:34px 6px 0 6px;margin-top:-28px}
 .hl-who .pop{top:30%;left:34px;right:auto;transform:translateX(-50%);font-size:34px}
+.hl-tm{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.14);border-radius:14px;padding:8px 14px}
+.hl-tm small{opacity:.85}.hl-tm b{font-family:"Display",sans-serif;font-size:26px;font-variant-numeric:tabular-nums}
+.hl-tm.low{background:#E5484D;animation:tmp .6s infinite alternate}
+@keyframes tmp{to{transform:scale(1.04)}}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -4180,7 +4184,7 @@ function openQuizEditor(id, seed, ext) {
 }
 /* ---- setup: class, mode, students, teams ---- */
 function openQuizSetup(qid, hx) {
-  const quiz = hx ? { title: hx.title, secs: 0 } : S.quizzes[qid]; if (!quiz) return;
+  const quiz = hx ? { title: hx.title, secs: +LS.get('hl_secs') || 0 } : S.quizzes[qid]; if (!quiz) return;
   const play = (S.cfg.cats || []).filter(c => c.on !== false && c.type !== 'check' && c.type !== 'attendance');
   const st = { clss: new Set([S.cls]), mode: LS.get('qz_mode') === 'team' ? 'team' : 'single', how: LS.get('qz_how') === 'seat' ? 'seat' : 'all', turns: false, sel: new Set(), secs: quiz.secs ?? 20, pts: 1, cat: (play.find(c => c.id === 'participation') || play[0] || {}).id, shuffleQ: false, nt: 3, asg: {} };
   const allIds = () => activeClasses().filter(c => st.clss.has(c.id)).flatMap(c => classStudents(c.id));
@@ -4215,7 +4219,7 @@ function openQuizSetup(qid, hx) {
       box.append(h('div', { class: 'fld' }, h('label', null, 'Teams'), h('div', { class: 'qz-quick' }, seg([2, 3, 4, 5, 6].map(n => [n, n + ' teams']), st.nt, v => { st.nt = v; deal(); draw(); }), h('button', { class: 'btn sm', onclick: () => { deal(); draw(); } }, 'Shuffle teams')), cols, h('p', { class: 'hint' }, 'Tap a student to move them to the next team.')));
     }
     box.append(h('div', { class: 'qz-row' },
-      hx ? null : h('div', { class: 'fld' }, h('label', null, 'Time per question'), seg(QSECS.slice(0, 7).map(v => [v, v ? v + 's' : 'Off']), st.secs, v => { st.secs = v; draw(); })),
+      hx ? h('div', { class: 'fld' }, h('label', null, 'Timer for each student’s turn'), seg([0, 30, 60, 90, 120, 180, 300].map(v => [v, v ? (v >= 60 ? v / 60 + ' min' : v + 's') : 'Off']), st.secs, v => { st.secs = v; LS.set('hl_secs', v); draw(); })) : h('div', { class: 'fld' }, h('label', null, 'Time per question'), seg(QSECS.slice(0, 7).map(v => [v, v ? v + 's' : 'Off']), st.secs, v => { st.secs = v; draw(); })),
       h('div', { class: 'fld' }, h('label', null, hx ? 'Points for each mark the page gives' : 'Points for a right answer'), seg([1, 2, 3].map(v => [v, '+' + v]), st.pts, v => { st.pts = v; draw(); }))));
     const sel = h('select', { onchange: e => { st.cat = e.target.value; } }, play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name)));
     box.append(h('div', { class: 'qz-row' }, h('div', { class: 'fld' }, h('label', null, 'Save the points to'), sel),
@@ -4230,7 +4234,7 @@ function openQuizSetup(qid, hx) {
         if (!st.cat) return toast('Choose where to save the points');
         if (st.mode === 'team' && ids.length < st.nt) return toast('You need at least one student per team');
         const teams = st.mode === 'team' ? Array.from({ length: st.nt }, (_, t) => ({ name: QTEAM[t][0], color: QTEAM[t][1], members: ids.filter(s => st.asg[s] === t) })) : null;
-        if (hx) { close(); return startHtmlLive(hx, { mode: st.mode === 'team' ? 'team' : 'seat', ids, teams, pts: st.pts, cat: st.cat, cls: [...st.clss] }); }
+        if (hx) { close(); return startHtmlLive(hx, { mode: st.mode === 'team' ? 'team' : 'seat', ids, teams, pts: st.pts, cat: st.cat, cls: [...st.clss], secs: st.secs }); }
         close(); startQuiz(quiz, { mode: st.mode === 'team' ? 'team' : 'seat', turns: st.mode === 'team', ids, teams, secs: st.secs, pts: st.pts, cat: st.cat, cls: [...st.clss], shuffleQ: st.shuffleQ });
       }
     }, hx ? 'Start' : 'Start quiz')]
@@ -5228,7 +5232,7 @@ function hlPickOne() {
   return { sid: L.pick(o.ids, 'seat') };
 }
 function hlNext(first) {
-  const L = HL; if (!first) hlCommit();
+  const L = HL; clearInterval(L.tmI); if (!first) hlCommit();
   L.cur = null; L.pend = hlPickOne(); hlSpin(L.pend);
 }
 function hlSpin(final) {
@@ -5269,6 +5273,7 @@ function hlDraw() {
   const side = h('div', { class: 'hl-side' }, card,
     h('div', { class: 'hl-sc' }, h('small', null, 'Points this turn'), L.gainEl, L.detEl),
     h('div', { class: 'hl-adj' }, adj(-1), h('span', null, 'Adjust'), adj(1)),
+    L.tmEl = (L.o.secs > 0) ? h('div', { class: 'hl-tm' }, h('small', null, 'Time left'), h('b', null, '')) : null,
     h('button', { class: 'qbig go', onclick: () => { SND.reveal(); hlNext(); } }, 'Next turn'),
     h('button', { class: 'qb', onclick: () => { L.adj = 0; L.load(); } }, 'Restart the page'),
     h('div', { class: 'hl-h' }, 'Scoreboard'), L.list);
@@ -5279,6 +5284,10 @@ function hlDraw() {
       h('button', { class: 'qb', onclick: () => hlFinish() }, 'Finish'), h('button', { class: 'qb', html: icon('x'), 'aria-label': 'Close', onclick: hlClose })), L.body);
   } else L.body.replaceChild(side, L.body.lastChild);
   L.turnEl.textContent = 'Turn ' + L.turns;
+  clearInterval(L.tmI); if (L.tmEl) {
+    const end = Date.now() + L.o.secs * 1000, tick = () => { const left = Math.max(0, Math.ceil((end - Date.now()) / 1000)); if (!L.tmEl || L.over) return clearInterval(L.tmI); L.tmEl.lastChild.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); L.tmEl.classList.toggle('low', left <= 10); if (left <= 5 && left > 0 && L.tmLast !== left) { L.tmLast = left; SND.tick(); } if (left <= 0) { clearInterval(L.tmI); SND.buzz(); if (HL === L && L.cur && !L.spinEl && !L.over) setTimeout(() => { if (HL === L && L.cur && !L.spinEl && !L.over) hlNext(); }, 600); } };
+    tick(); L.tmI = setInterval(tick, 250);
+  }
   hlRefresh(true);
 }
 function hlFx(d) {
@@ -5303,7 +5312,7 @@ function hlAward() {
   return map;
 }
 function hlFinish() {
-  const L = HL; if (!L || L.over) return; hlCommit(); clearTimeout(L.spinT); clearTimeout(L.rotT); clearTimeout(L.finT); L.over = true;
+  const L = HL; if (!L || L.over) return; hlCommit(); clearTimeout(L.spinT); clearTimeout(L.rotT); clearTimeout(L.finT); clearInterval(L.tmI); L.over = true;
   const rows = hlRows(), award = hlAward(), total = Object.values(award).reduce((a, b) => a + b, 0), cat = catById(L.o.cat);
   const save = h('button', { class: 'qbig go', onclick: e => { quizAward(award, L.o.cat, L.date, `HTML game points (${L.hx.title})`); L.saved = true; e.currentTarget.disabled = true; e.currentTarget.textContent = 'Saved ✓'; SND.save(); toast(`Saved to ${fmtDay(L.date)}: ${cat.name}`); } }, total ? `Save points to ${fmtDay(L.date)}` : 'No points to save');
   if (!total) save.disabled = true;
@@ -5319,7 +5328,7 @@ async function hlClose(force) {
   const L = HL; if (!L) return;
   if (!force && !L.over && Object.keys(L.tot).length + (L.cur ? 1 : 0) && !await ask('Close the game?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
   if (!force && L.over && !L.saved && Object.keys(hlAward()).length && !await ask('Close the game?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
-  clearTimeout(L.spinT); clearTimeout(L.rotT); clearTimeout(L.finT); window.removeEventListener('message', L.msg); document.removeEventListener('keydown', L.key); L.root.remove(); document.body.classList.remove('qz-on'); HL = null;
+  clearTimeout(L.spinT); clearInterval(L.tmI); clearTimeout(L.rotT); clearTimeout(L.finT); window.removeEventListener('message', L.msg); document.removeEventListener('keydown', L.key); L.root.remove(); document.body.classList.remove('qz-on'); HL = null;
 }
 
 function hfWho(rs, os) {
