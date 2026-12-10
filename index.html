@@ -1317,6 +1317,23 @@ body[data-view=board].rail #bar>*{flex-shrink:0}
 .hl-tm small{opacity:.85}.hl-tm b{font-family:"Display",sans-serif;font-size:26px;font-variant-numeric:tabular-nums}
 .hl-tm.low{background:#E5484D;animation:tmp .6s infinite alternate}
 @keyframes tmp{to{transform:scale(1.04)}}
+.hl-spin{position:fixed;inset:0;z-index:60;overflow:hidden;will-change:auto}
+.qzg.hl{height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:contain}
+.hl-spin .qz-spin{transform:translateZ(0)}
+@media(max-width:800px){
+ .hl-body{overflow:hidden;gap:8px;padding:2px 8px 8px}
+ .hl-f{min-height:0;flex:1 1 auto;height:0}
+ .hl-side{flex:none;max-height:40%;overflow:auto;gap:6px;padding:0}
+ .hl-side .hl-h,.hl-side .hl-list{display:none}
+ .hl-who{padding:6px 10px}.hl-who b{font-size:18px}
+ .hl-sc{padding:4px 8px}.hl-sc .hl-gain{font-size:28px}
+ .hl-adj{margin:0}
+}
+.pg-row{flex-wrap:wrap;row-gap:6px}
+.pg-row .pg-nm{flex:1 1 150px;overflow-wrap:anywhere}
+.pg-row .pill,.pg-row .btn,.pg-row .qb{white-space:nowrap;flex:none}
+@media(max-width:560px){.pg-row .pg-nm{flex-basis:calc(100% - 60px)}.pg-row .pg-av+.pg-nm~*{}.pg-row .pill{margin-left:50px}}
+@media(max-width:800px){.hl-side{margin-top:0}}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -1796,9 +1813,9 @@ window.LOGO_FULL = "<svg viewBox=\"14 22 312 296\" xmlns=\"http://www.w3.org/200
   async function resync() {
     if (!role || !subs.length) return;
     try {
-      const { data, error } = await sb.from('docs').select('path,data'); if (error) throw error;
+      const { data, error } = await sb.from('docs').select('path,data').not('path', 'like', 'htmlsrc/%'); if (error) throw error;
       const seen = new Set(); data.forEach(r => { seen.add(r.path); apply(r.path, r.data, false); });
-      Object.keys(cache).forEach(p => { if (!seen.has(p)) apply(p, null, true); });
+      Object.keys(cache).forEach(p => { if (!seen.has(p) && !p.startsWith('htmlsrc/')) apply(p, null, true); });
     } catch (e) { console.warn('sync', e); }
   }
   const pre = { p: null, t: 0 };
@@ -1809,7 +1826,7 @@ window.LOGO_FULL = "<svg viewBox=\"14 22 312 296\" xmlns=\"http://www.w3.org/200
         path, id: path.split('/').pop(),
         async get() {
           if (!role) { if (path.startsWith('pub/')) { const { data, error } = await sb.rpc('get_pub', { p_code: path.slice(4) }); if (error) throw error; return snap(path, data); } return snap(path, null); }
-          const rows = await usePre(); if (rows) { const r = rows.find(x => x.path === path); return snap(path, r ? r.data : null); }
+          const rows = path.startsWith('htmlsrc/') ? null : await usePre(); if (rows) { const r = rows.find(x => x.path === path); return snap(path, r ? r.data : null); }
           const { data, error } = await sb.from('docs').select('data').eq('path', path).maybeSingle(); if (error) throw error; return snap(path, data ? data.data : null);
         },
         async set(d) { const v = JSON.parse(JSON.stringify(d)); const { error } = await sb.from('docs').upsert({ path, data: v }); if (error) throw error; apply(path, v, false); },
@@ -1846,7 +1863,7 @@ window.LOGO_FULL = "<svg viewBox=\"14 22 312 296\" xmlns=\"http://www.w3.org/200
   const ready = (async () => {
     let { data: { session } } = await sb.auth.getSession();
     if (!session && wantTeacher()) { if (await loginScreen()) ({ data: { session } } = await sb.auth.getSession()); }
-    if (session) { pre.t = Date.now(); pre.p = sb.from('docs').select('path,data').then(r => r.error ? null : r.data, () => null); role = await getRole(); if (!role) { await sb.auth.signOut(); session = null; await loginScreen('This account is not a Little Scholars teacher.'); location.reload(); return new Promise(() => { }); } }
+    if (session) { pre.t = Date.now(); pre.p = sb.from('docs').select('path,data').not('path', 'like', 'htmlsrc/%').then(r => r.error ? null : r.data, () => null); role = await getRole(); if (!role) { await sb.auth.signOut(); session = null; await loginScreen('This account is not a Little Scholars teacher.'); location.reload(); return new Promise(() => { }); } }
     if (role) { sb.auth.getUser().then(r => { window.__ACCOUNT.mail = (r.data.user || {}).email || ''; }); live(); setInterval(resync, via === 'proxy' ? 15000 : 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); }); }
   })();
   const user = { isOwner: async () => { await ready; return role === 'owner'; }, canEdit: async () => { await ready; return role === 'editor'; } };
@@ -5243,7 +5260,7 @@ function hlSpin(final) {
   const ctl = h('div', { class: 'qz-spinctl' }), land = h('div', { class: 'qz-land' });
   L.spinEl = h('div', { class: 'hl-spin' }, h('div', { class: 'qzg-top' }, h('b', { class: 'ttl' }, L.hx.title), h('div', { class: 'sp' }), h('button', { class: 'qb', onclick: () => hlFinish() }, 'Finish'), h('button', { class: 'qb', html: icon('x'), 'aria-label': 'Close', onclick: hlClose })), h('div', { class: 'qz-spinbox' }, h('small', null, 'Turn ' + (L.turns + 1)), h('h1', null, team ? 'Which team? Who plays?' : 'Who will play?'), card, land, ctl));
   L.root.append(L.spinEl);
-  const show = sid => { face.innerHTML = stuSvg(sid, S.tot[sid] ?? 0); nm.textContent = L.nm(sid); };
+  const C = L.svgc || (L.svgc = {}), show = sid => { face.innerHTML = C[sid] || (C[sid] = stuSvg(sid, S.tot[sid] ?? 0)); nm.textContent = L.nm(sid); };
   const others = ids.length > 1 ? ids.filter(x => x !== final.sid) : ids, total = Math.min(13, 8 + ids.length); let n = 0;
   const step = () => {
     if (!HL || HL !== L || L.over) return;
@@ -5284,7 +5301,7 @@ function hlDraw() {
       h('button', { class: 'qb', onclick: () => hlFinish() }, 'Finish'), h('button', { class: 'qb', html: icon('x'), 'aria-label': 'Close', onclick: hlClose })), L.body);
   } else L.body.replaceChild(side, L.body.lastChild);
   L.turnEl.textContent = 'Turn ' + L.turns;
-  clearInterval(L.tmI); if (L.tmEl) {
+  L.listSig = null; clearInterval(L.tmI); if (L.tmEl) {
     const end = Date.now() + L.o.secs * 1000, tick = () => { const left = Math.max(0, Math.ceil((end - Date.now()) / 1000)); if (!L.tmEl || L.over) return clearInterval(L.tmI); L.tmEl.lastChild.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); L.tmEl.classList.toggle('low', left <= 10); if (left <= 5 && left > 0 && L.tmLast !== left) { L.tmLast = left; SND.tick(); } if (left <= 0) { clearInterval(L.tmI); SND.buzz(); if (HL === L && L.cur && !L.spinEl && !L.over) setTimeout(() => { if (HL === L && L.cur && !L.spinEl && !L.over) hlNext(); }, 600); } };
     tick(); L.tmI = setInterval(tick, 250);
   }
@@ -5304,8 +5321,8 @@ function hlRefresh(force) {
   const k1 = hlKey(); if (L.fxKey !== k1 || L.fxTurn !== L.turns) { L.fxKey = k1; L.fxTurn = L.turns; L.fxG = g; }
   else if (g !== L.fxG) { const up = g - L.fxG; L.fxG = g; hlFx(up); }
   L.detEl.textContent = L.last === undefined ? 'No score seen yet. If the page shows none, use the +1 button.' : `Page score: ${L.last} of ${L.tt}` + (L.dd === undefined ? ' · press Next turn to change player' : '');
-  L.list.innerHTML = ''; const k0 = hlKey();
-  hlRows().forEach((r, n) => L.list.append(h('div', { class: 'hl-row' + (r.key === k0 ? ' on' : '') }, h('b', null, n + 1), r.sid ? qAv(r.sid) : h('span', { class: 'qtb', style: { background: r.color } }, r.name.replace(/^Team /, '')), h('span', { class: 'qnm' }, r.name), h('b', { class: 'qpt' }, r.pts))));
+  const k0 = hlKey(), rws = hlRows(), sig = k0 + '|' + rws.map(r => r.key + ':' + r.pts).join(','); if (L.listSig === sig && L.list.firstChild) return; L.listSig = sig; L.list.innerHTML = '';
+  rws.forEach((r, n) => L.list.append(h('div', { class: 'hl-row' + (r.key === k0 ? ' on' : '') }, h('b', null, n + 1), r.sid ? qAv(r.sid) : h('span', { class: 'qtb', style: { background: r.color } }, r.name.replace(/^Team /, '')), h('span', { class: 'qnm' }, r.name), h('b', { class: 'qpt' }, r.pts))));
 }
 function hlAward() {
   const L = HL, map = {}; if (L.team) L.o.teams.forEach((t, k) => { const n = L.tot[k] || 0; if (n) t.members.forEach(m => { map[m] = n; }); }); else L.o.ids.forEach(s => { const n = L.tot[s] || 0; if (n) map[s] = n; });
