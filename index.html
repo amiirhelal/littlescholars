@@ -4616,8 +4616,9 @@ async function loadAsg(box) {
       isC ? h('button', { class: 'btn sm', title: 'Let this student do it again', onclick: async e => { e.stopPropagation(); if (await ask('Let ' + v.name + ' try again?', 'His result is removed and the next one is marked as a second chance. Points already added stay in the class points: take them off on the class board if needed.', 'Allow retry', true)) { if (!(await grantRetry(x, v))) toast('Could not allow the retry. Please try again'); loadAsg(box); } } }, 'Retry') : null)));
     if (!rs.length) det.append(h('div', { class: 'hint' }, 'No results yet.'));
     if (waiting.length) det.append(h('div', { class: 'hint', style: { marginTop: '8px' } }, 'Not done yet: ' + waiting.map(p => p.name.split(' ')[0] + (new Set(ros.map(q => q.cls)).size > 1 ? ' (' + p.cls + ')' : '')).join(', ')));
+    const tries = (() => { if (isC) return null; const g = {}; rs.slice().reverse().forEach(v => { const k = String(v.name).trim().toLowerCase(); (g[k] = g[k] || []).push(v); }); const m = Object.values(g).filter(a => a.length > 1); return m.length ? m.map(a => h('div', { class: 'hint', style: { marginTop: '4px' } }, a[0].name + ': ' + a.map((v, i) => (['1st', '2nd', '3rd'][i] || (i + 1) + 'th') + ' ' + v.score + ' / ' + v.total).join('  →  '))) : null; })();
     const who = isC ? (x.classes && x.classes.length > 1 ? 'Classes ' + x.classes.join(' + ') : 'Class ' + (x.classes || [])[0]) + ' · ' + rs.length + ' of ' + ros.length + ' done' + (x.pts ? ' · +' + x.pts + ' per right answer' : ' · no points') : (x.student ? 'For ' + x.student + ' · ' : '') + rs.length + ' submitted';
-    box.append(h('div', { class: 'card' }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('div', null, h('h3', { style: { fontSize: '20px' } }, x.title), h('div', { class: 'hint' }, who + (x.closed ? ' · closed' : ''))),
+    box.append(h('div', { class: 'card' }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('div', null, h('h3', { style: { fontSize: '20px' } }, x.title), h('div', { class: 'hint' }, who + (x.closed ? ' · closed' : '')), tries),
       h('div', { class: 'row' }, rs.length ? h('span', { class: 'pill ok' }, 'Best ' + Math.max(...rs.map(v => v.score)) + ' / ' + rs[0].total) : null,
         isC ? h('button', { class: 'btn pri sm', onclick: () => openProgress(x, rs) }, 'Who finished') : null,
         h('button', { class: 'btn sm', onclick: () => det.classList.toggle('hide') }, 'Results'),
@@ -5625,7 +5626,7 @@ async function soloBoot(code) { window.__solo = true;
     const maxXp = Q.reduce((n, q) => n + (q.type === 'match' ? 4 * q.left.length : q.type === 'order' ? 15 : 10), 0);
     const rank = () => P.xp >= .95 * maxXp ? 'Legend' : P.xp >= .62 * maxXp ? 'Pro' : 'Rookie';
     const hRank = h('span', { class: 'rk' }, 'Rank: Rookie'), hXp = h('span', { class: 'xp' }, '0 XP'), hBar = h('i', { style: { width: '0%' } });
-    const hud = () => { hRank.textContent = 'Rank: ' + rank(); hXp.textContent = P.xp + ' XP'; hBar.style.width = (P.done / Q.length * 100) + '%'; };
+    const hud = () => { hRank.textContent = 'Rank: ' + rank(); hXp.textContent = P.xp + ' XP'; hBar.style.width = (P.done / Q.length * 100) + '%'; if (P.done >= Q.length && !P.auto) { P.auto = 1; setTimeout(() => { try { if (!P.sent) { P.sent = 1; results(); } } catch (e) { } }, 3500); } };
     const add = n => { P.xp += n; hud(); };
     const top = h('div', { class: 'pk-hud' }, h('b', null, st.name), hRank, hXp, h('div', { class: 'pk-pb' }, hBar));
     const fb = (el, ok, m, sub) => { el.className = 'pk-fb show ' + (ok ? 'g' : 't'); el.textContent = m; if (sub) el.append(h('small', null, sub)); if (ok) SND.plus(); else SND.minus(); };
@@ -5732,7 +5733,7 @@ async function soloBoot(code) { window.__solo = true;
     const sect = {}; (A.sect || []).forEach(x => { sect[x.at] = x; });
     Q.forEach((q, i) => { if (sect[i]) qwrap.append(h('div', { class: 'pk-sect' }, h('h2', null, sect[i].t), h('p', null, sect[i].s), sect[i].w ? h('div', { class: 'pk-watch' }, h('p', null, sect[i].w), TTSX.ok ? TTSX.btn(() => [sect[i].w], 'Listen') : null) : null)); qwrap.append(build(i, q)); });
     if (A.pwafter && wordsCard) qwrap.append(wordsCard);
-    const done = h('button', { class: 'qbig go', style: { margin: '18px auto 8px', display: 'block' }, onclick: () => results() }, 'See my results'); qwrap.append(done);
+    const done = h('button', { class: 'qbig go', style: { margin: '18px auto 8px', display: 'block' }, onclick: () => { P.sent = 1; results(); } }, 'See my results'); qwrap.append(done);
     const sheet = h('div', { class: 'pk-sheet', role: 'region', 'aria-label': 'The text' }, h('div', { class: 'pk-sheet-h' }, h('b', null, 'The text')), (() => { const c = mkStory(); c.classList.add('in'); return c; })());
     const tog = h('button', { class: 'pk-tog hide', type: 'button', 'aria-expanded': 'false', onclick: () => { const on = !sheet.classList.contains('open'); sheet.classList.toggle('open', on); tog.setAttribute('aria-expanded', String(on)); tog.textContent = on ? 'Hide the text' : 'Show the text'; document.body.classList.toggle('pk-sheet-on', on); if (!on) TTSX.stop(); SND.tap(); } }, 'Show the text');
     const ready = h('button', { class: 'qbig go pk-ready', onclick: () => { ready.remove(); qwrap.classList.remove('hide'); tog.classList.remove('hide'); TTSX.stop(); setTimeout(() => qwrap.scrollIntoView({ behavior: calmMo() ? 'auto' : 'smooth', block: 'start' }), 60); } }, 'I have read everything. Show the questions');
