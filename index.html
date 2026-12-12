@@ -4228,11 +4228,11 @@ function openQuizSetup(qid, hx) {
   const draw = () => {
     box.innerHTML = '';
     const cl = activeClasses();
-    if (cl.length > 1) box.append(h('div', { class: 'fld' }, h('label', null, 'Which classes play? Choose one or both'), h('div', { class: 'seg multi' }, cl.map(c => h('button', { class: st.clss.has(c.id) ? 'on' : '', onclick: () => {
-      if (st.clss.has(c.id)) { if (st.clss.size === 1) return toast('At least one class must play'); st.clss.delete(c.id); const mine = new Set(classStudents(c.id)); st.sel = new Set([...st.sel].filter(x => !mine.has(x))); }
+    if (cl.length > 1 || gst.list.length) box.append(h('div', { class: 'fld' }, h('label', null, 'Which classes play? Choose one or both'), h('div', { class: 'seg multi' }, cl.map(c => h('button', { class: st.clss.has(c.id) ? 'on' : '', onclick: () => {
+      if (st.clss.has(c.id)) { if (st.clss.size === 1 && !gst.list.length) return toast('Add a guest student first, or keep one class playing'); st.clss.delete(c.id); const mine = new Set(classStudents(c.id)); st.sel = new Set([...st.sel].filter(x => !mine.has(x))); }
       else { st.clss.add(c.id); classStudents(c.id).filter(i => !['a', 'e'].includes(attOf(i))).forEach(i => st.sel.add(i)); }
       st.asg = {}; draw();
-    } }, (st.clss.has(c.id) ? '✓ ' : '') + c.name)), cl.length > 1 && st.clss.size === cl.length ? h('span', { class: 'hint', style: { alignSelf: 'center', padding: '0 10px' } }, 'Both classes play together') : null)));
+    } }, (st.clss.has(c.id) ? '✓ ' : '') + c.name)), cl.length > 1 && st.clss.size === 0 ? h('span', { class: 'hint', style: { alignSelf: 'center', padding: '0 10px' } }, 'Only the guest plays') : cl.length > 1 && st.clss.size === cl.length ? h('span', { class: 'hint', style: { alignSelf: 'center', padding: '0 10px' } }, 'Both classes play together') : null)));
     box.append(h('div', { class: 'fld' }, h('label', null, 'Game mode'), seg([['single', 'Single mode'], ['team', 'Team mode']], st.mode, v => { st.mode = v; LS.set('qz_mode', v); draw(); }),
       h('p', { class: 'hint', style: { margin: '6px 0 0' } }, st.mode === 'team' ? 'The app picks the team and the student for every question. A right answer adds points to that team.' : 'The avatars spin and land on one student. A right answer adds the points to that student.')));
     const ids = allIds();
@@ -5249,7 +5249,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v105';
+const APP_V = 'cq-v106';
 let HL = null;
 const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
