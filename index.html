@@ -5106,10 +5106,28 @@ function renderHtmlFiles() {
     clearInterval(window.__hfPoll); window.__hfPoll = setInterval(() => { if (!box.isConnected || S.view !== 'html') return clearInterval(window.__hfPoll); if (document.querySelector('#modal-root .mk, #modal-root .modal') || HL) return; loadHtmlAsg(box, true); }, 5000);
   }
 }
+/* big pages are usually big because of pictures pasted inside as text: re-save those pictures smaller (same look, far lighter for phones) */
+async function hfShrink(html) {
+  const re = /data:image\/(?:png|jpe?g|webp);base64,[A-Za-z0-9+\/=]{60000,}/g, found = [...new Set(html.match(re) || [])];
+  for (const u of found) {
+    try {
+      const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+      const k = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(img.naturalWidth * k)); c.height = Math.max(1, Math.round(img.naturalHeight * k));
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      const n = c.toDataURL('image/jpeg', 0.72); if (n.length < u.length * 0.8) html = html.split(u).join(n);
+    } catch (e) { }
+  }
+  return html;
+}
 async function hfAdd(file) {
-  if (file.size > 3e6) return toast('That file is too big (over 3 MB)');
+  const MAX = 8e6;
+  if (file.size > 60e6) return toast('That file is too big (over 60 MB)');
   try {
-    const html = await file.text(), t = (/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html) || [])[1];
+    let html = await file.text();
+    if (html.length > 2e6) { toast('Big file: making the pictures lighter…'); html = await hfShrink(html); }
+    if (html.length > MAX) return toast('Still too big after shrinking (' + (html.length / 1e6).toFixed(1) + ' MB, the limit is 8 MB). It probably has video or fonts inside.');
+    const t = (/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html) || [])[1];
     const title = (t || file.name.replace(/\.html?$/i, '')).replace(/\s+/g, ' ').trim().slice(0, 80) || 'HTML file';
     const id = 'h' + Date.now().toString(36);
     await DB.doc('htmlsrc/' + id).set({ html });
@@ -5210,7 +5228,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v102';
+const APP_V = 'cq-v103';
 let HL = null;
 const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
