@@ -1334,6 +1334,13 @@ body[data-view=board].rail #bar>*{flex-shrink:0}
 .pg-row .pill,.pg-row .btn,.pg-row .qb{white-space:nowrap;flex:none}
 @media(max-width:560px){.pg-row .pg-nm{flex-basis:calc(100% - 60px)}.pg-row .pg-av+.pg-nm~*{}.pg-row .pill{margin-left:50px}}
 @media(max-width:800px){.hl-side{margin-top:0}}
+.qz-guest{border:2px dashed #c9d2f5;border-radius:16px;padding:10px 12px;background:#f7f9ff}
+.qz-grow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qz-gav{display:flex;flex-direction:column;align-items:center;gap:0;border:2px solid #c9d2f5;background:#fff;border-radius:14px;padding:2px 8px;cursor:pointer;font:inherit}
+.qz-gav svg{width:46px;height:46px;display:block}.qz-gav small{font-size:11px;font-weight:700;color:#4a57a8}
+.qz-gin{flex:1 1 140px;min-width:0;font:inherit;font-weight:700;border:2px solid #c9d2f5;border-radius:12px;padding:10px 12px;background:#fff}
+.qz-gpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;max-height:210px;overflow:auto;margin-top:8px;padding:6px;background:#fff;border-radius:12px;border:2px solid #e3e8fb;-webkit-overflow-scrolling:touch}
+.qz-gp{border:2px solid transparent;background:#f3f5ff;border-radius:12px;padding:2px;cursor:pointer}.qz-gp.on{border-color:#2B3FC2}.qz-gp svg{width:100%;height:auto;display:block}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -4200,15 +4207,22 @@ function openQuizEditor(id, seed, ext) {
   });
 }
 /* ---- setup: class, mode, students, teams ---- */
+function guestPurge() { Object.keys(S.students).forEach(k => { if (S.students[k].guest) delete S.students[k]; }); }
 function openQuizSetup(qid, hx) {
   const quiz = hx ? { title: hx.title, secs: +LS.get('hl_secs') || 0 } : S.quizzes[qid]; if (!quiz) return;
   const play = (S.cfg.cats || []).filter(c => c.on !== false && c.type !== 'check' && c.type !== 'attendance');
   const st = { clss: new Set([S.cls]), mode: LS.get('qz_mode') === 'team' ? 'team' : 'single', how: LS.get('qz_how') === 'seat' ? 'seat' : 'all', turns: false, sel: new Set(), secs: quiz.secs ?? 20, pts: 1, cat: (play.find(c => c.id === 'participation') || play[0] || {}).id, shuffleQ: false, nt: 3, asg: {} };
-  const allIds = () => activeClasses().filter(c => st.clss.has(c.id)).flatMap(c => classStudents(c.id));
-  const presentOnly = () => { st.sel = new Set(allIds().filter(i => !['a', 'e'].includes(attOf(i)))); };
+  guestPurge(); const gst = { list: [], open: false, name: '', ch: null }; const allIds = () => activeClasses().filter(c => st.clss.has(c.id)).flatMap(c => classStudents(c.id)).concat(gst.list);
+  const presentOnly = () => { st.sel = new Set(allIds().filter(i => (S.students[i] && S.students[i].guest) || !['a', 'e'].includes(attOf(i)))); };
   presentOnly();
   const deal = () => { st.asg = {}; qShuffle([...st.sel]).forEach((sid, i) => { st.asg[sid] = i % st.nt; }); };
   const fixTeams = () => { Object.keys(st.asg).forEach(s => { if (!st.sel.has(s)) delete st.asg[s]; }); const cnt = Array(st.nt).fill(0); Object.values(st.asg).forEach(t => { if (t < st.nt) cnt[t]++; }); st.sel.forEach(s => { if (!(s in st.asg) || st.asg[s] >= st.nt) { const t = cnt.indexOf(Math.min(...cnt)); st.asg[s] = t; cnt[t]++; } }); };
+  const addG = () => {
+    const nm = (gst.name || '').trim(); if (!nm) return toast('Write the guest’s name first');
+    const sid = 'g_' + Math.random().toString(36).slice(2, 8), ch = gst.ch || CHARS.list[Math.floor(Math.random() * CHARS.list.length)];
+    S.students[sid] = { name: nm, cls: 'Guest', av: { ...AV.randomAv(sid), char: ch }, opening: 0, active: false, guest: true };
+    gst.list.push(sid); st.sel.add(sid); gst.name = ''; gst.ch = null; gst.open = false; draw();
+  };
   const box = h('div', { class: 'qz-set' });
   const seg = (opts, cur, on) => h('div', { class: 'seg' }, opts.map(([v, l]) => h('button', { class: v === cur ? 'on' : '', onclick: () => on(v) }, l)));
   const draw = () => {
@@ -4225,6 +4239,13 @@ function openQuizSetup(qid, hx) {
     box.append(h('div', { class: 'fld' }, h('label', null, `Who is playing? ${st.sel.size} of ${ids.length}`),
       h('div', { class: 'qz-quick' }, h('button', { class: 'btn sm', onclick: () => { st.sel = new Set(ids); draw(); } }, 'All'), h('button', { class: 'btn sm', onclick: () => { st.sel = new Set(); draw(); } }, 'None'), h('button', { class: 'btn sm', onclick: () => { presentOnly(); draw(); } }, 'Present only')),
       h('div', { class: 'qz-chips' }, ids.map(sid => h('button', { class: 'qz-chip' + (st.sel.has(sid) ? ' on' : ''), onclick: () => { st.sel.has(sid) ? st.sel.delete(sid) : st.sel.add(sid); draw(); } }, qAv(sid), h('span', null, shortName(S.students[sid].name)), st.clss.size > 1 ? h('small', { class: 'ctag' }, S.students[sid].cls) : null)))));
+    box.append(h('div', { class: 'fld qz-guest' }, h('label', null, 'Add a guest student (not in these classes)'),
+      h('div', { class: 'qz-grow' },
+        h('button', { class: 'qz-gav', title: 'Choose an avatar', onclick: () => { gst.open = !gst.open; draw(); } }, h('span', { html: AV.svg(gst.ch ? { ...AV.randomAv('g' + gst.ch), char: gst.ch } : null, 0, 'g' + (gst.ch || 'x')) }), h('small', null, gst.open ? 'Close' : 'Avatar')),
+        h('input', { class: 'qz-gin', placeholder: 'Guest name', value: gst.name, oninput: e => { gst.name = e.target.value; }, onkeydown: e => { if (e.key === 'Enter') { e.preventDefault(); addG(); } } }),
+        h('button', { class: 'btn pri sm', onclick: addG }, 'Add guest')),
+      gst.open ? h('div', { class: 'qz-gpick' }, CHARS.list.map(id => h('button', { class: 'qz-gp' + (gst.ch === id ? ' on' : ''), title: CHARS.map[id].name, onclick: () => { gst.ch = id; gst.open = false; draw(); }, html: AV.svg({ ...AV.randomAv('g' + id), char: id }, 0, 'g' + id) }))) : null,
+      gst.list.length ? h('p', { class: 'hint', style: { margin: '6px 0 0' } }, 'Guests play for fun. Their points are not saved to any class record.') : null));
     if (st.mode === 'team') {
       fixTeams();
       const cols = h('div', { class: 'qz-teams' });
@@ -4244,7 +4265,7 @@ function openQuizSetup(qid, hx) {
   };
   draw();
   modal(quiz.title, box, {
-    size: 'mid', footer: close => [h('button', { class: 'btn', onclick: close }, 'Cancel'), h('button', {
+    size: 'mid', footer: close => [h('button', { class: 'btn', onclick: () => { close(); if (!G && !HL) guestPurge(); } }, 'Cancel'), h('button', {
       class: 'btn pri', onclick: () => {
         const ids = allIds().filter(s => st.sel.has(s));
         if (!ids.length) return toast('Choose at least one student');
@@ -4485,7 +4506,7 @@ function gAward() {
   return map;
 }
 function quizAward(map, catId, date, label) {
-  const ids = Object.keys(map).filter(s => S.students[s]), cat = catById(catId), wk = weekStart(date);
+  const ids = Object.keys(map).filter(s => S.students[s] && !S.students[s].guest), cat = catById(catId), wk = weekStart(date);
   tx(label, ids.map(s => 'rec:' + wk + '_' + s), () => {
     ids.forEach(sid => {
       const r = ensureRec(sid, wk), d = touch(r, date), c = (d.c ||= {}), e = (c[catId] ||= { p: 0, n: 0 });
@@ -4519,7 +4540,7 @@ async function gClose(force) {
   if (!force) {
     const pts = Object.keys(gAward()).length; if (pts && !G.saved && !await ask('Close the quiz?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
   }
-  clearInterval(G.timer); document.removeEventListener('keydown', G.key); G.root.remove(); document.body.classList.remove('qz-on'); G = null;
+  clearInterval(G.timer); document.removeEventListener('keydown', G.key); G.root.remove(); document.body.classList.remove('qz-on'); G = null; guestPurge();
   if (S.view === 'quiz') renderQuiz();
 }
 
@@ -5228,7 +5249,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v104';
+const APP_V = 'cq-v105';
 let HL = null;
 const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
@@ -5365,7 +5386,7 @@ async function hlClose(force) {
   const L = HL; if (!L) return;
   if (!force && !L.over && Object.keys(L.tot).length + (L.cur ? 1 : 0) && !await ask('Close the game?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
   if (!force && L.over && !L.saved && Object.keys(hlAward()).length && !await ask('Close the game?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
-  clearTimeout(L.spinT); clearInterval(L.tmI); clearTimeout(L.rotT); clearTimeout(L.finT); window.removeEventListener('message', L.msg); document.removeEventListener('keydown', L.key); L.root.remove(); document.body.classList.remove('qz-on'); HL = null;
+  clearTimeout(L.spinT); clearInterval(L.tmI); clearTimeout(L.rotT); clearTimeout(L.finT); window.removeEventListener('message', L.msg); document.removeEventListener('keydown', L.key); L.root.remove(); document.body.classList.remove('qz-on'); HL = null; guestPurge();
 }
 
 function hfWho(rs, os) {
