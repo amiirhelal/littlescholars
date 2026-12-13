@@ -4625,7 +4625,7 @@ function openAssign(id) {
     const ids = clsIds(), roster = isClass ? Object.keys(S.students).filter(sid => ids.includes(S.students[sid].cls)).sort((x, y) => (S.students[x].cls + S.students[x].name).localeCompare(S.students[y].cls + S.students[y].name)).map(sid => ({ id: sid, name: S.students[sid].name, cls: S.students[sid].cls, av: S.students[sid].av || null, lv: levelOf(S.tot[sid] || 0), tot: S.tot[sid] || 0 })) : [];
     if (isClass && !roster.length) return toast('There are no students in that class yet');
     b.disabled = true; const code = asgCode(), nm = who.value.trim();
-    const row = { code, title: qz.title, student: isClass ? '' : nm, quiz: { q: qz.q, secs: st.secs || 0, ...packX(qz) }, reveal: st.rev };
+    const row = { code, title: qz.title, student: isClass ? '' : nm, quiz: { q: qz.pack ? qz.q : qz.q.filter(v => v.type !== 'multi' && v.type !== 'two'), secs: st.secs || 0, ...packX(qz) }, reveal: st.rev };
     if (isClass) Object.assign(row, { kind: 'class', cat: st.pts ? st.cat : null, pts: st.pts, classes: ids, roster });
     const { error } = await window.__sb.from('asg').insert(row);
     if (error) { toast('Could not create the link: ' + error.message); b.disabled = false; return; }
@@ -5295,7 +5295,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v111';
+const APP_V = 'cq-v112';
 let HL = null;
 const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
@@ -5651,19 +5651,20 @@ async function soloBoot(code) { window.__solo = true;
     const ring = h('div', { class: 'ring' + (secs ? '' : ' hide') }, h('span', { class: 'rsv', html: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" pathLength="100"/></svg>' }), h('b', null, secs));
     const fb = h('div', { class: 'qz-fb hide' }), why = h('div', { class: 'why hide' }, ''), ctl = h('div', { class: 'qzg-ctl' });
     const lockBtn = h('button', { class: 'qbig', disabled: true, onclick: () => lock() }, 'Lock in answer');
+    const autoLock = () => setTimeout(() => { if (!locked && lockBtn && !lockBtn.disabled) lock(); }, 450);
     let body, qt = [q.t];
     if (ty === 'gap' && /_{3,}/.test(q.t)) { const parts = q.t.split(/_{3,}/); qt = []; parts.forEach((p, k) => { qt.push(p); if (k < parts.length - 1) qt.push(h('span', { class: 'gapb' }, '')); }); }
     if (tiles) {
       tileEls = q.o.map((t, k) => h('div', { class: 'qzo tap', role: 'button', tabindex: 0, style: { background: QCOL[k % 4], animationDelay: k * 70 + 'ms' }, onclick: () => { if (!locked) { cur = t; SND.tap(); lock(); } }, onkeydown: e => { if ((e.key === 'Enter' || e.key === ' ') && !locked) { e.preventDefault(); cur = t; lock(); } } }, h('b', null, 'ABCD'[k]), qOptNode(t), TTSX.ok && qOptSay(t) ? TTSX.hear(qOptSay(t)) : null));
       body = h('div', { class: 'qzo-grid n' + q.o.length }, tileEls);
     } else if (ty === 'match') {
-      cur = q.left.map(() => ''); const sels = q.left.map((l, k) => { const s = h('select', { 'aria-label': l, onchange: e => { cur[k] = e.target.value; lockBtn.disabled = cur.some(v => !v); SND.tap(); } }, h('option', { value: '' }, 'Choose…'), q.right.map(r => h('option', { value: r }, r))); return h('div', { class: 'smrow' }, h('span', null, l, TTSX.ok ? [' ', TTSX.hear(l)] : null), s); });
+      cur = q.left.map(() => ''); const sels = q.left.map((l, k) => { const s = h('select', { 'aria-label': l, onchange: e => { cur[k] = e.target.value; lockBtn.disabled = cur.some(v => !v); SND.tap(); if (!lockBtn.disabled) autoLock(); } }, h('option', { value: '' }, 'Choose…'), q.right.map(r => h('option', { value: r }, r))); return h('div', { class: 'smrow' }, h('span', null, l, TTSX.ok ? [' ', TTSX.hear(l)] : null), s); });
       body = h('div', { class: 'smatch' }, h('div', { class: 'qz-mh' }, 'Pick the match for each one'), sels);
     } else if (ty === 'pick') {
-      cur = []; const need = q.n || 1, row = h('div', { class: 'qz-pick' }); const paint = () => { row.innerHTML = ''; q.words.forEach((w, k) => { const on = cur.includes(k); row.append(h('button', { type: 'button', class: 'qzm tap' + (on ? ' sel' : ''), onclick: () => { if (locked) return; if (on) cur.splice(cur.indexOf(k), 1); else cur.push(k); SND.tap(); paint(); lockBtn.disabled = cur.length !== need; } }, h('span', null, w))); }); };
+      cur = []; const need = q.n || 1, row = h('div', { class: 'qz-pick' }); const paint = () => { row.innerHTML = ''; q.words.forEach((w, k) => { const on = cur.includes(k); row.append(h('button', { type: 'button', class: 'qzm tap' + (on ? ' sel' : ''), onclick: () => { if (locked) return; if (on) cur.splice(cur.indexOf(k), 1); else cur.push(k); SND.tap(); paint(); lockBtn.disabled = cur.length !== need; if (cur.length === need) autoLock(); } }, h('span', null, w))); }); };
       paint(); body = h('div', { class: 'qz-ord' }, h('div', { class: 'qz-mh' }, 'Tap ' + need + ' word' + (need > 1 ? 's' : '')), row);
     } else if (ty === 'order') {
-      cur = []; const row = h('div', { class: 'sord' }), paint = () => { row.innerHTML = ''; q.items.forEach((t, k) => { const pos = cur.indexOf(t); row.append(h('div', { class: 'qzm tap' + (pos >= 0 ? ' sel' : ''), onclick: () => { if (locked) return; if (pos >= 0) cur.splice(pos, 1); else cur.push(t); SND.tap(); paint(); lockBtn.disabled = cur.length !== q.items.length; } }, h('b', null, pos >= 0 ? pos + 1 : 'ABCDEFG'[k]), h('span', null, t), TTSX.ok ? TTSX.hear(t) : null)); }); };
+      cur = []; const row = h('div', { class: 'sord' }), paint = () => { row.innerHTML = ''; q.items.forEach((t, k) => { const pos = cur.indexOf(t); row.append(h('div', { class: 'qzm tap' + (pos >= 0 ? ' sel' : ''), onclick: () => { if (locked) return; if (pos >= 0) cur.splice(pos, 1); else cur.push(t); SND.tap(); paint(); lockBtn.disabled = cur.length !== q.items.length; if (cur.length === q.items.length) autoLock(); } }, h('b', null, pos >= 0 ? pos + 1 : 'ABCDEFG'[k]), h('span', null, t), TTSX.ok ? TTSX.hear(t) : null)); }); };
       paint(); body = h('div', { class: 'qz-ord' }, h('div', { class: 'qz-mh' }, 'Tap the items in the right order: 1st, 2nd, 3rd…'), row);
     } else {
       const inp = h('input', { type: 'text', class: 'sans', placeholder: 'Type your answer', autocomplete: 'off', autocapitalize: 'off', 'aria-label': 'Your answer', oninput: e => { cur = e.target.value; lockBtn.disabled = !cur.trim(); }, onkeydown: e => { if (e.key === 'Enter' && !lockBtn.disabled) lock(); } });
