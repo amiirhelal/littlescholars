@@ -4403,6 +4403,7 @@ function gMatchEl(q, i) {
   const paint = () => {
     lefts.forEach((el, k) => { el.className = 'qzm tap' + (sel === k ? ' sel' : '') + (link[k] != null ? ' m' + k : ''); });
     rights.forEach((el, k) => { const pi = perm[k], from = Object.keys(link).find(x => link[x] === pi); el.className = 'qzm tap' + (from != null ? ' m' + from : ''); });
+    if (gJudging() && G.phase === 'ask' && Object.keys(link).length === n) { const ok = q.pairs.every((p, k) => link[k] === k), gi = G.i; setTimeout(() => { if (G && G.i === gi) gAuto(ok); }, 450); }
   };
   const left = h('div', { class: 'col' }, q.pairs.map((p, k) => { const el = h('div', { class: 'qzm tap', onclick: () => { if (G.phase === 'rev') return; if (link[k] != null) { delete link[k]; sel = null; } else sel = sel === k ? null : k; paint(); } }, h('b', null, k + 1), h('span', null, p[0])); lefts.push(el); return el; }));
   const right = h('div', { class: 'col' }, perm.map((pi, k) => { const el = h('div', { class: 'qzm tap', onclick: () => { if (G.phase === 'rev') return; const from = Object.keys(link).find(x => link[x] === pi); if (from != null && sel == null) { delete link[from]; } else if (sel != null) { Object.keys(link).forEach(x => { if (link[x] === pi) delete link[x]; }); link[sel] = pi; sel = null; } paint(); } }, h('b', null, L[k]), h('span', null, q.pairs[pi][1])); rights.push(el); return el; }));
@@ -4416,14 +4417,15 @@ function gMatchEl(q, i) {
 function gOrderEl(q, i) {
   const perm = gPerm(i, q.items.length), picked = []; const els = [];
   const paint = () => els.forEach((el, k) => { const pos = picked.indexOf(k); el.className = 'qzm tap' + (pos >= 0 ? ' sel' : ''); el.firstChild.textContent = pos >= 0 ? pos + 1 : 'ABCDEFG'[k]; });
-  const row = h('div', { class: 'qz-ordr' }, perm.map((pi, k) => { const el = h('div', { class: 'qzm tap', onclick: () => { if (G.phase === 'rev') return; const p = picked.indexOf(k); if (p >= 0) picked.splice(p, 1); else picked.push(k); paint(); } }, h('b', null, 'ABCDEFG'[k]), h('span', null, q.items[pi])); els.push(el); return el; }));
+  const chk = () => { if (gJudging() && G.phase === 'ask' && picked.length === perm.length) { const ok = picked.every((idx, pos) => perm[idx] === pos), gi = G.i; setTimeout(() => { if (G && G.i === gi) gAuto(ok); }, 450); } };
+  const row = h('div', { class: 'qz-ordr' }, perm.map((pi, k) => { const el = h('div', { class: 'qzm tap', onclick: () => { if (G.phase === 'rev') return; const p = picked.indexOf(k); if (p >= 0) picked.splice(p, 1); else picked.push(k); paint(); chk(); } }, h('b', null, 'ABCDEFG'[k]), h('span', null, q.items[pi])); els.push(el); return el; }));
   const key = h('div', { class: 'qz-key hide' }, h('small', null, 'Correct order'), q.items.map((t, k) => h('span', { class: 'ok' }, h('i', null, k + 1), t)));
   G.revealFn = () => key.classList.remove('hide');
   return h('div', { class: 'qz-ord' }, h('div', { class: 'qz-mh' }, 'Tap the items in the right order: 1st, 2nd, 3rd…'), row, key);
 }
 function gPickEl(q) {
   const els = [], on = new Set();
-  const row = h('div', { class: 'qz-pick' }, q.words.map((w, k) => { const el = h('button', { type: 'button', class: 'qzm tap', onclick: () => { if (G.phase === 'rev') return; on.has(k) ? on.delete(k) : on.add(k); el.classList.toggle('sel', on.has(k)); SND.tap(); } }, h('span', null, w)); els.push(el); return el; }));
+  const row = h('div', { class: 'qz-pick' }, q.words.map((w, k) => { const el = h('button', { type: 'button', class: 'qzm tap', onclick: () => { if (G.phase === 'rev') return; on.has(k) ? on.delete(k) : on.add(k); el.classList.toggle('sel', on.has(k)); SND.tap(); if (gJudging() && on.size === q.targets.length) { const ok = q.targets.every(t => on.has(t)), gi = G.i; setTimeout(() => { if (G && G.i === gi) gAuto(ok); }, 450); } } }, h('span', null, w)); els.push(el); return el; }));
   G.revealFn = () => els.forEach((el, k) => { el.classList.remove('sel'); el.classList.add(q.targets.includes(k) ? 'ok' : 'dim'); });
   return h('div', { class: 'qz-ord' }, h('div', { class: 'qz-mh' }, 'Tap the right words'), row);
 }
@@ -4458,6 +4460,17 @@ function gGo(i, rev) {
   gWho(sp); gBoard(true);
   if (rev) gReveal(false); else { gCtl(); gTimer(); }
 }
+/* matching, ordering and tap-the-words are marked by the app too, as soon as the student has finished */
+function gAuto(ok) {
+  if (!G || G.phase !== 'ask') return;
+  const sp = G.sp[G.i], team = G.mode === 'team', key = team ? sp.t : sp, sid = team ? sp.sid : sp; G.pick[G.i] = -2;
+  gReveal(false);
+  const el = G.who.querySelector(`[data-k="${key}"]`); if (el) gMark(key, el, ok);
+  if (!ok) SND.minus();
+  G.fb.className = 'qz-fb ' + (ok ? 'good' : 'bad');
+  G.fb.textContent = ok ? `Correct, ${G.nm(sid)}! +${gP()}${team ? ' for ' + G.teams[sp.t].name : ''}` : `Not quite, ${G.nm(sid)}. Good try!`;
+}
+const gJudging = () => G && (G.mode === 'seat' || (G.mode === 'team' && G.turns));
 /* hot seat: the student taps an answer on the board and the app judges it */
 function gAnswer(k) {
   const q = G.qs[G.i], sp = G.sp[G.i], team = G.mode === 'team', ok = k === q.a, key = team ? sp.t : sp, sid = team ? sp.sid : sp; G.pick[G.i] = k;
@@ -5282,7 +5295,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v110';
+const APP_V = 'cq-v111';
 let HL = null;
 const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
