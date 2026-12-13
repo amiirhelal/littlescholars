@@ -3935,7 +3935,7 @@ function renderClassReport(main, ids) {
 S.quizzes = {};
 const QCOL = ['#2B3FC2', '#14B8A6', '#F59E0B', '#EF5668'];
 const QTEAM = [['Team 1', '#EF5668'], ['Team 2', '#1F9D55'], ['Team 3', '#F59E0B'], ['Team 4', '#3B82F6'], ['Team 5', '#8B5CF6'], ['Team 6', '#14B8A6']];
-const QSECS = [0, 10, 15, 20, 30, 45, 60, 90];
+const QSECS = [0, 10, 15, 20, 30, 45, 60, 90, 120, 180, 300], QLAB = v => v ? (v >= 120 ? v / 60 + ' min' : v + 's') : 'Off';
 let G = null;
 const qShuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const qAv = sid => h('span', { class: 'qav', html: stuSvg(sid) });
@@ -4260,6 +4260,7 @@ function openQuizSetup(qid, hx) {
   const seg = (opts, cur, on) => h('div', { class: 'seg' }, opts.map(([v, l]) => h('button', { class: v === cur ? 'on' : '', onclick: () => on(v) }, l)));
   const draw = () => {
     box.innerHTML = '';
+    box.append(hx ? h('div', { class: 'fld' }, h('label', null, 'Timer for each student’s turn'), seg([0, 30, 60, 90, 120, 180, 300].map(v => [v, v ? (v >= 60 ? v / 60 + ' min' : v + 's') : 'Off']), st.secs, v => { st.secs = v; LS.set('hl_secs', v); draw(); })) : h('div', { class: 'fld' }, h('label', null, 'Time per question'), seg((QSECS.includes(st.secs) ? QSECS : [st.secs, ...QSECS]).map(v => [v, QLAB(v)]), st.secs, v => { st.secs = v; draw(); })));
     const cl = activeClasses();
     if (cl.length > 1 || gst.list.length) box.append(h('div', { class: 'fld' }, h('label', null, 'Which classes play? Choose one or both'), h('div', { class: 'seg multi' }, cl.map(c => h('button', { class: st.clss.has(c.id) ? 'on' : '', onclick: () => {
       if (st.clss.has(c.id)) { if (st.clss.size === 1 && !gst.list.length) return toast('Add a guest student first, or keep one class playing'); st.clss.delete(c.id); const mine = new Set(classStudents(c.id)); st.sel = new Set([...st.sel].filter(x => !mine.has(x))); }
@@ -4290,7 +4291,6 @@ function openQuizSetup(qid, hx) {
       box.append(h('div', { class: 'fld' }, h('label', null, 'Teams'), h('div', { class: 'qz-quick' }, seg([2, 3, 4, 5, 6].map(n => [n, n + ' teams']), st.nt, v => { st.nt = v; deal(); draw(); }), h('button', { class: 'btn sm', onclick: () => { deal(); draw(); } }, 'Shuffle teams')), cols, h('p', { class: 'hint' }, 'Tap a student to move them to the next team.')));
     }
     box.append(h('div', { class: 'qz-row' },
-      hx ? h('div', { class: 'fld' }, h('label', null, 'Timer for each student’s turn'), seg([0, 30, 60, 90, 120, 180, 300].map(v => [v, v ? (v >= 60 ? v / 60 + ' min' : v + 's') : 'Off']), st.secs, v => { st.secs = v; LS.set('hl_secs', v); draw(); })) : h('div', { class: 'fld' }, h('label', null, 'Time per question'), seg(QSECS.slice(0, 7).map(v => [v, v ? v + 's' : 'Off']), st.secs, v => { st.secs = v; draw(); })),
       h('div', { class: 'fld' }, h('label', null, hx ? 'Points for each mark the page gives' : 'Points for a right answer'), seg([1, 2, 3].map(v => [v, '+' + v]), st.pts, v => { st.pts = v; draw(); }))));
     const sel = h('select', { onchange: e => { st.cat = e.target.value; } }, play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name)));
     box.append(h('div', { class: 'qz-row' }, h('div', { class: 'fld' }, h('label', null, 'Save the points to'), sel),
@@ -4602,7 +4602,7 @@ function openAssign(id) {
         h('div', { class: 'qz-row' }, h('div', { class: 'fld' }, h('label', null, 'Points for a right answer'), seg([[0, 'No points'], [1, '+1'], [2, '+2'], [3, '+3']], st.pts, v => { st.pts = v; })),
           st.pts ? h('div', { class: 'fld' }, h('label', null, 'Save the points to'), h('select', { onchange: e => { st.cat = e.target.value; } }, play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name)))) : null));
     }
-    form.append(h('div', { class: 'fld' }, h('label', null, 'Time for each question'), seg(QSECS.includes(st.secs) ? QSECS.map(v => [v, v ? v + 's' : 'No timer']) : [[st.secs, st.secs + 's']].concat(QSECS.map(v => [v, v ? v + 's' : 'No timer'])), st.secs, v => { st.secs = v; })));
+    form.append(h('div', { class: 'fld' }, h('label', null, 'Time for each question'), seg((QSECS.includes(st.secs) ? QSECS : [st.secs, ...QSECS]).map(v => [v, v ? QLAB(v) : 'No timer']), st.secs, v => { st.secs = v; })));
     form.append(h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: st.rev, onchange: e => { st.rev = e.target.checked; } }), 'Show the correct answers after they submit'));
   };
   draw();
@@ -4634,7 +4634,7 @@ async function openAsgEdit(x, box, nDone) {
   const draw = () => {
     form.innerHTML = '';
     form.append(h('div', { class: 'fld' }, h('label', null, 'Title'), ti),
-      h('div', { class: 'fld' }, h('label', null, 'Time per question'), seg(QSECS.map(v => [v, v ? v + 's' : 'Off']), st.secs, v => { st.secs = v; })));
+      h('div', { class: 'fld' }, h('label', null, 'Time per question'), seg(QSECS.map(v => [v, QLAB(v)]), st.secs, v => { st.secs = v; })));
     if (isC) form.append(h('div', { class: 'qz-row' }, h('div', { class: 'fld' }, h('label', null, 'Points for a right answer'), seg([[0, 'No points'], [1, '+1'], [2, '+2'], [3, '+3']], st.pts, v => { st.pts = v; })),
       st.pts ? h('div', { class: 'fld' }, h('label', null, 'Save the points to'), h('select', { onchange: e => { st.cat = e.target.value; } }, play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name)))) : null));
     form.append(h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: st.rev, onchange: e => { st.rev = e.target.checked; } }), 'Show the correct answers after they submit'));
@@ -5282,7 +5282,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v109';
+const APP_V = 'cq-v110';
 let HL = null;
 const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
