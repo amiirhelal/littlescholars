@@ -3644,12 +3644,14 @@ function mgClasses(p) {
     if (c.archived) return;
     lst.append(h('div', { class: 'li' }, h('input', { class: 'grow', value: c.name, maxlength: 20, 'aria-label': 'Class name', onchange: e => { const v = e.target.value.trim(); if (v) cfgEdit('Rename class', cf => { cf.classes[i].name = v; }); renderTop(); } }), h('span', { class: 'hint' }, cnt(c) + ' students'),
       h('button', { class: 'btn sm', onclick: async () => { if (activeClasses().length <= 1 && !await ask('Archive "' + c.name + '"?', 'It is your only active class, so the board will be empty until you add or restore one.', 'Archive', false)) return; cfgEdit('Archive class', cf => { cf.classes[i].archived = true; }); renderAll(); toast(c.name + ' archived. Find it under Archived classes to restore it.'); } }, 'Archive'),
-      h('button', { class: 'btn sm bad', onclick: () => { if (Object.values(S.students).some(s => s.cls === c.id)) { toast('This class still has students. Archive it instead, or move or delete the students first.'); return; } cfgEdit('Delete class', cf => { cf.classes.splice(i, 1); }); renderAll(); } }, 'Remove')));
+      h('button', { class: 'btn sm bad', onclick: () => delClass(i) }, 'Delete')));
   });
   if (!lst.children.length) lst.append(h('div', { class: 'hint' }, 'No active classes. Add one below or restore an archived one.'));
   p.append(lst);
-  const inp = h('input', { placeholder: 'New class name, for example 3A', maxlength: 20 });
-  p.append(h('div', { class: 'row', style: { marginTop: '14px' } }, inp, h('button', { class: 'btn pri', onclick: () => { const v = inp.value.trim(); if (!v) return; let id = v.replace(/[^A-Za-z0-9]/g, '') || 'c' + uid(); if (cls.some(c => c.id === id)) id += uid().slice(0, 3); cfgEdit('Add class', cf => { cf.classes.push({ id, name: v }); }); renderAll(); } }, 'Add class')));
+  const inp = h('input', { placeholder: 'New class name, for example 3A', maxlength: 20 }), nta = h('textarea', { rows: 6, placeholder: 'Paste all the students here, one name per line (optional)', style: { width: '100%' } });
+  p.append(h('div', { class: 'card', style: { marginTop: '14px' } }, h('div', { class: 'lbl' }, 'Add a class with its students'), inp, h('div', { style: { height: '8px' } }), nta,
+    h('p', { class: 'hint' }, 'Every student gets a different random character at level 1. You can change any of them later.'),
+    h('button', { class: 'btn pri', onclick: () => addClassWithStudents(inp.value, nta.value) }, h('span', { html: icon('plus') }), 'Add class')));
   const arch = cls.map((c, i) => [c, i]).filter(([c]) => c.archived);
   if (arch.length) {
     p.append(h('h3', { style: { marginTop: '26px', fontSize: '20px' } }, 'Archived classes'), h('p', { class: 'hint' }, 'Hidden from the board and reports. Nothing is lost.'));
@@ -3713,6 +3715,28 @@ function mgSettings(p) {
   p.append(h('div', { class: 'fld' }, h('label', null, 'Sound volume (this device)'), vol));
   p.append(h('label', { class: 'chk', style: { margin: '6px 0 4px' } }, h('input', { type: 'checkbox', checked: LS.get('autosave') !== false, onchange: e => { LS.set('autosave', e.target.checked); } }), 'Live board: save automatically 2 seconds after each tap, so other screens (like the smart board) show the new points (this device)'));
   p.append(h('div', { class: 'hint' }, 'Keyboard: Ctrl+Z undo · Ctrl+Y redo · Ctrl+S save.'));
+}
+
+function addClassWithStudents(name, txt) {
+  const v = (name || '').trim(); if (!v) return toast('Write the class name first');
+  const names = (txt || '').split(/[\n,;]+/).map(x => x.trim()).filter(Boolean);
+  const cls = S.cfg.classes || []; let id = v.replace(/[^A-Za-z0-9]/g, '') || 'c' + uid(); if (cls.some(c => c.id === id)) id += uid().slice(0, 3);
+  const ids = names.map(() => 's_' + uid()), pool = CHARS.list.filter(i => CHARS.map[i].group === 1).sort((a, b) => AV.hash('y' + a + id) - AV.hash('y' + b + id));
+  tx('Add class ' + v, ['cfg', ...ids.map(i => 'stu:' + i)], () => {
+    S.cfg.classes = S.cfg.classes || []; S.cfg.classes.push({ id, name: v });
+    names.forEach((n, k) => { S.students[ids[k]] = { name: n, cls: id, opening: 0, active: true, ord: k + 1, code: genCode(), av: Object.assign({}, AV.randomAv(ids[k]), { char: pool[k % pool.length] }) }; });
+  });
+  S.cls = id; renderAll(); toast('Class ' + v + ' added' + (names.length ? ' with ' + names.length + ' student' + (names.length > 1 ? 's' : '') : ''));
+}
+async function delClass(i) {
+  const c = (S.cfg.classes || [])[i]; if (!c) return;
+  const sids = Object.keys(S.students).filter(k => S.students[k].cls === c.id), n = sids.length;
+  if (!await ask('Delete class ' + c.name + (n ? ' and its ' + n + ' student' + (n > 1 ? 's' : '') : '') + '?', n ? 'All their marks, points and parent pages are removed for good. You can undo it right away. To keep them, archive the class instead.' : 'The class is empty.', 'Delete class', true)) return;
+  const recKeys = Object.keys(S.recs).filter(k => sids.includes(S.recs[k].sid)).map(k => 'rec:' + k), codes = sids.map(k => S.students[k].code).filter(Boolean);
+  tx('Delete class ' + c.name, ['cfg', ...sids.map(k => 'stu:' + k), ...recKeys], () => { S.cfg.classes = S.cfg.classes.filter(x => x.id !== c.id); sids.forEach(k => delete S.students[k]); recKeys.forEach(k => delete S.recs[k.slice(4)]); });
+  codes.forEach(cd => S.removedCodes.push(cd));
+  if (S.cls === c.id) S.cls = (activeClasses()[0] || {}).id;
+  renderAll(); toast('Class ' + c.name + ' deleted');
 }
 
 /* ================= report pages (HTML sheets rendered to PDF) ================= */
@@ -5249,7 +5273,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v107';
+const APP_V = 'cq-v108';
 let HL = null;
 const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
