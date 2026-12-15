@@ -1342,6 +1342,11 @@ body[data-view=board].rail #bar>*{flex-shrink:0}
 .qz-gpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;max-height:210px;overflow:auto;margin-top:8px;padding:6px;background:#fff;border-radius:12px;border:2px solid #e3e8fb;-webkit-overflow-scrolling:touch}
 .qz-gp{border:2px solid transparent;background:#f3f5ff;border-radius:12px;padding:2px;cursor:pointer}.qz-gp.on{border-color:#2B3FC2}.qz-gp svg{width:100%;height:auto;display:block}
 .tabs.ct button.addc{font-weight:900;font-size:1.25em;padding-left:14px;padding-right:14px}
+
+.pv{position:fixed;inset:0;z-index:99999;background:#eef1ff;display:flex;flex-direction:column}
+.pv-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:#1d2a8c;color:#fff;flex:0 0 auto}
+.pv-bar b{display:block;font-size:16px}.pv-bar small{display:block;opacity:.85;font-size:12px}
+.pv-f{flex:1 1 auto;width:100%;border:0;background:#fff}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -4031,6 +4036,7 @@ function renderQuiz() {
     h('h3', null, qz.title),
     h('div', { class: 'qz-act' },
       h('button', { class: 'btn pri', onclick: () => openQuizSetup(id) }, 'Play live'),
+      window.__sb ? h('button', { class: 'btn', onclick: () => qPreview(id) }, 'Preview') : null,
       window.__sb ? h('button', { class: 'btn', onclick: () => openAssign(id) }, h('span', { html: icon('share') }), 'Share') : null,
       h('button', { class: 'ib', title: 'Edit', 'aria-label': 'Edit', html: icon('pencil'), onclick: () => openQuizEditor(id) }),
       h('button', { class: 'ib', title: 'Delete', 'aria-label': 'Delete', html: icon('trash'), onclick: () => qDelete(id) })))));
@@ -4596,6 +4602,18 @@ async function gClose(force) {
 const asgLink = code => new URL('./#/q/' + code, location.href).href;
 const asgCode = () => { const a = 'abcdefghjkmnpqrstuvwxyz23456789'; let s = ''; const r = crypto.getRandomValues(new Uint8Array(8)); r.forEach(v => s += a[v % a.length]); return s; };
 async function copyText(t) { try { await navigator.clipboard.writeText(t); } catch (e) { const i = h('textarea', { style: { position: 'fixed', opacity: 0 } }, t); document.body.append(i); i.select(); try { document.execCommand('copy'); } catch (_) { } i.remove(); } toast('Link copied'); }
+/* teacher preview: opens the real student page for a temporary link and removes it when closed */
+async function qPreviewRun(title, quiz, reveal) {
+  const sb = window.__sb; if (!sb) return toast('Preview needs the online connection');
+  try { await sb.from('asg').delete().eq('cat', 'preview').lt('created_at', new Date(Date.now() - 36e5).toISOString()); } catch (e) { }
+  const code = asgCode(), { error } = await sb.from('asg').insert({ code, title, student: '', cat: 'preview', quiz, reveal: !!reveal });
+  if (error) return toast('Could not open the preview: ' + error.message);
+  let gone = false;
+  const close = async () => { if (gone) return; gone = true; ov.remove(); try { await sb.from('asg_res').delete().eq('code', code); await sb.from('asg_open').delete().eq('code', code); await sb.from('asg').delete().eq('code', code); } catch (e) { } };
+  const ov = h('div', { class: 'pv' }, h('div', { class: 'pv-bar' }, h('div', null, h('b', null, 'Preview'), h('small', null, 'This is exactly what students see. Nothing is saved.')), h('button', { class: 'btn pri', onclick: close }, 'Close preview')), h('iframe', { class: 'pv-f', src: asgLink(code), title: 'Preview', allow: 'autoplay; clipboard-write' }));
+  document.body.append(ov);
+}
+const qPreview = id => { const qz = S.quizzes[id]; qPreviewRun(qz.title, { q: qz.pack ? qz.q : qz.q.filter(v => v.type !== 'two').map(qMultiPick), secs: qz.secs || 0, ...packX(qz) }, true); };
 function openAssign(id) {
   const qz = S.quizzes[id], cl = activeClasses();
   const play = (S.cfg.cats || []).filter(c => c.on !== false && c.type !== 'attendance');
@@ -5164,6 +5182,7 @@ function renderHtmlFiles() {
       h('div', { class: 'qz-meta' }, Math.max(1, Math.round((f.size || 0) / 1024)) + ' KB' + (f.made ? ' · added ' + new Date(f.made).toLocaleDateString([], { day: 'numeric', month: 'short' }) : '')),
       h('h3', null, f.title),
       h('div', { class: 'qz-act' },
+        h('button', { class: 'btn', onclick: async () => { const src = await hfSrc(id); if (!src) return toast('Could not read the file'); qPreviewRun(S.htmls[id].title, { q: [], secs: 0, html: src, hmin: 2, hreq: true, hcat: '' }, false); } }, 'Preview'),
         h('button', { class: 'btn pri', onclick: () => hfAssign(id) }, h('span', { html: icon('share') }), 'Share'),
         h('button', { class: 'btn gold', onclick: () => openQuizSetup(null, { id, title: f.title }) }, 'Play live'),
         h('button', { class: 'btn', onclick: async () => { const src = await hfSrc(id); if (!src) return toast('Could not open it'); const u = URL.createObjectURL(new Blob([src], { type: 'text/html' })); window.open(u, '_blank'); setTimeout(() => URL.revokeObjectURL(u), 60000); } }, 'Preview'),
@@ -5296,7 +5315,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v117';
+const APP_V = 'cq-v118';
 let HL = null;
 const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
