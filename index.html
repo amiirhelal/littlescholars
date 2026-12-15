@@ -4251,11 +4251,10 @@ function guestPurge() { Object.keys(S.students).forEach(k => { if (S.students[k]
 function openQuizSetup(qid, hx) {
   const quiz = hx ? { title: hx.title, secs: +LS.get('hl_secs') || 0 } : S.quizzes[qid]; if (!quiz) return;
   const play = (S.cfg.cats || []).filter(c => c.on !== false && c.type !== 'check' && c.type !== 'attendance');
-  const st = { clss: new Set([S.cls]), mode: LS.get('qz_mode') === 'team' ? 'team' : 'single', how: LS.get('qz_how') === 'seat' ? 'seat' : 'all', turns: false, sel: new Set(), secs: quiz.secs ?? 20, pts: 1, cat: (play.find(c => c.id === 'participation') || play[0] || {}).id, shuffleQ: false, nt: 3, asg: {} };
+  const st = { clss: new Set(), mode: null, how: 'all', turns: false, sel: new Set(), secs: null, pts: null, cat: '', shuffleQ: false, nt: null, asg: {} };
   guestPurge(); const gst = { list: [], open: false, name: '', ch: null }; const allIds = () => activeClasses().filter(c => st.clss.has(c.id)).flatMap(c => classStudents(c.id)).concat(gst.list);
   const presentOnly = () => { st.sel = new Set(allIds().filter(i => (S.students[i] && S.students[i].guest) || !['a', 'e'].includes(attOf(i)))); };
-  presentOnly();
-  const deal = () => { st.asg = {}; qShuffle([...st.sel]).forEach((sid, i) => { st.asg[sid] = i % st.nt; }); };
+  const deal = () => { if (!st.nt) return; st.asg = {}; qShuffle([...st.sel]).forEach((sid, i) => { st.asg[sid] = i % st.nt; }); };
   const fixTeams = () => { Object.keys(st.asg).forEach(s => { if (!st.sel.has(s)) delete st.asg[s]; }); const cnt = Array(st.nt).fill(0); Object.values(st.asg).forEach(t => { if (t < st.nt) cnt[t]++; }); st.sel.forEach(s => { if (!(s in st.asg) || st.asg[s] >= st.nt) { const t = cnt.indexOf(Math.min(...cnt)); st.asg[s] = t; cnt[t]++; } }); };
   const addG = () => {
     const nm = (gst.name || '').trim(); if (!nm) return toast('Write the guest’s name first');
@@ -4265,21 +4264,21 @@ function openQuizSetup(qid, hx) {
   };
   const box = h('div', { class: 'qz-set' });
   const seg = (opts, cur, on) => h('div', { class: 'seg' }, opts.map(([v, l]) => h('button', { class: v === cur ? 'on' : '', onclick: () => on(v) }, l)));
-  const draw = () => {
+  let draw = () => {
     box.innerHTML = '';
-    box.append(hx ? h('div', { class: 'fld' }, h('label', null, 'Timer for each student’s turn'), seg([0, 30, 60, 90, 120, 180, 300].map(v => [v, v ? (v >= 60 ? v / 60 + ' min' : v + 's') : 'Off']), st.secs, v => { st.secs = v; LS.set('hl_secs', v); draw(); })) : h('div', { class: 'fld' }, h('label', null, 'Time per question'), seg((QSECS.includes(st.secs) ? QSECS : [st.secs, ...QSECS]).map(v => [v, QLAB(v)]), st.secs, v => { st.secs = v; draw(); })));
+    box.append(hx ? h('div', { class: 'fld' }, h('label', null, 'Timer for each student’s turn'), seg([0, 30, 60, 90, 120, 180, 300].map(v => [v, v ? (v >= 60 ? v / 60 + ' min' : v + 's') : 'Off']), st.secs, v => { st.secs = v; LS.set('hl_secs', v); draw(); })) : h('div', { class: 'fld' }, h('label', null, 'Time per question'), seg((st.secs === null || QSECS.includes(st.secs) ? QSECS : [st.secs, ...QSECS]).map(v => [v, QLAB(v)]), st.secs, v => { st.secs = v; draw(); })));
     const cl = activeClasses();
-    if (cl.length > 1 || gst.list.length) box.append(h('div', { class: 'fld' }, h('label', null, 'Which classes play? Choose one or both'), h('div', { class: 'seg multi' }, cl.map(c => h('button', { class: st.clss.has(c.id) ? 'on' : '', onclick: () => {
-      if (st.clss.has(c.id)) { if (st.clss.size === 1 && !gst.list.length) return toast('Add a guest student first, or keep one class playing'); st.clss.delete(c.id); const mine = new Set(classStudents(c.id)); st.sel = new Set([...st.sel].filter(x => !mine.has(x))); }
-      else { st.clss.add(c.id); classStudents(c.id).filter(i => !['a', 'e'].includes(attOf(i))).forEach(i => st.sel.add(i)); }
+    box.append(h('div', { class: 'fld' }, h('label', null, 'Which classes play? Choose one or both'), h('div', { class: 'seg multi' }, cl.map(c => h('button', { class: st.clss.has(c.id) ? 'on' : '', onclick: () => {
+      if (st.clss.has(c.id)) { st.clss.delete(c.id); const mine = new Set(classStudents(c.id)); st.sel = new Set([...st.sel].filter(x => !mine.has(x))); }
+      else { st.clss.add(c.id); }
       st.asg = {}; draw();
-    } }, (st.clss.has(c.id) ? '✓ ' : '') + c.name)), cl.length > 1 && st.clss.size === 0 ? h('span', { class: 'hint', style: { alignSelf: 'center', padding: '0 10px' } }, 'Only the guest plays') : cl.length > 1 && st.clss.size === cl.length ? h('span', { class: 'hint', style: { alignSelf: 'center', padding: '0 10px' } }, 'Both classes play together') : null)));
-    box.append(h('div', { class: 'fld' }, h('label', null, 'Game mode'), seg([['single', 'Single mode'], ['team', 'Team mode']], st.mode, v => { st.mode = v; LS.set('qz_mode', v); draw(); }),
-      h('p', { class: 'hint', style: { margin: '6px 0 0' } }, st.mode === 'team' ? 'The app picks the team and the student for every question. A right answer adds points to that team.' : 'The avatars spin and land on one student. A right answer adds the points to that student.')));
+    } }, (st.clss.has(c.id) ? '✓ ' : '') + c.name)), st.clss.size === 0 && gst.list.length ? h('span', { class: 'hint', style: { alignSelf: 'center', padding: '0 10px' } }, 'Only the guest plays') : cl.length > 1 && st.clss.size === cl.length ? h('span', { class: 'hint', style: { alignSelf: 'center', padding: '0 10px' } }, 'Both classes play together') : null)));
+    box.append(h('div', { class: 'fld' }, h('label', null, 'Game mode'), seg([['single', 'Single mode'], ['team', 'Team mode']], st.mode, v => { st.mode = v; draw(); }),
+      st.mode ? h('p', { class: 'hint', style: { margin: '6px 0 0' } }, st.mode === 'team' ? 'The app picks the team and the student for every question. A right answer adds points to that team.' : 'The avatars spin and land on one student. A right answer adds the points to that student.') : null));
     const ids = allIds();
     box.append(h('div', { class: 'fld' }, h('label', null, `Who is playing? ${st.sel.size} of ${ids.length}`),
       h('div', { class: 'qz-quick' }, h('button', { class: 'btn sm', onclick: () => { st.sel = new Set(ids); draw(); } }, 'All'), h('button', { class: 'btn sm', onclick: () => { st.sel = new Set(); draw(); } }, 'None'), h('button', { class: 'btn sm', onclick: () => { presentOnly(); draw(); } }, 'Present only')),
-      h('div', { class: 'qz-chips' }, ids.map(sid => h('button', { class: 'qz-chip' + (st.sel.has(sid) ? ' on' : ''), onclick: () => { st.sel.has(sid) ? st.sel.delete(sid) : st.sel.add(sid); draw(); } }, qAv(sid), h('span', null, shortName(S.students[sid].name)), st.clss.size > 1 ? h('small', { class: 'ctag' }, S.students[sid].cls) : null)))));
+      (ids.length ? null : h('p', { class: 'hint' }, 'Choose a class first, or add a guest student.')), h('div', { class: 'qz-chips' }, ids.map(sid => h('button', { class: 'qz-chip' + (st.sel.has(sid) ? ' on' : ''), onclick: () => { st.sel.has(sid) ? st.sel.delete(sid) : st.sel.add(sid); draw(); } }, qAv(sid), h('span', null, shortName(S.students[sid].name)), st.clss.size > 1 ? h('small', { class: 'ctag' }, S.students[sid].cls) : null)))));
     box.append(h('div', { class: 'fld qz-guest' }, h('label', null, 'Add a guest student (not in these classes)'),
       h('div', { class: 'qz-grow' },
         h('button', { class: 'qz-gav', title: 'Choose an avatar', onclick: () => { gst.open = !gst.open; draw(); } }, h('span', { html: AV.svg(gst.ch ? { ...AV.randomAv('g' + gst.ch), char: gst.ch } : null, 0, 'g' + (gst.ch || 'x')) }), h('small', null, gst.open ? 'Close' : 'Avatar')),
@@ -4288,25 +4287,28 @@ function openQuizSetup(qid, hx) {
       gst.open ? h('div', { class: 'qz-gpick' }, CHARS.list.map(id => h('button', { class: 'qz-gp' + (gst.ch === id ? ' on' : ''), title: CHARS.map[id].name, onclick: () => { gst.ch = id; gst.open = false; draw(); }, html: AV.svg({ ...AV.randomAv('g' + id), char: id }, 0, 'g' + id) }))) : null,
       gst.list.length ? h('p', { class: 'hint', style: { margin: '6px 0 0' } }, 'Guests play for fun. Their points are not saved to any class record.') : null));
     if (st.mode === 'team') {
-      fixTeams();
+      if (st.nt) fixTeams();
       const cols = h('div', { class: 'qz-teams' });
-      for (let t = 0; t < st.nt; t++) {
+      for (let t = 0; t < (st.nt || 0); t++) {
         const mem = [...st.sel].filter(s => st.asg[s] === t).sort((a, b) => S.students[a].name.localeCompare(S.students[b].name));
         cols.append(h('div', { class: 'qz-team', style: { '--tc': QTEAM[t][1] } }, h('b', null, QTEAM[t][0], h('small', null, ' ' + mem.length)),
           mem.map(sid => h('button', { class: 'qz-tm', title: 'Move to the next team', onclick: () => { st.asg[sid] = (t + 1) % st.nt; draw(); } }, qAv(sid), firstName(S.students[sid].name), st.clss.size > 1 ? h('small', { class: 'ctag' }, S.students[sid].cls) : null))));
       }
-      box.append(h('div', { class: 'fld' }, h('label', null, 'Teams'), h('div', { class: 'qz-quick' }, seg([2, 3, 4, 5, 6].map(n => [n, n + ' teams']), st.nt, v => { st.nt = v; deal(); draw(); }), h('button', { class: 'btn sm', onclick: () => { deal(); draw(); } }, 'Shuffle teams')), cols, h('p', { class: 'hint' }, 'Tap a student to move them to the next team.')));
+      box.append(h('div', { class: 'fld' }, h('label', null, 'Teams'), h('div', { class: 'qz-quick' }, seg([2, 3, 4, 5, 6].map(n => [n, n + ' teams']), st.nt, v => { st.nt = v; deal(); draw(); }), h('button', { class: 'btn sm', onclick: () => { deal(); draw(); } }, 'Shuffle teams')), st.nt ? cols : h('p', { class: 'hint' }, 'Choose how many teams.'), st.nt ? h('p', { class: 'hint' }, 'Tap a student to move them to the next team.') : null));
     }
     box.append(h('div', { class: 'qz-row' },
       h('div', { class: 'fld' }, h('label', null, hx ? 'Points for each mark the page gives' : 'Points for a right answer'), seg([1, 2, 3].map(v => [v, '+' + v]), st.pts, v => { st.pts = v; draw(); }))));
-    const sel = h('select', { onchange: e => { st.cat = e.target.value; } }, play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name)));
+    const sel = h('select', { onchange: e => { st.cat = e.target.value; sync(); } }, [h('option', { value: '', selected: !st.cat }, 'Choose…')].concat(play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name))));
     box.append(h('div', { class: 'qz-row' }, h('div', { class: 'fld' }, h('label', null, 'Save the points to'), sel),
       hx ? null : h('label', { class: 'qz-ck' }, h('input', { type: 'checkbox', checked: st.shuffleQ, onchange: e => { st.shuffleQ = e.target.checked; } }), 'Shuffle the questions')));
   };
+  const ready = () => st.secs !== null && !!st.mode && !!st.pts && !!st.cat && (st.mode !== 'team' || !!st.nt) && allIds().filter(s => st.sel.has(s)).length >= (st.mode === 'team' ? st.nt || 1 : 1);
+  let goBtn = null; const sync = () => { if (goBtn) goBtn.disabled = !ready(); };
+  const draw0 = draw; draw = () => { draw0(); sync(); };
   draw();
   modal(quiz.title, box, {
-    size: 'mid', footer: close => [h('button', { class: 'btn', onclick: () => { close(); if (!G && !HL) guestPurge(); } }, 'Cancel'), h('button', {
-      class: 'btn pri', onclick: () => {
+    size: 'mid', footer: close => [h('button', { class: 'btn', onclick: () => { close(); if (!G && !HL) guestPurge(); } }, 'Cancel'), goBtn = h('button', {
+      class: 'btn pri', disabled: true, onclick: () => {
         const ids = allIds().filter(s => st.sel.has(s));
         if (!ids.length) return toast('Choose at least one student');
         if (!st.cat) return toast('Choose where to save the points');
@@ -4317,6 +4319,7 @@ function openQuizSetup(qid, hx) {
       }
     }, hx ? 'Start' : 'Start quiz')]
   });
+  sync();
 }
 
 /* ---- the live game ---- */
@@ -4617,29 +4620,32 @@ const qPreview = id => { const qz = S.quizzes[id]; qPreviewRun(qz.title, { q: qz
 function openAssign(id) {
   const qz = S.quizzes[id], cl = activeClasses();
   const play = (S.cfg.cats || []).filter(c => c.on !== false && c.type !== 'attendance');
-  const st = { mode: 'one', pts: 1, rev: true, secs: +(qz.secs || 0), cat: ((play.find(c => c.id === 'participation') || play[0]) || {}).id };
+  const st = { mode: null, pts: null, rev: true, secs: null, cat: '' };
   const who = h('input', { type: 'text', placeholder: 'Student name, for example Abdullah (optional)', maxlength: 60, style: { width: '100%' } });
   const form = h('div'), out = h('div');
   const seg = (opts, cur, on) => h('div', { class: 'seg' }, opts.map(([v, l]) => h('button', { class: v === cur ? 'on' : '', onclick: () => { on(v); draw(); } }, l)));
   const modes = [['one', 'One student']].concat(cl.map(c => ['c:' + c.id, 'Class ' + c.name])).concat(cl.length > 1 ? [['all', cl.length === 2 ? 'Both classes' : 'All classes']] : []);
-  const clsIds = () => st.mode === 'one' ? [] : st.mode === 'all' ? cl.map(c => c.id) : [st.mode.slice(2)];
+  const clsIds = () => !st.mode || st.mode === 'one' ? [] : st.mode === 'all' ? cl.map(c => c.id) : [st.mode.slice(2)];
+  const okAsg = () => !!st.mode && st.secs !== null && (st.mode === 'one' || (st.pts !== null && (st.pts === 0 || !!st.cat)));
+  const syncAsg = () => { const b = document.getElementById('mkLink'); if (b) b.disabled = !okAsg(); };
   const draw = () => {
     form.innerHTML = '';
     form.append(h('div', { class: 'fld' }, h('label', null, 'Send it to'), seg(modes, st.mode, v => { st.mode = v; })));
-    if (st.mode === 'one') {
+    if (!st.mode) { } else if (st.mode === 'one') {
       form.append(h('p', { class: 'hint', style: { marginTop: 0 } }, 'A private link for one student, for example someone outside your classes. He types his name, answers, and you see his marks here.'), h('div', { class: 'fld' }, h('label', null, 'Who is it for?'), who));
     } else {
       const n = Object.values(S.students).filter(x => clsIds().includes(x.cls)).length;
       form.append(h('p', { class: 'hint', style: { marginTop: 0 } }, `One link for ${st.mode === 'all' ? (cl.length === 2 ? 'both classes' : 'all classes') : 'class ' + st.mode.slice(2)} (${n} students). Each student taps his own monster, answers at home, and his points are added to his class points as soon as you open the app.`),
         h('div', { class: 'qz-row' }, h('div', { class: 'fld' }, h('label', null, 'Points for a right answer'), seg([[0, 'No points'], [1, '+1'], [2, '+2'], [3, '+3']], st.pts, v => { st.pts = v; })),
-          st.pts ? h('div', { class: 'fld' }, h('label', null, 'Save the points to'), h('select', { onchange: e => { st.cat = e.target.value; } }, play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name)))) : null));
+          st.pts ? h('div', { class: 'fld' }, h('label', null, 'Save the points to'), h('select', { onchange: e => { st.cat = e.target.value; syncAsg(); } }, [h('option', { value: '', selected: !st.cat }, 'Choose…')].concat(play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name))))) : null));
     }
-    form.append(h('div', { class: 'fld' }, h('label', null, 'Time for each question'), seg((QSECS.includes(st.secs) ? QSECS : [st.secs, ...QSECS]).map(v => [v, v ? QLAB(v) : 'No timer']), st.secs, v => { st.secs = v; })));
+    form.append(h('div', { class: 'fld' }, h('label', null, 'Time for each question'), seg((st.secs === null || QSECS.includes(st.secs) ? QSECS : [st.secs, ...QSECS]).map(v => [v, v ? QLAB(v) : 'No timer']), st.secs, v => { st.secs = v; })));
     form.append(h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: st.rev, onchange: e => { st.rev = e.target.checked; } }), 'Show the correct answers after they submit'));
+    setTimeout(syncAsg, 0);
   };
   draw();
   const body = h('div', null, h('p', { style: { marginTop: 0 } }, 'Share “' + qz.title + '” by link. Nobody needs to log in.'), form, out);
-  modal('Share a quiz', body, { footer: close => [h('button', { class: 'btn', onclick: close }, 'Close'), h('button', { class: 'btn pri', id: 'mkLink', onclick: async e => {
+  modal('Share a quiz', body, { footer: close => [h('button', { class: 'btn', onclick: close }, 'Close'), h('button', { class: 'btn pri', id: 'mkLink', disabled: true, onclick: async e => {
     const b = e.currentTarget, isClass = st.mode !== 'one';
     const ids = clsIds(), roster = isClass ? Object.keys(S.students).filter(sid => ids.includes(S.students[sid].cls)).sort((x, y) => (S.students[x].cls + S.students[x].name).localeCompare(S.students[y].cls + S.students[y].name)).map(sid => ({ id: sid, name: S.students[sid].name, cls: S.students[sid].cls, av: S.students[sid].av || null, lv: levelOf(S.tot[sid] || 0), tot: S.tot[sid] || 0 })) : [];
     if (isClass && !roster.length) return toast('There are no students in that class yet');
@@ -5224,22 +5230,24 @@ async function hfAdd(file) {
 }
 function hfAssign(id) {
   const f = S.htmls[id], cl = activeClasses();
-  const st = { mode: 'one', min: 2, req: true };
+  const st = { mode: null, min: null, req: true };
   const who = h('input', { type: 'text', placeholder: 'Student name, for example Abdullah (optional)', maxlength: 60, style: { width: '100%' } });
   const form = h('div'), out = h('div');
   const seg = (opts, cur, on) => h('div', { class: 'seg' }, opts.map(([v, l]) => h('button', { class: v === cur ? 'on' : '', onclick: () => { on(v); draw(); } }, l)));
   const modes = [['one', 'One student']].concat(cl.map(c => ['c:' + c.id, 'Class ' + c.name])).concat(cl.length > 1 ? [['all', cl.length === 2 ? 'Both classes' : 'All classes']] : []);
-  const clsIds = () => st.mode === 'one' ? [] : st.mode === 'all' ? cl.map(c => c.id) : [st.mode.slice(2)];
+  const clsIds = () => !st.mode || st.mode === 'one' ? [] : st.mode === 'all' ? cl.map(c => c.id) : [st.mode.slice(2)];
+  const syncH = () => { const b = document.getElementById('mkHtml'); if (b) b.disabled = !(st.mode && st.min !== null); };
   const draw = () => {
     form.innerHTML = '';
     form.append(h('div', { class: 'fld' }, h('label', null, 'Send it to'), seg(modes, st.mode, v => { st.mode = v; })));
-    if (st.mode === 'one') form.append(h('p', { class: 'hint', style: { marginTop: 0 } }, 'A private link for one student. He types his name, opens the page and submits at the end.'), h('div', { class: 'fld' }, h('label', null, 'Who is it for?'), who));
+    if (!st.mode) { } else if (st.mode === 'one') form.append(h('p', { class: 'hint', style: { marginTop: 0 } }, 'A private link for one student. He types his name, opens the page and submits at the end.'), h('div', { class: 'fld' }, h('label', null, 'Who is it for?'), who));
     else { const n = Object.values(S.students).filter(x => clsIds().includes(x.cls)).length; form.append(h('p', { class: 'hint', style: { marginTop: 0 } }, `One link for ${st.mode === 'all' ? (cl.length === 2 ? 'both classes' : 'all classes') : 'class ' + st.mode.slice(2)} (${n} students). Each student taps his own monster, so you see exactly who opened it and who submitted.`)); }
     form.append(h('div', { class: 'fld' }, h('label', null, 'Submit unlocks after at least'), seg([[0, 'No wait'], [1, '1 min'], [2, '2 min'], [3, '3 min'], [5, '5 min'], [10, '10 min']], st.min, v => { st.min = v; })),
       h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: st.req, onchange: e => { st.req = e.target.checked; } }), 'Every answer box on the page must be filled before Submit'));
+    setTimeout(syncH, 0);
   };
   draw();
-  modal('Share an HTML file', h('div', null, h('p', { style: { marginTop: 0 } }, 'Share “' + f.title + '” by link. Nobody needs to log in. Submit also needs the student to scroll to the end of the page.'), form, out), { footer: close => [h('button', { class: 'btn', onclick: close }, 'Close'), h('button', { class: 'btn pri', onclick: async e => {
+  modal('Share an HTML file', h('div', null, h('p', { style: { marginTop: 0 } }, 'Share “' + f.title + '” by link. Nobody needs to log in. Submit also needs the student to scroll to the end of the page.'), form, out), { footer: close => [h('button', { class: 'btn', onclick: close }, 'Close'), h('button', { class: 'btn pri', id: 'mkHtml', disabled: true, onclick: async e => {
     const b = e.currentTarget, isClass = st.mode !== 'one', ids = clsIds();
     const roster = isClass ? Object.keys(S.students).filter(sid => ids.includes(S.students[sid].cls)).sort((x, y) => (S.students[x].cls + S.students[x].name).localeCompare(S.students[y].cls + S.students[y].name)).map(sid => ({ id: sid, name: S.students[sid].name, cls: S.students[sid].cls, av: S.students[sid].av || null, lv: levelOf(S.tot[sid] || 0), tot: S.tot[sid] || 0 })) : [];
     if (isClass && !roster.length) return toast('There are no students in that class yet');
@@ -5315,7 +5323,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v118';
+const APP_V = 'cq-v119';
 let HL = null;
 const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
