@@ -5053,7 +5053,10 @@ async function sbSave(mut) {
 const sbEv = () => SB.doc.ev, sbW = () => sbEv().filter(e => e.k === 'w'), sbT = () => sbEv().filter(e => e.k === 't');
 function sbTotals() {
   const t = {}, tb = {}; sbSids().forEach(s => { t[s] = SB.base[s] || 0; tb[s] = 0; });
-  sbEv().forEach(e => { if (!S.students[e.sid]) return; if (e.k === 'w' && e.ok) t[e.sid] += SB.PTS; if (e.k === 't' && e.ok) tb[e.sid]++; });
+  sbEv().forEach(e => { if (!S.students[e.sid]) return; if (e.k === 'w' && e.ok) t[e.sid] += SB.PTS; if (e.k === 't' && e.rd == null && e.ok) tb[e.sid]++; });
+  /* a tiebreaker round only counts once EVERYONE in the tie has answered that round */
+  const tr = {}; sbEv().forEach(e => { if (e.k === 't' && e.rd != null && S.students[e.sid]) (tr[e.rd] = tr[e.rd] || []).push(e); });
+  Object.values(tr).forEach(es => { const g = es[0].g || es.map(e => e.sid); if (g.every(x => es.some(e => e.sid === x))) es.forEach(e => { if (e.ok && tb[e.sid] !== undefined) tb[e.sid]++; }); });
   return { t, tb };
 }
 const sbCount = sid => sbW().filter(e => e.sid === sid).length;
@@ -5069,7 +5072,7 @@ function sbNext() {
   const pres = SB.doc.order.filter(s => sbPresent().includes(s));
   for (let p = 0; p < SB.W; p++) for (const sid of pres) { const c = sbCount(sid); if (c <= p && c < SB.W) return { k: 'w', sid, n: c }; }
   const g = sbTieGroup(); if (g) {
-    const tc = sid => sbT().filter(e => e.sid === sid).length, mx = Math.max(...g.map(tc)); const low = g.find(s => tc(s) < mx); return { k: 't', sid: low || g[0], group: g };
+    const tc = sid => sbT().filter(e => e.sid === sid).length, mx = Math.max(...g.map(tc)); const low = g.find(s => tc(s) < mx); return { k: 't', sid: low || g[0], group: g, rd: Math.min(...g.map(tc)) };
   }
   return null;
 }
@@ -5085,6 +5088,7 @@ const sbWordOf = nx => nx.k === 'w' ? window.SB_R3[SB.doc.asg[nx.sid][nx.n] % wi
 const sbStamp = e => ({ k: e.k, sid: e.sid, w: e.w, ok: e.ok, id: uid(), at: Date.now(), d: S.date });
 async function sbMark(ok) {
   if (SB.busy || SB.over) return; const nx = SB.nx; if (!nx) return; const w = sbWordOf(nx); const ev = sbStamp({ k: nx.k, sid: nx.sid, w: w[0], ok });
+  if (nx.k === 't') { ev.rd = nx.rd; ev.g = nx.group.slice(); }
   if (ok) SND.save && SND.save(); else SND.buzz && SND.buzz();
   const saved = await sbSave(d => { d.ev.push(ev); }); if (!saved) return;
   if (ev.k === 'w') quizAward({ [ev.sid]: 1 }, 'participation', ev.d, 'Spelling Bee word (participation)');
@@ -5138,7 +5142,7 @@ function sbTurn(nx) {
   const f = SB.flash; SB.flash = null;
   const card = h('div', { class: 'sb3-card' },
     f && S.students[f.sid] ? h('div', { class: 'sb3-last ' + (f.ok ? 'g' : 'r') }, (f.ok ? '✔ ' : '✘ ') + S.students[f.sid].name + ' · “' + f.w + '” ' + (f.ok ? (f.k === 'w' ? 'correct, +' + SB.PTS : 'correct') : 'wrong')) : null,
-    isT ? h('div', { class: 'sb3-tb' }, 'Tiebreaker word · sudden death') : null,
+    isT ? h('div', { class: 'sb3-tb' }, 'Tiebreaker round ' + ((nx.rd || 0) + 1) + ' · sudden death · everyone in the tie answers') : null,
     h('div', { class: 'sb3-who' }, h('span', { class: 'sb3-big' }, qAv(nx.sid)), h('div', null, h('h1', null, st.name), h('p', null, 'Class ' + st.cls + ' · Spelling Bee total ', h('b', null, R.t[nx.sid]), isT ? '' : ' · +' + SB.PTS + ' for a correct word'))),
     isT ? null : sbPips(nx.sid),
     h('div', { class: 'sb3-word' }, h('div', { class: 'wd' + (SB.showWord ? '' : ' hid') }, w[0]), h('p', { class: 'sn' + (SB.showWord ? '' : ' hid') }, w[1])),
@@ -5154,7 +5158,7 @@ function sbResults(R, finished) {
   const pod = h('div', { class: 'qz-pod' }); [1, 0, 2].forEach(n => { const s = top[n]; if (!s) return; pod.append(h('div', { class: 'pd p' + (n + 1) }, qAv(s), h('b', null, S.students[s].name), h('span', { class: 'pts' }, R.t[s] + ' points'), h('div', { class: 'blk' }, R.pos[s]))); });
   box.append(h('h1', null, finished ? 'Round 3 complete!' : 'Standings so far'), h('p', { class: 'sub' }, 'Spelling Bee points: Round 1 + Round 2 + Round 3'), pod);
   const g = finished ? sbTieGroup() : null;
-  if (g) box.append(h('div', { class: 'sb3-tie' }, h('b', null, 'Tie for the top 3: '), g.map(s => S.students[s].name).join(', '), h('div', null, 'Play tiebreaker words, one each, until it is settled.'), h('button', { class: 'qbig go', onclick: () => { SB.view = 'play'; sbRender(); } }, 'Start the tiebreaker')));
+  if (g) box.append(h('div', { class: 'sb3-tie' }, h('b', null, 'Tie for the top 3: '), g.map(s => S.students[s].name).join(', '), h('div', null, 'Everyone in the tie answers every round. The tie breaks only when a round is finished and someone got it wrong.'), h('button', { class: 'qbig go', onclick: () => { SB.view = 'play'; sbRender(); } }, 'Start the tiebreaker')));
   else if (finished) box.append(h('p', { class: 'sb3-note' }, sbSids().some(s => !SB.absent[s] && !sbDone(s)) ? 'The other class has not played Round 3 yet. Their results will join this leaderboard when they do.' : 'No ties for the top 3.'));
   return box;
 }
@@ -5348,7 +5352,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v121';
+const APP_V = 'cq-v122';
 let HL = null;
 const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
