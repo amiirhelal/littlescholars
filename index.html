@@ -3993,6 +3993,29 @@ function qShowEl(q) {
 }
 const qMultiPick = v => v.type === 'multi' ? { type: 'pick', t: v.t, words: v.o, targets: v.a, ...(v.why ? { why: v.why } : {}), ...(v.skill ? { skill: v.skill } : {}), ...(v.hint ? { hint: v.hint } : {}) } : v;
 const packX = o => ({ story: o.story, vocab: o.vocab, skills: o.skills, pack: o.pack, sect: o.sect, skn: o.skn, badges: o.badges, nodef: o.nodef, pwafter: o.pwafter });
+/* repair any quiz question into the shape every screen expects; drop one that cannot be repaired (so a bad question can never crash live play, a student link or a preview) */
+function qOK(q) {
+  if (!q || typeof q !== 'object' || !String(q.t == null ? '' : q.t).trim()) return false;
+  const A = Array.isArray, S2 = v => typeof v === 'string' && v.trim() !== '', ty = q.type;
+  if (ty === 'match') return A(q.pairs) && q.pairs.length >= 2 && q.pairs.every(p => A(p) && S2(String(p[0] ?? '')) && S2(String(p[1] ?? '')));
+  if (ty === 'order') return A(q.items) && q.items.length >= 2 && q.items.every(S2);
+  if (ty === 'pick') return A(q.words) && q.words.length >= 2 && A(q.targets) && q.targets.length >= 1 && q.targets.every(n => Number.isInteger(n) && n >= 0 && n < q.words.length);
+  if (ty === 'multi') return A(q.o) && q.o.length >= 3 && A(q.a) && q.a.length >= 1 && q.a.every(n => Number.isInteger(n) && n >= 0 && n < q.o.length);
+  if (ty === 'two') return A(q.parts) && q.parts.length === 2 && q.parts.every(p => p && S2(String(p.q || '')) && A(p.o) && p.o.length >= 2 && Number.isInteger(p.a) && p.a >= 0 && p.a < p.o.length);
+  if (ty === 'open' || (ty === 'gap' && !A(q.o))) return S2(String(q.ans == null ? '' : q.ans));
+  if (ty === 'mc' || ty === 'gap' || ty === 'tf') return A(q.o) && q.o.length >= 2 && q.o.every(S2) && Number.isInteger(q.a) && q.a >= 0 && q.a < q.o.length;
+  return false;
+}
+function qFix(x) {
+  try {
+    if (!x || typeof x !== 'object') return null;
+    const y = { ...x };
+    if (y.type === 'tf' || (!y.type && typeof y.a === 'boolean')) { let v = y.a; if (typeof v === 'number') v = v === 0; else if (typeof v === 'string') v = /^(t|true|yes|0)$/i.test(v.trim()) ? true : /^(f|false|no|1)$/i.test(v.trim()) ? false : null; if (typeof v !== 'boolean') return null; y.type = 'tf'; y.a = v; delete y.o; }
+    const n = qNormQ(y); return n && qOK(n) ? n : null;
+  } catch (e) { return null; }
+}
+const qHealList = l => (Array.isArray(l) ? l : []).map(x => qOK(x) ? x : qFix(x)).filter(Boolean);
+function qHealDoc(d) { if (!d || typeof d !== 'object' || !Array.isArray(d.q)) return d; const q = qHealList(d.q); if (q.length !== d.q.length) { try { console.warn('quiz: dropped ' + (d.q.length - q.length) + ' broken question(s)'); } catch (e) { } } return { ...d, q }; }
 function qNormQuiz(raw) {
   if (Array.isArray(raw)) raw = { q: raw };
   const list = raw && (raw.q || raw.questions); if (!Array.isArray(list) || !list.length) throw new Error('No questions found');
@@ -4006,7 +4029,7 @@ function qNormQuiz(raw) {
   return { ...pk, ...(story.length ? { story } : {}), ...(vocab.length ? { vocab } : {}), ...(skills.length ? { skills } : {}), title: String(raw.title || 'Untitled quiz').trim().slice(0, 80), topic: String(raw.topic || '').trim().slice(0, 60), secs: QSECS.includes(secs) ? secs : 20, q, made: Date.now() };
 }
 async function qSave(id, doc) {
-  try { await DB.doc('quiz/' + id).set(doc); S.quizzes[id] = doc; if (S.view === 'quiz' && !G) renderQuiz(); return true; }
+  doc = qHealDoc(doc); try { await DB.doc('quiz/' + id).set(doc); S.quizzes[id] = doc; if (S.view === 'quiz' && !G) renderQuiz(); return true; }
   catch (e) { toast('Could not save the quiz: ' + (e && e.message || e)); return false; }
 }
 async function qDelete(id) {
@@ -5325,7 +5348,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v120';
+const APP_V = 'cq-v121';
 let HL = null;
 const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
@@ -5969,7 +5992,7 @@ async function boot() {
   let c1 = false; DB.doc('cfg/main').onSnapshot(snap => { if (snap.exists) S.base['cfg'] = JSON.stringify(snap.data()); if (!S.dirty.has('cfg')) { if (snap.exists) S.cfg = Object.assign(clone(DEFAULT_CFG), clone(snap.data())); } if (!c1) { c1 = true; once(); } else remoteChanged(['cfg']); }, errH);
   try { const t0 = Date.now(); let first = true; DB.doc('live/ev').onSnapshot(snap => { if (first) { first = false; if (Date.now() - t0 < 4000) { if (snap.exists) _liveId = snap.data().id; return; } } if (snap.exists) liveShow(snap.data()); }, () => { }); } catch (e) { }
   try { DB.collection('html').onSnapshot(snap => { S.htmls = S.htmls || {}; snap.docChanges().forEach(ch => { if (ch.type === 'removed') delete S.htmls[ch.doc.id]; else S.htmls[ch.doc.id] = clone(ch.doc.data()); }); if (S.view === 'html' && S.role !== 'loading') renderHtmlFiles(); }, () => { }); } catch (e) { }
-  try { DB.collection('quiz').onSnapshot(snap => { snap.docChanges().forEach(ch => { if (ch.type === 'removed') delete S.quizzes[ch.doc.id]; else S.quizzes[ch.doc.id] = clone(ch.doc.data()); }); if (S.view === 'quiz' && !G && S.role !== 'loading') renderQuiz(); }, () => { }); } catch (e) { }
+  try { DB.collection('quiz').onSnapshot(snap => { snap.docChanges().forEach(ch => { if (ch.type === 'removed') delete S.quizzes[ch.doc.id]; else S.quizzes[ch.doc.id] = qHealDoc(clone(ch.doc.data())); }); if (S.view === 'quiz' && !G && S.role !== 'loading') renderQuiz(); }, () => { }); } catch (e) { }
   [['stu', 'students'], ['rec', 'recs'], ['wk', 'wks']].forEach(([p, m]) => {
     let first = false;
     DB.collection(p).onSnapshot(snap => {
