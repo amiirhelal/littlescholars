@@ -4382,7 +4382,17 @@ function gRows() {
   const r = G.mode === 'team' ? G.teams.map((t, k) => ({ key: k, name: t.name, color: t.color, sub: t.members.length + ' students', pts: gScore(k) })) : G.ids.map(s => ({ key: s, sid: s, name: G.nm(s), pts: gScore(s) }));
   return r.sort((a, b) => b.pts - a.pts || String(a.name).localeCompare(b.name));
 }
+/* points reach the students' avatars the moment they are earned (no waiting for the end of the quiz) */
+function gSync() {
+  if (!G || !G.cat) return; const cat = catById(G.cat); if (!cat) return;
+  const target = gAward(), paid = G.paid || (G.paid = {}), delta = {};
+  new Set([...Object.keys(target), ...Object.keys(paid)]).forEach(sid => { const t = target[sid] || 0, p = paid[sid] || 0; if (t === p) return; if (cat.type === 'check') { if (p === 0 && t > 0) delta[sid] = 1; else return; } else delta[sid] = t - p; });
+  const ids = Object.keys(delta).filter(s => S.students[s] && !S.students[s].guest); if (!ids.length) { G.paid = { ...target }; return; }
+  const next = { ...paid }; Object.keys(target).forEach(k => { if (!(cat.type === 'check' && (paid[k] || 0) > 0)) next[k] = target[k]; }); Object.keys(paid).forEach(k => { if (!(k in target) && cat.type !== 'check') next[k] = 0; });
+  G.paid = next; quizAward(delta, G.cat, G.date, `Quiz points (${G.quiz.title})`);
+}
 function gBoard(init) {
+  gSync();
   const rows = gRows(), lb = G.lbList; const H = 62;
   lb.style.height = rows.length * H + 'px';
   rows.forEach((r, n) => {
@@ -4605,21 +4615,22 @@ function gFinish(ask1) {
   const pod = h('div', { class: 'qz-pod' });
   [1, 0, 2].forEach(n => { const r = rows[n]; if (!r) return; pod.append(h('div', { class: 'pd p' + (n + 1) }, r.sid ? qAv(r.sid) : h('span', { class: 'qtb big', style: { background: r.color } }, r.name.replace(/^Team /, '')), h('b', null, r.name), h('span', { class: 'pts' }, r.pts + (r.pts === 1 ? ' point' : ' points')), h('div', { class: 'blk' }, n + 1))); });
   const conf = h('div', { class: 'qz-conf' }); for (let i = 0; i < 46; i++) conf.append(h('i', { style: { left: Math.random() * 100 + '%', background: ['#FFC83D', '#2B3FC2', '#1F9D55', '#F06FA3', '#3E9BE0'][i % 5], animationDelay: Math.random() * 1.6 + 's', animationDuration: 2.4 + Math.random() * 2 + 's' } }));
+  gSync(); G.saved = true;
   const saveBtn = h('button', { class: 'qbig go', onclick: e => { quizAward(award, G.cat, G.date, `Quiz points (${G.quiz.title})`); G.saved = true; e.currentTarget.disabled = true; e.currentTarget.textContent = 'Saved ✓'; SND.save(); toast(`Saved to ${fmtDay(G.date)}: ${cat.name}`); } }, total ? `Save points to ${fmtDay(G.date)}` : 'No points to save');
-  if (!total) saveBtn.disabled = true;
+  saveBtn.disabled = true; saveBtn.textContent = total ? 'Points already added ✓' : 'No points to save';
   G.root.append(conf, h('div', { class: 'qz-res' },
     h('h1', null, 'Quiz complete!'), h('p', { class: 'sub' }, `${G.quiz.title} · ${G.marks.filter(x => x.size).length} of ${G.qs.length} questions scored`),
     pod,
     h('div', { class: 'qz-rank' }, rows.map((r, n) => h('div', { class: 'qz-row3' }, h('b', null, n + 1), r.sid ? qAv(r.sid) : h('span', { class: 'qtb', style: { background: r.color } }, r.name.replace(/^Team /, '')), h('span', { class: 'qnm' }, r.name), h('b', null, r.pts)))),
     h('div', { class: 'qz-save' }, G.mode === 'team' && total ? h('p', null, 'Every member of a team gets that team’s points.') : null,
-      h('p', null, total ? `${Object.keys(award).length} students will receive points in “${cat.name}”.` : ''), saveBtn),
+      h('p', null, total ? `${Object.keys(award).length} students received their points in “${cat.name}” as they earned them.` : ''), saveBtn),
     h('div', { class: 'qz-end' }, ask1 ? h('button', { class: 'qb', onclick: back }, 'Back to the quiz') : null, h('button', { class: 'qb', onclick: () => { const q = G.quiz.id; const ok = G.saved || !total; if (!ok) { gClose(); return; } gClose(true); } }, 'Close'), h('button', { class: 'qb', onclick: () => { const qid = Object.keys(S.quizzes).find(k => S.quizzes[k] === G.quiz); gClose(true); if (qid) openQuizSetup(qid); } }, 'Play again'))));
   SND.level();
 }
 async function gClose(force) {
   if (!G) return;
   if (!force) {
-    const pts = Object.keys(gAward()).length; if (pts && !G.saved && !await ask('Close the quiz?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
+    gSync(); const pts = 0; if (pts && !G.saved && !await ask('Close the quiz?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
   }
   clearInterval(G.timer); document.removeEventListener('keydown', G.key); G.root.remove(); document.body.classList.remove('qz-on'); G = null; guestPurge();
   if (S.view === 'quiz') renderQuiz();
@@ -5359,7 +5370,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v123';
+const APP_V = 'cq-v124';
 let HL = null;
 const HL_TRK = '<script>(function(){var nm="";window.addEventListener("message",function(e){if(e.data&&typeof e.data.cqname==="string")nm=e.data.cqname});document.addEventListener("click",function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest("button,a,[role=button],.btn");if(!b||b.disabled)return;var t=(b.textContent||"").replace(/\\s+/g," ").trim();if(t.length<30&&/^(next|continue|next question|skip|التالي|التالى)\\b|^(\\u203a|\\u2192|\\u00bb)$/i.test(t))parent.postMessage({cqnext:1},"*")},true);setInterval(function(){if(!nm)return;var ins=document.querySelectorAll("input");for(var i=0;i<ins.length;i++){var e=ins[i],t=(e.type||"text").toLowerCase();if(t!=="text"&&t!=="")continue;if(e.offsetParent===null||e.value)continue;var h=(e.id+" "+e.name+" "+e.placeholder+" "+(e.getAttribute("aria-label")||"")).toLowerCase();if(!/name|\u0627\u0633\u0645/.test(h))continue;e.value=nm;e.dispatchEvent(new Event("input",{bubbles:true}));e.dispatchEvent(new Event("change",{bubbles:true}));var p=e.parentElement,b=null;for(var k=0;k<5&&p&&!b;k++){var bs=p.querySelectorAll("button,input[type=submit],input[type=button]");for(var j=0;j<bs.length;j++){var x=bs[j];if(x.disabled||x.offsetParent===null)continue;if(!b)b=x;if(/start|begin|play|go|let|\u0627\u0628\u062f\u0623/i.test(x.textContent||x.value||"")){b=x;break}}p=p.parentElement}if(b)setTimeout(function(){b.click()},120);return}},700)})();<\/script>';
 async function startHtmlLive(hx, o) {
@@ -5393,7 +5404,13 @@ async function startHtmlLive(hx, o) {
 }
 const hlKey = () => !HL.cur ? null : HL.team ? HL.cur.t : HL.cur.sid;
 const hlGain = () => { const L = HL; if (!L.cur) return 0; const dl = L.last === undefined ? 0 : Math.max(0, L.last - L.base); return Math.max(0, Math.round((dl + L.adj) * 10) / 10 * L.o.pts); };
-function hlCommit() { const L = HL; if (!L.cur) return; const g = hlGain(), key = hlKey(); L.tot[key] = (L.tot[key] || 0) + g; L.cur.got = g; }
+function hlCommit() { const L = HL; if (!L.cur) return; const g = hlGain(), key = hlKey(); L.tot[key] = (L.tot[key] || 0) + g; L.cur.got = g;  hlSync(); }
+/* points reach the avatars as soon as each turn is scored */
+function hlSync() {
+  const L = HL; if (!L || !L.o.cat) return; const cat = catById(L.o.cat); if (!cat) return; const target = hlAward(), paid = L.paid || (L.paid = {}), delta = {};
+  Object.keys(target).forEach(sid => { const d = cat.type === 'check' ? ((paid[sid] || 0) === 0 && target[sid] > 0 ? 1 : 0) : target[sid] - (paid[sid] || 0); if (d) delta[sid] = d; });
+  Object.keys(target).forEach(k => { paid[k] = target[k]; }); if (Object.keys(delta).length) quizAward(delta, L.o.cat, L.date, `HTML game points (${L.hx.title})`);
+}
 function hlPickOne() {
   const L = HL, o = L.o;
   if (L.team) { const ts = o.teams.map((t, k) => k).filter(k => o.teams[k].members.length), t = L.pick(ts, 'tt'); return { t, sid: L.pick(o.teams[t].members, 'tm' + t) }; }
@@ -5481,20 +5498,22 @@ function hlAward() {
 }
 function hlFinish() {
   const L = HL; if (!L || L.over) return; hlCommit(); clearTimeout(L.spinT); clearTimeout(L.rotT); clearTimeout(L.finT); clearInterval(L.tmI); L.over = true;
+  hlSync(); L.saved = true;
   const rows = hlRows(), award = hlAward(), total = Object.values(award).reduce((a, b) => a + b, 0), cat = catById(L.o.cat);
-  const save = h('button', { class: 'qbig go', onclick: e => { quizAward(award, L.o.cat, L.date, `HTML game points (${L.hx.title})`); L.saved = true; e.currentTarget.disabled = true; e.currentTarget.textContent = 'Saved ✓'; SND.save(); toast(`Saved to ${fmtDay(L.date)}: ${cat.name}`); } }, total ? `Save points to ${fmtDay(L.date)}` : 'No points to save');
+  const save = h('button', { class: 'qbig go', onclick: e => { L.saved = true; e.currentTarget.disabled = true; e.currentTarget.textContent = 'Saved ✓'; SND.save(); toast(`Saved to ${fmtDay(L.date)}: ${cat.name}`); } }, total ? `Save points to ${fmtDay(L.date)}` : 'No points to save');
+  save.disabled = true; save.textContent = total ? 'Points already added ✓' : 'No points to save';
   if (!total) save.disabled = true;
   L.root.innerHTML = ''; L.root.classList.add('done');
   L.root.append(h('div', { class: 'qz-res' }, h('h1', null, 'Game complete!'), h('p', { class: 'sub' }, L.hx.title),
     h('div', { class: 'qz-pod' }, [1, 0, 2].map(n => { const r = rows[n]; return r ? h('div', { class: 'pd p' + (n + 1) }, r.sid ? qAv(r.sid) : h('span', { class: 'qtb big', style: { background: r.color } }, r.name.replace(/^Team /, '')), h('b', null, r.name), h('span', { class: 'pts' }, r.pts + (r.pts === 1 ? ' point' : ' points')), h('div', { class: 'blk' }, n + 1)) : null; })),
     h('div', { class: 'qz-rank' }, rows.map((r, n) => h('div', { class: 'qz-row3' }, h('b', null, n + 1), r.sid ? qAv(r.sid) : h('span', { class: 'qtb', style: { background: r.color } }, r.name.replace(/^Team /, '')), h('span', { class: 'qnm' }, r.name), h('b', null, r.pts)))),
-    h('div', { class: 'qz-save' }, L.team && total ? h('p', null, 'Every member of a team gets that team’s points.') : null, h('p', null, total ? `${Object.keys(award).length} students will receive points in “${cat.name}”.` : ''), save),
+    h('div', { class: 'qz-save' }, L.team && total ? h('p', null, 'Every member of a team gets that team’s points.') : null, h('p', null, total ? `${Object.keys(award).length} students received their points in “${cat.name}”.` : ''), save),
     h('div', { class: 'qz-end' }, h('button', { class: 'qb', onclick: () => hlClose(true) }, 'Close'), h('button', { class: 'qb', onclick: () => { const hx = L.hx; hlClose(true); openQuizSetup(null, hx); } }, 'Play again'))));
   SND.level();
 }
 async function hlClose(force) {
   const L = HL; if (!L) return;
-  if (!force && !L.over && Object.keys(L.tot).length + (L.cur ? 1 : 0) && !await ask('Close the game?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
+  hlSync();
   if (!force && L.over && !L.saved && Object.keys(hlAward()).length && !await ask('Close the game?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
   clearTimeout(L.spinT); clearInterval(L.tmI); clearTimeout(L.rotT); clearTimeout(L.finT); window.removeEventListener('message', L.msg); document.removeEventListener('keydown', L.key); L.root.remove(); document.body.classList.remove('qz-on'); HL = null; guestPurge();
 }
