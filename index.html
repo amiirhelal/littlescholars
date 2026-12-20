@@ -1387,6 +1387,17 @@ body[data-view=board].rail #bar>*{flex-shrink:0}
 @media(prefers-reduced-motion:reduce){.gmbox,.gmov,.gmstar,.gmcatch{animation:none}.gmfloat.cast{animation:none}}
 .gmcn{display:inline-flex;align-items:center;gap:3px;font:800 13px system-ui;background:rgba(0,0,0,.25);border-radius:999px;padding:2px 8px;margin-right:6px;color:#fff}
 .gmfin{margin:8px auto;max-width:520px;background:rgba(255,255,255,.12);border-radius:16px;padding:10px 14px}.gmfin h3{margin:0 0 6px}.gmfin div{display:flex;align-items:center;gap:8px;padding:3px 0}.gmfin span{margin-left:auto;font-weight:800}
+
+/* list search */
+.srbar{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #E3E7F7;border-radius:16px;padding:0 8px 0 14px;margin:0 0 14px;box-shadow:0 2px 0 rgba(27,33,80,.04)}
+.srbar:focus-within{border-color:#3A4CD0}
+.srico{display:flex;color:#6B73A6}.srico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.srbox{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:18px;padding:14px 0;color:#1B2150;-webkit-appearance:none;appearance:none}
+.srbox::-webkit-search-cancel-button{display:none}
+.srcnt{font-size:14px;color:#6B73A6;white-space:nowrap}
+.srclr{border:0;background:#EEF0FB;color:#3A4CD0;border-radius:12px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.srclr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.srnone{padding:18px;text-align:center;color:#6B73A6;font-size:17px}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -2724,7 +2735,7 @@ const ICONS = {
   plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>',
   edit: '<path d="M4 20l1-4L16 5l3 3L8 19z"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
-  x: '<path d="M6 6l12 12M18 6L6 18"/>', check: '<path d="M5 13l4 4 10-10"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', check: '<path d="M5 13l4 4 10-10"/>',
   down: '<path d="M6 9l6 6 6-6"/>', up: '<path d="M6 15l6-6 6 6"/>',
   gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
   pdf: '<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 14h6M9 17h4"/>',
@@ -4260,6 +4271,28 @@ async function qDelete(id) {
 }
 
 /* ---- list screen ---- */
+/* simple, forgiving search box for the lists of quizzes and pages: any word or part of a word, in any order; if nothing matches, the letters just have to appear in order */
+const srNorm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`]/g, '').replace(/[^a-z0-9\u0600-\u06ff]+/g, ' ').trim();
+function srMatch(hay, qry) {
+  const q = srNorm(qry); if (!q) return 1; const t = srNorm(hay);
+  if (q.split(' ').every(w => t.includes(w))) return 1;
+  const c = q.replace(/ /g, ''); let k = 0; for (const ch of t) { if (ch === c[k]) k++; if (k === c.length) return 2; }
+  return 0;
+}
+function listSearch(key, items, placeholder) {
+  const st = (window.__srq ||= {}), inp = h('input', { type: 'search', class: 'srbox', placeholder, 'aria-label': placeholder, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', value: st[key] || '' });
+  const none = h('div', { class: 'srnone hide' }, 'Nothing matches. Try fewer letters.'), cnt = h('span', { class: 'srcnt' });
+  const apply = () => {
+    const v = inp.value; st[key] = v; let tier = 1, n = 0;
+    if (v.trim() && !items.some(it => srMatch(it.text, v) === 1)) tier = 2;
+    items.forEach(it => { const m = srMatch(it.text, v), on = m && m <= tier; it.el.classList.toggle('hide', !on); if (on) n++; });
+    none.classList.toggle('hide', n > 0 || !v.trim()); clr.classList.toggle('hide', !v); cnt.textContent = v.trim() ? n + ' of ' + items.length : '';
+  };
+  inp.addEventListener('input', apply); inp.addEventListener('search', apply);
+  const clr = h('button', { class: 'srclr', type: 'button', 'aria-label': 'Clear search', html: icon('x'), onclick: () => { inp.value = ''; apply(); inp.focus(); } });
+  const bar = h('div', { class: 'srbar' }, h('span', { class: 'srico', html: icon('search') }), inp, cnt, clr);
+  setTimeout(apply, 0); return { bar, none };
+}
 function renderQuiz() {
   const m = $('#main'); m.innerHTML = ''; $('#bar').innerHTML = '';
   const list = Object.entries(S.quizzes).sort((a, b) => (b[1].made || 0) - (a[1].made || 0));
@@ -4277,8 +4310,8 @@ function renderQuiz() {
     return;
   }
   m.append(h('h2', { class: 'qz-h2' }, 'Your quizzes'));
-  const grid = h('div', { class: 'qz-grid' }); m.append(grid);
-  list.forEach(([id, qz]) => grid.append(h('div', { class: 'qz-card' },
+  const grid = h('div', { class: 'qz-grid' }), srItems = []; m.append(grid);
+  list.forEach(([id, qz]) => { const card = h('div', { class: 'qz-card' },
     h('div', { class: 'qz-meta' }, `${qz.q.length} questions · ${qz.secs ? qz.secs + 's each' : 'no timer'}${qz.topic ? ' · ' + qz.topic : ''}`),
     h('h3', null, qz.title),
     h('div', { class: 'qz-act' },
@@ -4286,7 +4319,8 @@ function renderQuiz() {
       window.__sb ? h('button', { class: 'btn', onclick: () => qPreview(id) }, 'Preview') : null,
       window.__sb ? h('button', { class: 'btn', onclick: () => openAssign(id) }, h('span', { html: icon('share') }), 'Share') : null,
       h('button', { class: 'ib', title: 'Edit', 'aria-label': 'Edit', html: icon('pencil'), onclick: () => openQuizEditor(id) }),
-      h('button', { class: 'ib', title: 'Delete', 'aria-label': 'Delete', html: icon('trash'), onclick: () => qDelete(id) })))));
+      h('button', { class: 'ib', title: 'Delete', 'aria-label': 'Delete', html: icon('trash'), onclick: () => qDelete(id) }))); srItems.push({ el: card, text: qz.title + ' ' + (qz.topic || '') }); grid.append(card); });
+  { const s = listSearch('quiz', srItems, 'Search your quizzes'); grid.before(s.bar); grid.after(s.none); }
   if (window.__sb) { const box = h('div', { id: 'asgBox' }); m.append(box); loadAsg(box); }
 }
 
@@ -5463,8 +5497,8 @@ function renderHtmlFiles() {
   if (!list.length) m.append(h('div', { class: 'card qz-empty' }, h('h2', null, 'No HTML files yet'), h('p', null, 'Press “Add an HTML file” and choose a file, or send it to Claude in a chat and it appears here.')));
   else {
     m.append(h('h2', { class: 'qz-h2' }, 'Your files'));
-    const grid = h('div', { class: 'qz-grid' }); m.append(grid);
-    list.forEach(([id, f]) => grid.append(h('div', { class: 'qz-card' },
+    const grid = h('div', { class: 'qz-grid' }), srItems = []; m.append(grid);
+    list.forEach(([id, f]) => { const card = h('div', { class: 'qz-card' },
       h('div', { class: 'qz-meta' }, Math.max(1, Math.round((f.size || 0) / 1024)) + ' KB' + (f.made ? ' · added ' + new Date(f.made).toLocaleDateString([], { day: 'numeric', month: 'short' }) : '')),
       h('h3', null, f.title),
       h('div', { class: 'qz-act' },
@@ -5472,7 +5506,8 @@ function renderHtmlFiles() {
         h('button', { class: 'btn pri', onclick: () => hfAssign(id) }, h('span', { html: icon('share') }), 'Share'),
         h('button', { class: 'btn gold', onclick: () => openQuizSetup(null, { id, title: f.title }) }, 'Play live'),
         h('button', { class: 'btn', onclick: async () => { const src = await hfSrc(id); if (!src) return toast('Could not open it'); const u = URL.createObjectURL(new Blob([src], { type: 'text/html' })); window.open(u, '_blank'); setTimeout(() => URL.revokeObjectURL(u), 60000); } }, 'Preview'),
-        h('button', { class: 'ib', title: 'Delete', 'aria-label': 'Delete', html: icon('trash'), onclick: async () => { if (await ask('Delete this file?', 'Links already shared keep working. They have their own copy.', 'Delete', true)) { try { await DB.doc('html/' + id).delete(); await DB.doc('htmlsrc/' + id).delete(); delete S.htmls[id]; renderHtmlFiles(); } catch (e) { toast('Could not delete: ' + (e && e.message || e)); } } } })))));
+        h('button', { class: 'ib', title: 'Delete', 'aria-label': 'Delete', html: icon('trash'), onclick: async () => { if (await ask('Delete this file?', 'Links already shared keep working. They have their own copy.', 'Delete', true)) { try { await DB.doc('html/' + id).delete(); await DB.doc('htmlsrc/' + id).delete(); delete S.htmls[id]; renderHtmlFiles(); } catch (e) { toast('Could not delete: ' + (e && e.message || e)); } } } }))); srItems.push({ el: card, text: f.title }); grid.append(card); });
+    { const s = listSearch('html', srItems, 'Search your files'); grid.before(s.bar); grid.after(s.none); }
   }
   if (window.__sb) {
     const box = h('div', { id: 'hfBox' }); m.append(box); loadHtmlAsg(box);
@@ -5603,7 +5638,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v128';
+const APP_V = 'cq-v129';
 /* keep a screen that stays open all day up to date: when a newer version exists and nothing is being played, reload quietly */
 if (/^https?:/.test(location.protocol)) {
   const chk = async () => { try { if (window.__solo || /#\/q\//.test(location.hash) || document.querySelector('.sbrand,.spick,.scard')) return;  const t = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()), m = /const V='([^']+)'/.exec(t); if (m && m[1] !== APP_V && !document.querySelector('.qzg,.pv,#modal-root .mk,#modal-root .modal')) location.reload(); } catch (e) { } };
