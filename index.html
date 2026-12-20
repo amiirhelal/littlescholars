@@ -1348,6 +1348,45 @@ body[data-view=board].rail #bar>*{flex-shrink:0}
 .pv-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:#1d2a8c;color:#fff;flex:0 0 auto}
 .pv-bar b{display:block;font-size:16px}.pv-bar small{display:block;opacity:.85;font-size:12px}
 .pv-f{flex:1 1 auto;width:100%;border:0;background:#fff}
+/* ===== Quest mode ===== */
+.gmic{display:inline-flex;width:22px;height:22px;flex:none}.gmic svg{width:100%;height:100%;display:block}
+.gmhud{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gmchip{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.28);border:2px solid var(--tier,#C27A3B);border-radius:999px;padding:3px 12px 3px 6px;font-weight:800;color:#fff}
+.gmfl{display:none;align-items:center;gap:2px;font-weight:800}.gmfl.on{display:inline-flex}
+.gmpw{display:inline-flex;gap:4px}.gmslot{position:relative;display:inline-flex;border:0;background:rgba(255,255,255,.16);border-radius:10px;padding:3px;cursor:default}
+.gmslot.use{cursor:pointer;background:rgba(255,255,255,.3)}.gmslot.on{outline:2px solid #FFC83D}.gmslot i{position:absolute;right:-4px;bottom:-4px;background:#fff;color:#222;border-radius:8px;font:800 10px/1 system-ui;padding:2px 4px}
+.gmov{position:fixed;inset:0;z-index:300;background:rgba(10,12,50,.78);display:grid;place-items:center;padding:16px;overflow:auto;animation:fade .18s;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.gmov.out{opacity:0;transition:opacity .18s}
+.gmbox{width:min(560px,100%);background:linear-gradient(160deg,#2A2190,#1E3BC4);color:#fff;border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45);animation:gmpop .28s cubic-bezier(.2,1.3,.4,1)}
+@keyframes gmpop{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.gmhd h2{margin:0 0 4px;font-size:26px}.gmhd p{margin:0 0 14px;opacity:.85;font-size:15px}
+.gmcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gmcard{border:0;border-radius:18px;padding:14px 4px 10px;background:linear-gradient(170deg,var(--c,#6E3FE0),rgba(0,0,0,.35));color:#fff;font:800 15px system-ui;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.3);transition:transform .15s}
+.gmcard:hover,.gmcard:focus-visible{transform:translateY(-4px) rotate(-1.5deg)}.gmcard.ch{--c:#B5651D}
+.gmcc{display:grid;place-items:center;background:rgba(255,255,255,.14);border-radius:14px;margin:0 8px 8px;padding:10px 0}.gmcc .gmic{width:64px!important;height:64px!important}
+.gmres{padding:6px 0}.gmbig{font-size:38px;font-weight:900;color:#FFC83D;margin-bottom:6px}.gmres.bad .gmbig{color:#FF8A8A}.gmres.good .gmbig{color:#9BF28A}
+.gmres p{margin:0 0 12px;opacity:.9}.gmbal{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.25);border-radius:999px;padding:6px 14px;margin-bottom:14px;font-size:18px}
+.gmbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.gmbigic{display:grid;place-items:center;margin:10px 0}
+.gmwst{position:relative;width:240px;height:240px;margin:6px auto 4px;cursor:pointer}
+.gmwh{width:240px;height:240px;border-radius:50%;border:6px solid #fff;position:relative;box-sizing:border-box}
+.gmwh b{position:absolute;left:50%;top:50%;margin:-9px 0 0 -26px;width:52px;text-align:center;font:900 13px system-ui;color:#fff;transform-origin:center;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.gmpin{position:absolute;left:50%;top:-12px;margin-left:-10px;border:10px solid transparent;border-top:22px solid #FFC83D;z-index:2}
+.gmar{position:relative;height:250px;background:rgba(0,0,0,.25);border-radius:16px;overflow:hidden}
+.gmstar{position:absolute;border:0;background:none;padding:0;cursor:pointer;animation:gmpop .2s}
+.gmin{margin:8px 0;font-weight:800}
+.gmmem{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:340px;margin:0 auto}
+.gmmc{position:relative;height:84px;border:0;border-radius:14px;background:#4B3FD6;color:#fff;font:900 30px system-ui;cursor:pointer}
+.gmmc .fr{display:none;place-items:center;height:100%}.gmmc.on .bk{display:none}.gmmc.on .fr{display:grid}.gmmc.on{background:#fff}.gmmc.ok{background:#CFF5C8}
+.gmpond{position:relative;height:150px;border-radius:16px;background:linear-gradient(#5CC8F0,#1B6FA8);overflow:hidden;margin-bottom:8px}
+.gmfloat{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;background:radial-gradient(#fff 30%,#E04B5A 32%);opacity:.35;transition:all .2s}
+.gmfloat.cast{opacity:1;animation:gmbob 1.4s infinite ease-in-out}.gmfloat.dip{opacity:1;transform:translateY(22px);background:radial-gradient(#fff 30%,#FFC83D 32%)}
+@keyframes gmbob{50%{transform:translateY(5px)}}
+.gmcatch{position:absolute;bottom:6px;animation:gmpop .3s}.gmcatch:nth-of-type(2){left:8%}.gmcatch:nth-of-type(3){left:44%}.gmcatch:nth-of-type(4){left:76%}
+.gmsum{margin:10px auto;display:flex;flex-direction:column;align-items:center;gap:8px}.gmsc{display:flex;align-items:center;gap:8px;font-size:22px}.gmsc b{font-size:34px}
+.gmtier{color:#fff;font-weight:800;padding:4px 16px;border-radius:999px}.gmst{display:flex;gap:14px;font-size:14px;opacity:.9}
+@media(prefers-reduced-motion:reduce){.gmbox,.gmov,.gmstar,.gmcatch{animation:none}.gmfloat.cast{animation:none}}
+.gmcn{display:inline-flex;align-items:center;gap:3px;font:800 13px system-ui;background:rgba(0,0,0,.25);border-radius:999px;padding:2px 8px;margin-right:6px;color:#fff}
+.gmfin{margin:8px auto;max-width:520px;background:rgba(255,255,255,.12);border-radius:16px;padding:10px 14px}.gmfin h3{margin:0 0 6px}.gmfin div{display:flex;align-items:center;gap:8px;padding:3px 0}.gmfin span{margin-left:auto;font-weight:800}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -3937,6 +3976,189 @@ function renderClassReport(main, ids) {
   const prev = h('div', { class: 'prev', id: 'prev' }); right.append(prev); main.append(right); paintPreview(prev, pages);
 }
 
+/* ===== Quest mode: coins, streaks, mystery cards, power-ups and mini-games (the "Gamified" tick box) =====
+   Coins are a game layer only. They never change marks or avatar points. */
+const GMI = {
+  coin: '<circle cx="12" cy="12" r="9" fill="#FFC83D" stroke="#B7791F" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#B7791F" stroke-width="1.6"/>',
+  gift: '<rect x="4" y="10" width="16" height="10" rx="2" fill="#7C4DFF"/><rect x="3" y="7" width="18" height="4" rx="1.5" fill="#9B6BFF"/><rect x="11" y="7" width="2" height="13" fill="#FFC83D"/><path d="M12 7C9 7 7.5 4 9.5 3.5S12 5.5 12 7ZM12 7c3 0 4.5-3 2.5-3.5S12 5.5 12 7Z" fill="#FFC83D"/>',
+  psych: '<path d="M12 2l2.6 6 6.4.6-4.8 4.3 1.5 6.3L12 15.8 6.3 19.2l1.5-6.3L3 8.6 9.4 8z" fill="#3FA7E8" stroke="#1B6FA8" stroke-width="1.4" stroke-linejoin="round"/><circle cx="10" cy="11" r="1" fill="#0B3A5C"/><circle cx="14" cy="11" r="1" fill="#0B3A5C"/><path d="M10 14c1 1 3 1 4 0" stroke="#0B3A5C" stroke-width="1.3" fill="none" stroke-linecap="round"/>',
+  bag: '<path d="M8 5h8l-1.5 3h-5z" fill="#C25E1B"/><path d="M9.5 8C5 11 4 15 6 18c1.5 2.5 10.5 2.5 12 0 2-3 1-7-3.500-10z" fill="#F29A2E" stroke="#C25E1B" stroke-width="1.4"/><path d="M12 11v6M10.200 12.500c.6-.8 3.400-.8 3.600.2s-3.600 1.200-3.600 2.400.6 1.200 1.800 1.200" stroke="#7A3A0C" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+  chest: '<rect x="3" y="10" width="18" height="10" rx="2" fill="#B5651D" stroke="#6B3A0E" stroke-width="1.5"/><path d="M3 10a9 7 0 0 1 18 0z" fill="#D88A3A" stroke="#6B3A0E" stroke-width="1.5"/><rect x="10.500" y="10" width="3" height="4" rx=".8" fill="#FFC83D" stroke="#6B3A0E" stroke-width="1"/>',
+  shield: '<path d="M12 2l8 3v6c0 5-3.400 8.500-8 11-4.600-2.500-8-6-8-11V5z" fill="#1F9D55" stroke="#0E6B38" stroke-width="1.5"/><path d="M8 12l3 3 5-6" stroke="#fff" stroke-width="2.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+  x2: '<circle cx="12" cy="12" r="10" fill="#6E3FE0"/><text x="12" y="16.500" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="11" fill="#fff">2x</text>',
+  frz: '<circle cx="12" cy="12" r="10" fill="#14A5B8"/><path d="M8 5h8M8 19h8M9 5c0 4 6 4 6 7s-6 3-6 7M15 5c0 4-6 4-6 7s6 3 6 7" stroke="#fff" stroke-width="1.700" fill="none" stroke-linecap="round"/>',
+  fif: '<circle cx="12" cy="12" r="10" fill="#2B4FC9"/><text x="12" y="11" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="7" fill="#fff">50</text><path d="M7 12.500h10" stroke="#fff" stroke-width="1.200"/><text x="12" y="19" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="7" fill="#fff">50</text>',
+  flame: '<path d="M12 2c1 4 5 5.500 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z" fill="#FF8A1F" stroke="#C25E1B" stroke-width="1.200"/>',
+  star: '<path d="M12 2l2.900 6.400 7 .8-5.200 4.700 1.500 6.900L12 17.300 5.800 20.800l1.500-6.900L2.100 9.200l7-.8z" fill="#FFC83D" stroke="#B7791F" stroke-width="1.200" stroke-linejoin="round"/>',
+  fish: '<path d="M3 12c3-5 9-6 14-2l4-3v10l-4-3c-5 4-11 3-14-2z" fill="#3FB6E8" stroke="#1B6FA8" stroke-width="1.300" stroke-linejoin="round"/><circle cx="8" cy="11" r="1" fill="#0B3A5C"/>',
+  raid: '<path d="M12 3c4 0 7 3 7 7 0 2-1 3-1 5v2H6v-2c0-2-1-3-1-5 0-4 3-7 7-7z" fill="#E7E7EE" stroke="#555" stroke-width="1.300"/><circle cx="9.500" cy="10" r="1.800" fill="#222"/><circle cx="14.500" cy="10" r="1.800" fill="#222"/><path d="M9 19v2M12 19v2M15 19v2" stroke="#555" stroke-width="1.500"/>',
+  wheel: '<circle cx="12" cy="12" r="10" fill="#fff" stroke="#2B3FC2" stroke-width="1.500"/><path d="M12 2v10l7-7a10 10 0 0 0-7-3zM12 12l8.500 3.500A10 10 0 0 1 12 22zM12 12L3.500 15.500A10 10 0 0 1 4.500 7z" fill="#F06FA3"/><circle cx="12" cy="12" r="2.200" fill="#2B3FC2"/>'
+};
+const gmIc = (n, s) => h('span', { class: 'gmic', style: s ? { width: s + 'px', height: s + 'px' } : null, html: '<svg viewBox="0 0 24 24" aria-hidden="true">' + GMI[n] + '</svg>' });
+const GM_PW = { x2: ['2x', 'Double coins on your next right answer'], imm: ['Immunity', 'Blocks the next coin loss'], frz: ['Time Freeze', 'Adds 10 seconds to the timer'], fif: ['50-50', 'Removes two wrong answers'] };
+const GM_ICON = { x2: 'x2', imm: 'shield', frz: 'frz', fif: 'fif' };
+const GM_BOTS = ['Captain Bolt', 'Sneaky Fox', 'Pixel Pirate', 'Turbo Tim', 'Lady Gold'];
+const gmRnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), gmPick = a => a[Math.floor(Math.random() * a.length)], gmWait = ms => new Promise(r => setTimeout(r, ms));
+const GM_TIERS = [[0, 'Bronze', '#C27A3B'], [120, 'Silver', '#9AA4B2'], [300, 'Gold', '#E5A912'], [600, 'Diamond', '#35B6F0']];
+const gmTier = c => GM_TIERS.slice().reverse().find(t => c >= t[0]);
+function gmNew(rivals) {
+  const rv = (rivals && rivals.length ? rivals : GM_BOTS.slice(0, 3).map(n => ({ name: n, coins: gmRnd(20, 60), bot: true })));
+  return { coins: 0, streak: 0, best: 0, n: 0, since: 9, pw: { x2: 0, imm: 0, frz: 0, fif: 0 }, armed: false, rivals: rv, gained: 0, lost: 0, stolen: 0 };
+}
+function gmAdd(gs, n) { n = Math.round(n); if (n < 0) { if (gs.pw.imm > 0) { gs.pw.imm--; return 0; } n = -Math.min(gs.coins, -n); gs.lost -= n; } else gs.gained += n; gs.coins += n; return n; }
+function gmHud(gs, onUse) {
+  const box = h('div', { class: 'gmhud' }), coin = h('b', { class: 'gmc' }), flame = h('span', { class: 'gmfl' }), pw = h('span', { class: 'gmpw' });
+  box.append(h('span', { class: 'gmchip' }, gmIc('coin', 18), coin), flame, pw);
+  gs.hud = () => {
+    const t = gmTier(gs.coins); coin.textContent = gs.coins; box.style.setProperty('--tier', t[2]); box.title = t[1] + ' tier';
+    flame.innerHTML = gs.streak >= 2 ? '' : ''; flame.className = 'gmfl' + (gs.streak >= 2 ? ' on' : ''); flame.innerHTML = ''; if (gs.streak >= 2) flame.append(gmIc('flame', 16), h('b', null, gs.streak));
+    pw.innerHTML = ''; Object.keys(GM_PW).forEach(k => { if (gs.noFrz && k === 'frz') return; if (gs.pw[k] > 0 || (k === 'x2' && gs.armed)) { const manual = (k === 'frz' || k === 'fif') && onUse; const b = h(manual ? 'button' : 'span', { class: 'gmslot' + (manual ? ' use' : '') + (k === 'x2' && gs.armed ? ' on' : ''), title: GM_PW[k][0] + ': ' + GM_PW[k][1], onclick: manual ? () => onUse(k) : null }, gmIc(GM_ICON[k], 22), gs.pw[k] > 1 ? h('i', null, gs.pw[k]) : null); pw.append(b); } });
+  };
+  gs.hud(); return box;
+}
+/* overlay shell: resolves when the player taps Continue */
+function gmOverlay(build) {
+  return new Promise(res => {
+    const ov = h('div', { class: 'gmov' }), box = h('div', { class: 'gmbox' }); ov.append(box); document.body.append(ov);
+    const close = () => { ov.classList.add('out'); setTimeout(() => { ov.remove(); res(); }, 180); };
+    const done = (msg, tone, gs) => { box.innerHTML = ''; box.append(h('div', { class: 'gmres ' + (tone || '') }, h('div', { class: 'gmbig' }, msg[0]), h('p', null, msg[1] || ''), gs ? h('div', { class: 'gmbal' }, gmIc('coin', 20), h('b', null, gs.coins + ' coins')) : null, h('button', { class: 'qbig go', onclick: () => { SND.tap(); close(); } }, 'Continue'))); (tone === 'bad' ? SND.minus : SND.plus)(); };
+    build(box, done, close);
+  });
+}
+const gmHead = (t, s) => h('div', { class: 'gmhd' }, h('h2', null, t), s ? h('p', null, s) : null);
+/* ---------- the three mystery cards (Gift, Psych!, PickPocket) ---------- */
+function gmCards(gs, who) {
+  return gmOverlay((box, done) => {
+    box.append(gmHead('Pick a mystery card!', (who ? who + ', ' : '') + 'one of these is a prize, one is a trick, one is a heist.'));
+    const row = h('div', { class: 'gmcards' }); box.append(row);
+    const defs = [['gift', 'Gift', '#6E3FE0'], ['psych', 'Psych!', '#1F8FD1'], ['bag', 'PickPocket', '#D9631E']];
+    let picked = false;
+    defs.forEach(d => row.append(h('button', { class: 'gmcard', style: { '--c': d[2] }, onclick: () => { if (picked) return; picked = true; SND.tap(); resolve(d[0]); } }, h('span', { class: 'gmcc' }, gmIc(d[0], 74)), h('b', null, d[1]))));
+    const resolve = k => {
+      if (k === 'gift') {
+        const r = Math.random();
+        if (r < .55) { const n = gmAdd(gs, gmRnd(4, 10) * 10); done(['+' + n + ' coins', 'A gift full of gold!'], 'good', gs); }
+        else if (r < .85) { const p = gmPick(gs.noFif ? ['x2', 'imm', 'frz'] : ['x2', 'imm', 'frz', 'fif']); gs.pw[p]++; if (p === 'x2') gs.armed = true; done([GM_PW[p][0] + '!', 'Power-up won: ' + GM_PW[p][1].toLowerCase() + '.'], 'good', gs); }
+        else done(['Empty box', 'Nothing inside this time. Better luck next card!'], '', gs);
+      } else if (k === 'psych') {
+        if (Math.random() < .5) { const n = gmAdd(gs, gmRnd(5, 10) * 10); done(['Psych! +' + n, 'The trick turned into treasure!'], 'good', gs); }
+        else { const had = gs.pw.imm > 0, n = gmAdd(gs, -gmRnd(2, 4) * 10); done([had ? 'Blocked!' : 'Psych! ' + n, had ? 'Your Immunity soaked up the trick.' : 'The trick cost you coins.'], had ? 'good' : 'bad', gs); }
+      } else {
+        const rv = gmPick(gs.rivals);
+        if (Math.random() < .65) { const n = Math.min(gmRnd(3, 5) * 10, Math.max(rv.coins, 20)); rv.coins = Math.max(0, rv.coins - n); gmAdd(gs, n); gs.stolen += n; done(['+' + n + ' stolen!', 'You picked ' + rv.name + '’s pocket.'], 'good', gs); }
+        else { const had = gs.pw.imm > 0, n = gmAdd(gs, -gmRnd(1, 3) * 10); rv.coins += -n; done([had ? 'Blocked!' : 'Caught! ' + n, had ? 'Immunity saved you from the guards.' : rv.name + ' caught you and took coins.'], had ? 'good' : 'bad', gs); }
+      }
+      gs.hud && gs.hud();
+    };
+  });
+}
+/* ---------- chest pick ---------- */
+function gmChests(gs, who) {
+  return gmOverlay((box, done) => {
+    box.append(gmHead('Treasure chests!', (who ? who + ', ' : '') + 'open one.'));
+    const outs = [() => { const n = gmAdd(gs, 100); return ['+' + n + ' coins', 'Jackpot chest!', 'good']; }, () => { const n = gmAdd(gs, gmRnd(2, 5) * 10); return ['+' + n + ' coins', 'Nice find!', 'good']; }, () => { const had = gs.pw.imm > 0, n = gmAdd(gs, -30); return [had ? 'Blocked!' : 'Trap! ' + n, had ? 'Immunity broke the trap.' : 'A sneaky trap snapped shut.', had ? 'good' : 'bad']; }, () => { gs.pw.imm++; return ['Immunity!', 'A shield for your next loss.', 'good']; }];
+    const order = [0, 1, 1, 2, 3].sort(() => Math.random() - .5).slice(0, 3); let picked = false; const row = h('div', { class: 'gmcards' }); box.append(row);
+    order.forEach(o => row.append(h('button', { class: 'gmcard ch', onclick: () => { if (picked) return; picked = true; SND.tap(); const r = outs[o](); gs.hud && gs.hud(); done([r[0], r[1]], r[2], gs); } }, h('span', { class: 'gmcc' }, gmIc('chest', 74)), h('b', null, 'Chest'))));
+  });
+}
+/* ---------- lucky wheel ---------- */
+function gmWheel(gs, who) {
+  return gmOverlay((box, done) => {
+    box.append(gmHead('Lucky wheel!', (who ? who + ', ' : '') + 'tap the wheel to spin.'));
+    const seg = [['+20', 20, '#3E9BE0'], ['+50', 50, '#1F9D55'], ['-20', -20, '#E04B5A'], ['+80', 80, '#FFB400'], ['2x', 'x2', '#6E3FE0'], ['-10', -10, '#E04B5A'], ['+30', 30, '#F06FA3'], ['SHIELD', 'imm', '#14A5B8']];
+    const n = seg.length, ang = 360 / n, grad = seg.map((s, k) => `${s[2]} ${k * ang}deg ${(k + 1) * ang}deg`).join(',');
+    const wheel = h('div', { class: 'gmwh', style: { background: `conic-gradient(${grad})` } }); seg.forEach((s, k) => wheel.append(h('b', { style: { transform: `rotate(${k * ang + ang / 2}deg) translateY(-92px)` } }, s[0])));
+    const stage = h('div', { class: 'gmwst' }, h('i', { class: 'gmpin' }), wheel); box.append(stage); let spun = false;
+    stage.onclick = () => {
+      if (spun) return; spun = true; SND.tap(); const k = gmRnd(0, n - 1), turn = 360 * 5 + (360 - (k * ang + ang / 2)); wheel.style.transition = 'transform 3.4s cubic-bezier(.12,.7,.15,1)'; wheel.style.transform = `rotate(${turn}deg)`;
+      setTimeout(() => { const s = seg[k]; let msg;
+        if (typeof s[1] === 'number') { const v = gmAdd(gs, s[1]); msg = s[1] > 0 ? [`+${v} coins`, 'The wheel loves you!', 'good'] : (v === 0 && gs.coins >= 0 && s[1] < 0 ? ['Blocked!', 'Immunity saved your coins.', 'good'] : [`${v} coins`, 'Ouch, the wheel bites.', 'bad']); }
+        else if (s[1] === 'x2') { gs.pw.x2++; gs.armed = true; msg = ['2x ready!', 'Your next right answer pays double.', 'good']; } else { gs.pw.imm++; msg = ['Immunity!', 'A shield for your next loss.', 'good']; }
+        gs.hud && gs.hud(); done([msg[0], msg[1]], msg[2], gs); }, 3700);
+    };
+  });
+}
+/* ---------- double or nothing ---------- */
+function gmGamble(gs, who) {
+  return gmOverlay((box, done) => {
+    const risk = Math.max(10, Math.min(gs.coins, 40)), win = risk * 2;
+    box.append(gmHead('Double or nothing?', (who ? who + ', ' : '') + `Risk ${risk} coins for a chance to win ${win}.`), h('div', { class: 'gmbtns' },
+      h('button', { class: 'qbig go', onclick: () => { SND.tap(); if (Math.random() < .5) { gmAdd(gs, win); gs.hud && gs.hud(); done(['+' + win + ' coins', 'You doubled it!'], 'good', gs); } else { const had = gs.pw.imm > 0, n = gmAdd(gs, -risk); gs.hud && gs.hud(); done([had ? 'Blocked!' : n + ' coins', had ? 'Immunity kept your coins safe.' : 'Not this time.'], had ? 'good' : 'bad', gs); } } }, 'Risk it'),
+      h('button', { class: 'qbig', onclick: () => { SND.tap(); done(['Playing safe', 'Smart move. Coins kept.'], '', gs); } }, 'Keep my coins')));
+  });
+}
+/* ---------- pirate raid (after a wrong answer) ---------- */
+function gmRaid(gs, who) {
+  return gmOverlay((box, done) => {
+    box.append(gmHead('Pirate raid!', (who ? who + ', ' : '') + 'pirates are after your coins.'), h('div', { class: 'gmbigic' }, gmIc('raid', 96)));
+    const had = gs.pw.imm > 0, n = gmAdd(gs, -Math.max(10, Math.round(gs.coins * .2) - Math.round(gs.coins * .2) % 5)); gs.hud && gs.hud();
+    setTimeout(() => done([had ? 'Blocked!' : n + ' coins', had ? 'Immunity chased the pirates away.' : 'They grabbed some gold. Keep your streak to stay safe!'], had ? 'good' : 'bad', gs), 900);
+  });
+}
+/* ---------- mini-games ---------- */
+function gmStars(gs, who) {
+  return gmOverlay((box, done) => {
+    box.append(gmHead('Star Tap!', (who ? who + ', ' : '') + 'tap every star you can in 7 seconds.'));
+    const arena = h('div', { class: 'gmar' }), info = h('div', { class: 'gmin' }, 'Get ready…'); box.append(info, arena); let got = 0, on = false;
+    setTimeout(() => {
+      on = true; let t = 7; info.textContent = 'Stars: 0 · 7s'; const iv = setInterval(() => { t--; info.textContent = `Stars: ${got} · ${Math.max(0, t)}s`; if (t <= 0) { clearInterval(iv); clearInterval(sp); on = false; arena.innerHTML = ''; const c = gmAdd(gs, Math.min(got, 9) * 8); gs.hud && gs.hud(); done([c ? '+' + c + ' coins' : 'No stars', got + ' star' + (got === 1 ? '' : 's') + ' caught.'], c ? 'good' : '', gs); } }, 1000);
+      const spawn = () => { if (!on) return; const s = h('button', { class: 'gmstar', style: { left: gmRnd(4, 80) + '%', top: gmRnd(6, 78) + '%' }, onclick: () => { if (!s.isConnected) return; got++; SND.plus(); s.remove(); info.textContent = info.textContent.replace(/Stars: \d+/, 'Stars: ' + got); } }, gmIc('star', 44)); arena.append(s); setTimeout(() => s.remove(), 1000); };
+      const sp = setInterval(spawn, 520); spawn();
+    }, 900);
+  });
+}
+function gmMemory(gs, who) {
+  return gmOverlay((box, done) => {
+    box.append(gmHead('Memory match!', (who ? who + ', ' : '') + 'find 3 pairs in 25 seconds.'));
+    const icons = ['gift', 'star', 'shield', 'flame', 'chest', 'coin'].sort(() => Math.random() - .5).slice(0, 3), deck = icons.concat(icons).sort(() => Math.random() - .5);
+    const grid = h('div', { class: 'gmmem' }), info = h('div', { class: 'gmin' }, '25s'); box.append(info, grid); let open = [], found = 0, lock = false, t = 25, over = false;
+    const iv = setInterval(() => { t--; info.textContent = Math.max(0, t) + 's'; if (t <= 0) end(false); }, 1000);
+    const end = ok => { if (over) return; over = true; clearInterval(iv); const c = gmAdd(gs, ok ? 70 : found * 10); gs.hud && gs.hud(); done([c ? '+' + c + ' coins' : 'Time’s up', ok ? 'All pairs found!' : found + ' of 3 pairs found.'], c ? 'good' : '', gs); };
+    deck.forEach(k => { const c = h('button', { class: 'gmmc' }, h('span', { class: 'bk' }, '?'), h('span', { class: 'fr' }, gmIc(k, 40))); c.k = k; c.onclick = () => { if (lock || over || c.classList.contains('on')) return; SND.tap(); c.classList.add('on'); open.push(c); if (open.length === 2) { if (open[0].k === open[1].k) { found++; open.forEach(x => x.classList.add('ok')); open = []; if (found === 3) setTimeout(() => end(true), 400); } else { lock = true; setTimeout(() => { open.forEach(x => x.classList.remove('on')); open = []; lock = false; }, 650); } } }; grid.append(c); });
+  });
+}
+function gmFishing(gs, who) {
+  return gmOverlay((box, done) => {
+    box.append(gmHead('Fishing time!', (who ? who + ', ' : '') + 'tap CATCH the moment the float dips. 3 casts.'));
+    const pond = h('div', { class: 'gmpond' }, h('i', { class: 'gmfloat' })), info = h('div', { class: 'gmin' }, 'Cast 1 of 3'), btn = h('button', { class: 'qbig go' }, 'Cast'); box.append(pond, info, btn);
+    let cast = 0, total = 0, state = 'idle', dipT = null, tm = null; const fl = pond.firstChild;
+    const next = () => { cast++; if (cast > 3) { const c = gmAdd(gs, total); gs.hud && gs.hud(); return done([c ? '+' + c + ' coins' : 'No bites', c ? 'A fine catch!' : 'The fish got away every time.'], c ? 'good' : '', gs); } info.textContent = 'Cast ' + cast + ' of 3'; btn.textContent = 'Cast'; state = 'idle'; fl.className = 'gmfloat'; };
+    btn.onclick = () => {
+      SND.tap();
+      if (state === 'idle') { state = 'wait'; btn.textContent = 'CATCH'; fl.className = 'gmfloat cast'; info.textContent = 'Wait for the dip…'; tm = setTimeout(() => { state = 'dip'; fl.className = 'gmfloat dip'; dipT = setTimeout(() => { if (state === 'dip') { state = 'gone'; info.textContent = 'Too slow! It escaped.'; btn.textContent = 'Next'; fl.className = 'gmfloat'; } }, 800); }, gmRnd(1200, 3200)); }
+      else if (state === 'wait') { clearTimeout(tm); state = 'gone'; info.textContent = 'Too early! The fish got scared.'; btn.textContent = 'Next'; fl.className = 'gmfloat'; }
+      else if (state === 'dip') { clearTimeout(dipT); const v = gmPick([10, 20, 20, 30, 40, 60]); total += v; state = 'gone'; info.textContent = 'Caught a fish worth ' + v + '!'; btn.textContent = 'Next'; fl.className = 'gmfloat'; SND.plus(); pond.append(h('span', { class: 'gmcatch' }, gmIc('fish', 34))); }
+      else if (state === 'gone') next();
+    };
+  });
+}
+/* ---------- the director: decides when a surprise happens after each answer ---------- */
+async function gmAfter(gs, ok, who, opt) {
+  opt = opt || {}; gs.n++; gs.since++;
+  let base = 0;
+  if (ok) { gs.streak++; gs.best = Math.max(gs.best, gs.streak); base = 10 + (gs.streak >= 3 ? 5 : 0); if (gs.armed) { base *= 2; gs.armed = false; gs.pw.x2 = Math.max(0, gs.pw.x2 - 1); if (gs.pw.x2 > 0) gs.armed = true; } gmAdd(gs, base); SND.plus(); }
+  else if (ok === false) gs.streak = 0;
+  gs.hud && gs.hud();
+  let ev = null; const r = Math.random();
+  if (ok && gs.streak > 0 && gs.streak % 3 === 0) ev = gmCards;
+  else if (gs.since >= 2) {
+    if (ok && r < .22) ev = gmPick([gmChests, gmWheel, gmGamble, gmStars, gmMemory, gmFishing, gmCards]);
+    else if (ok === false && gs.coins >= 20 && r < .25) ev = gmRaid;
+    else if (ok === false && r < .35) ev = gmChests;
+  }
+  if (opt.force) ev = opt.force;
+  if (!ev) return { base };
+  gs.since = 0; try { await ev(gs, who); } catch (e) { }
+  gs.hud && gs.hud(); return { base, ev: true };
+}
+function gmSummary(gs) {
+  const t = gmTier(gs.coins);
+  return h('div', { class: 'gmsum' }, h('div', { class: 'gmsc' }, gmIc('coin', 34), h('b', null, gs.coins), h('span', null, 'coins')), h('div', { class: 'gmtier', style: { background: t[2] } }, t[1] + ' tier'),
+    h('div', { class: 'gmst' }, h('span', null, 'Best streak ', h('b', null, gs.best)), h('span', null, 'Stolen ', h('b', null, gs.stolen)), h('span', null, 'Lost ', h('b', null, gs.lost))));
+}
+
+const gmChk = (st, live) => h('label', { class: 'chk gmchk' }, h('input', { type: 'checkbox', checked: !!st.gm, onchange: e => { st.gm = e.target.checked; } }), h('span', null, h('b', null, 'Quest mode'), ' (game coins, mystery cards and mini-games)' + (live ? '' : ''), h('small', { style: { display: 'block', opacity: .7 } }, 'Surprises can add or take coins. Marks and avatar points are never changed.')));
+
 /* ================= Quiz Arena ================= */
 S.quizzes = {};
 const QCOL = ['#2B3FC2', '#14B8A6', '#F59E0B', '#EF5668'];
@@ -4276,7 +4498,7 @@ function guestPurge() { Object.keys(S.students).forEach(k => { if (S.students[k]
 function openQuizSetup(qid, hx) {
   const quiz = hx ? { title: hx.title, secs: +LS.get('hl_secs') || 0 } : S.quizzes[qid]; if (!quiz) return;
   const play = (S.cfg.cats || []).filter(c => c.on !== false && c.type !== 'check' && c.type !== 'attendance');
-  const st = { clss: new Set(), mode: null, how: 'all', turns: false, sel: new Set(), secs: null, pts: null, cat: '', shuffleQ: false, nt: null, asg: {} };
+  const st = { clss: new Set(), mode: null, how: 'all', turns: false, sel: new Set(), secs: null, pts: null, cat: '', shuffleQ: false, nt: null, asg: {}, gm: false };
   guestPurge(); const gst = { list: [], open: false, name: '', ch: null }; const allIds = () => activeClasses().filter(c => st.clss.has(c.id)).flatMap(c => classStudents(c.id)).concat(gst.list);
   const presentOnly = () => { st.sel = new Set(allIds().filter(i => (S.students[i] && S.students[i].guest) || !['a', 'e'].includes(attOf(i)))); };
   const deal = () => { if (!st.nt) return; st.asg = {}; qShuffle([...st.sel]).forEach((sid, i) => { st.asg[sid] = i % st.nt; }); };
@@ -4325,7 +4547,7 @@ function openQuizSetup(qid, hx) {
       h('div', { class: 'fld' }, h('label', null, hx ? 'Points for each mark the page gives' : 'Points for a right answer'), seg([1, 2, 3].map(v => [v, '+' + v]), st.pts, v => { st.pts = v; draw(); }))));
     const sel = h('select', { onchange: e => { st.cat = e.target.value; sync(); } }, [h('option', { value: '', selected: !st.cat }, 'Choose…')].concat(play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name))));
     box.append(h('div', { class: 'qz-row' }, h('div', { class: 'fld' }, h('label', null, 'Save the points to'), sel),
-      hx ? null : h('label', { class: 'qz-ck' }, h('input', { type: 'checkbox', checked: st.shuffleQ, onchange: e => { st.shuffleQ = e.target.checked; } }), 'Shuffle the questions')));
+      hx ? null : h('label', { class: 'qz-ck' }, h('input', { type: 'checkbox', checked: st.shuffleQ, onchange: e => { st.shuffleQ = e.target.checked; } }), 'Shuffle the questions'), h('label', { class: 'qz-ck' }, h('input', { type: 'checkbox', checked: st.gm, onchange: e => { st.gm = e.target.checked; } }), 'Quest mode: surprise cards, coins and mini-games (marks and points stay the same)')));
   };
   const ready = () => st.secs !== null && !!st.mode && !!st.pts && !!st.cat && (st.mode !== 'team' || !!st.nt) && allIds().filter(s => st.sel.has(s)).length >= (st.mode === 'team' ? st.nt || 1 : 1);
   let goBtn = null; const sync = () => { if (goBtn) goBtn.disabled = !ready(); };
@@ -4339,8 +4561,8 @@ function openQuizSetup(qid, hx) {
         if (!st.cat) return toast('Choose where to save the points');
         if (st.mode === 'team' && ids.length < st.nt) return toast('You need at least one student per team');
         const teams = st.mode === 'team' ? Array.from({ length: st.nt }, (_, t) => ({ name: QTEAM[t][0], color: QTEAM[t][1], members: ids.filter(s => st.asg[s] === t) })) : null;
-        if (hx) { close(); return startHtmlLive(hx, { mode: st.mode === 'team' ? 'team' : 'seat', ids, teams, pts: st.pts, cat: st.cat, cls: [...st.clss], secs: st.secs }); }
-        close(); startQuiz(quiz, { mode: st.mode === 'team' ? 'team' : 'seat', turns: st.mode === 'team', ids, teams, secs: st.secs, pts: st.pts, cat: st.cat, cls: [...st.clss], shuffleQ: st.shuffleQ });
+        if (hx) { close(); return startHtmlLive(hx, { mode: st.mode === 'team' ? 'team' : 'seat', ids, teams, pts: st.pts, cat: st.cat, cls: [...st.clss], secs: st.secs, gm: st.gm }); }
+        close(); startQuiz(quiz, { mode: st.mode === 'team' ? 'team' : 'seat', turns: st.mode === 'team', ids, teams, secs: st.secs, pts: st.pts, cat: st.cat, cls: [...st.clss], shuffleQ: st.shuffleQ, gm: st.gm });
       }
     }, hx ? 'Start' : 'Start quiz')]
   });
@@ -4353,6 +4575,7 @@ function startQuiz(quiz, o) {
   const dup = new Set(), seen = new Set(); o.ids.forEach(s => { const f = firstName(S.students[s].name).toLowerCase(); seen.has(f) ? dup.add(f) : seen.add(f); });
   const multi = new Set(o.ids.map(x => S.students[x].cls)).size > 1;
   G = { quiz, qs, i: 0, phase: 'ask', ...o, date: S.date, marks: qs.map(() => new Set()), sp: qs.map(() => null), spun: qs.map(() => false), pick: qs.map(() => -1), shuf: [], turns: !!o.turns, queues: {}, left: o.secs, paused: false, timer: null, saved: false, rows: {}, nm: s => dup.has(firstName(S.students[s].name).toLowerCase()) ? shortName(S.students[s].name) + (multi ? ' (' + S.students[s].cls + ')' : '') : firstName(S.students[s].name) };
+  if (o.gm) { G.gms = {}; G.gmDone = new Set(); G.gmP = Promise.resolve(); }
   G.root = h('div', { class: 'qzg' }); document.body.append(G.root); document.body.classList.add('qz-on');
   G.key = e => {
     if (!G || G.over || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.querySelector('#modal-root .mk')) return;
@@ -4404,6 +4627,7 @@ function gBoard(init) {
     el.style.transform = `translateY(${n * H}px)`; el.firstChild.textContent = n + 1;
     const pt = el.lastChild; if (pt.textContent !== String(r.pts)) { pt.textContent = r.pts; if (!init) { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); } }
     el.classList.toggle('top', n === 0 && r.pts > 0);
+    if (G.gms) { let c = el.querySelector('.gmcn'); if (!c) { c = h('span', { class: 'gmcn' }); el.insertBefore(c, el.lastChild); } const g = G.gms[r.key]; c.textContent = g ? g.coins : 0; c.title = 'Game coins'; c.prepend(gmIc('coin', 16)); }
   });
 }
 function gTopBar(rev) {
@@ -4562,11 +4786,19 @@ function gReveal(sound = true, timeUp = false) {
 }
 function gNext() { if (G.i >= G.qs.length - 1) gFinish(); else gGo(G.i + 1, false); }
 
+/* Quest mode on the live board: coins per student or team, surprise after a scored answer */
+function gLiveGm(key, ok) {
+  if (!G || !G.gms || G.over) return; const tag = G.i + ':' + key; if (G.gmDone.has(tag)) return; G.gmDone.add(tag);
+  const nm = G.mode === 'team' ? G.teams[key].name : G.nm(key), gs = G.gms[key] || (G.gms[key] = Object.assign(gmNew([]), { name: nm, noFrz: true, noFif: true }));
+  gs.rivals = Object.keys(G.gms).filter(k => k !== String(key)).map(k => G.gms[k]); if (!gs.rivals.length) gs.rivals = gmNew().rivals;
+  const force = ok ? (Math.random() < .55 ? gmPick([gmCards, gmChests, gmWheel, gmGamble, gmStars, gmMemory, gmFishing]) : undefined) : undefined;
+  G.gmP = G.gmP.then(async () => { if (!G || G.over) return; await gmAfter(gs, ok, nm, { force }); gBoard(false); });
+}
 function gMark(key, el, force) {
   const s = G.marks[G.i], on = force != null ? force : !s.has(key);
   if (on === s.has(key)) return;
   on ? s.add(key) : s.delete(key);
-  el.classList.toggle('on', on); if (on) { SND.plus(); gPop(el); } else SND.tap();
+  el.classList.toggle('on', on); if (on) { SND.plus(); gPop(el); gLiveGm(key, true); } else SND.tap();
   const b = el.querySelector('.qk'); if (b) b.textContent = on ? '+' + gP() : '';
   gBoard(false);
 }
@@ -4582,7 +4814,7 @@ function gWho(sp) {
   const panel = h('div', { class: 'qz-seat' }, h('div', { class: 'who' }, h('small', null, team ? t.name + ' answers' : 'Answering now'), h('b', null, G.nm(sid))),
     h('div', { class: 'qhint' }, 'Tap the answer on the screen. The point is added automatically. For other question types, press ✓ or ✗.'),
     h('button', { class: 'qyes' + (s.has(key) ? ' on' : ''), 'data-k': key, onclick: e => { gMark(key, e.currentTarget); } }, '✓ Correct', h('i', { class: 'qk' })),
-    h('button', { class: 'qno', onclick: () => { gMark(key, w.querySelector('.qyes'), false); SND.minus(); panel.classList.add('shake'); setTimeout(() => panel.classList.remove('shake'), 500); } }, '✗ Not quite'));
+    h('button', { class: 'qno', onclick: () => { gMark(key, w.querySelector('.qyes'), false); gLiveGm(key, false); SND.minus(); panel.classList.add('shake'); setTimeout(() => panel.classList.remove('shake'), 500); } }, '✗ Not quite'));
   w.append(panel);
   if (team) w.append(h('div', { class: 'qz-tcards ro' }, G.teams.map((tm, k) => h('div', { class: 'qz-tc' + (k === sp.t ? ' act' : ''), style: { '--tc': tm.color } },
     h('div', { class: 'th' }, h('b', null, tm.name), h('i', { class: 'qk' }, gScore(k) ? gScore(k) + ' pts' : '')),
@@ -4621,6 +4853,7 @@ function gFinish(ask1) {
   G.root.append(conf, h('div', { class: 'qz-res' },
     h('h1', null, 'Quiz complete!'), h('p', { class: 'sub' }, `${G.quiz.title} · ${G.marks.filter(x => x.size).length} of ${G.qs.length} questions scored`),
     pod,
+    G.gms ? h('div', { class: 'gmfin' }, h('h3', null, 'Quest coins'), Object.keys(G.gms).map(k => G.gms[k]).sort((a, b) => b.coins - a.coins).map(g => h('div', null, gmIc('coin', 18), h('b', null, g.name), h('span', null, g.coins + ' coins')))) : null,
     h('div', { class: 'qz-rank' }, rows.map((r, n) => h('div', { class: 'qz-row3' }, h('b', null, n + 1), r.sid ? qAv(r.sid) : h('span', { class: 'qtb', style: { background: r.color } }, r.name.replace(/^Team /, '')), h('span', { class: 'qnm' }, r.name), h('b', null, r.pts)))),
     h('div', { class: 'qz-save' }, G.mode === 'team' && total ? h('p', null, 'Every member of a team gets that team’s points.') : null,
       h('p', null, total ? `${Object.keys(award).length} students received their points in “${cat.name}” as they earned them.` : ''), saveBtn),
@@ -4656,7 +4889,7 @@ const qPreview = id => { const qz = S.quizzes[id]; qPreviewRun(qz.title, { q: qz
 function openAssign(id) {
   const qz = S.quizzes[id], cl = activeClasses();
   const play = (S.cfg.cats || []).filter(c => c.on !== false && c.type !== 'attendance');
-  const st = { mode: null, pts: null, rev: true, secs: null, cat: '' };
+  const st = { mode: null, pts: null, rev: true, secs: null, cat: '', gm: false };
   const who = h('input', { type: 'text', placeholder: 'Student name, for example Abdullah (optional)', maxlength: 60, style: { width: '100%' } });
   const form = h('div'), out = h('div');
   const seg = (opts, cur, on) => h('div', { class: 'seg' }, opts.map(([v, l]) => h('button', { class: v === cur ? 'on' : '', onclick: () => { on(v); draw(); } }, l)));
@@ -4676,7 +4909,7 @@ function openAssign(id) {
           st.pts ? h('div', { class: 'fld' }, h('label', null, 'Save the points to'), h('select', { onchange: e => { st.cat = e.target.value; syncAsg(); } }, [h('option', { value: '', selected: !st.cat }, 'Choose…')].concat(play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name))))) : null));
     }
     form.append(h('div', { class: 'fld' }, h('label', null, 'Time for each question'), seg((st.secs === null || QSECS.includes(st.secs) ? QSECS : [st.secs, ...QSECS]).map(v => [v, v ? QLAB(v) : 'No timer']), st.secs, v => { st.secs = v; })));
-    form.append(h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: st.rev, onchange: e => { st.rev = e.target.checked; } }), 'Show the correct answers after they submit'));
+    form.append(h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: st.rev, onchange: e => { st.rev = e.target.checked; } }), 'Show the correct answers after they submit')); if (!qz.pack) form.append(gmChk(st));
     setTimeout(syncAsg, 0);
   };
   draw();
@@ -4686,7 +4919,7 @@ function openAssign(id) {
     const ids = clsIds(), roster = isClass ? Object.keys(S.students).filter(sid => ids.includes(S.students[sid].cls)).sort((x, y) => (S.students[x].cls + S.students[x].name).localeCompare(S.students[y].cls + S.students[y].name)).map(sid => ({ id: sid, name: S.students[sid].name, cls: S.students[sid].cls, av: S.students[sid].av || null, lv: levelOf(S.tot[sid] || 0), tot: S.tot[sid] || 0 })) : [];
     if (isClass && !roster.length) return toast('There are no students in that class yet');
     b.disabled = true; const code = asgCode(), nm = who.value.trim();
-    const row = { code, title: qz.title, student: isClass ? '' : nm, quiz: { q: qz.pack ? qz.q : qz.q.filter(v => v.type !== 'two').map(qMultiPick), secs: st.secs || 0, ...packX(qz) }, reveal: st.rev };
+    const row = { code, title: qz.title, student: isClass ? '' : nm, quiz: { q: qz.pack ? qz.q : qz.q.filter(v => v.type !== 'two').map(qMultiPick), secs: st.secs || 0, ...packX(qz), ...(st.gm && !qz.pack ? { gm: true } : {}) }, reveal: st.rev };
     if (isClass) Object.assign(row, { kind: 'class', cat: st.pts ? st.cat : null, pts: st.pts, classes: ids, roster });
     const { error } = await window.__sb.from('asg').insert(row);
     if (error) { toast('Could not create the link: ' + error.message); b.disabled = false; return; }
@@ -4701,7 +4934,7 @@ async function openAsgEdit(x, box, nDone) {
   const { data: row, error } = await window.__sb.from('asg').select('title,quiz,reveal,pts,cat,kind').eq('code', x.code).single();
   if (error || !row) return toast('Could not open it: ' + (error ? error.message : 'not found'));
   const isC = row.kind === 'class', play = (S.cfg.cats || []).filter(c => c.on !== false && c.type !== 'attendance');
-  const st = { title: row.title, secs: Number((row.quiz || {}).secs) || 0, rev: !!row.reveal, pts: row.pts || 0, cat: row.cat || ((play.find(c => c.id === 'participation') || play[0]) || {}).id };
+  const st = { title: row.title, secs: Number((row.quiz || {}).secs) || 0, rev: !!row.reveal, gm: !!(row.quiz || {}).gm, pts: row.pts || 0, cat: row.cat || ((play.find(c => c.id === 'participation') || play[0]) || {}).id };
   const upd = async patch => { const { error: er } = await window.__sb.from('asg').update(patch).eq('code', x.code); if (er) { toast('Could not save: ' + er.message); return false; } loadAsg(box); return true; };
   const seg = (opts, cur, on) => h('div', { class: 'seg' }, opts.map(([v, l]) => h('button', { class: v === cur ? 'on' : '', onclick: () => { on(v); draw(); } }, l)));
   const form = h('div'), ti = h('input', { type: 'text', value: st.title, maxlength: 80, style: { width: '100%' }, oninput: e => { st.title = e.target.value; } });
@@ -4711,7 +4944,7 @@ async function openAsgEdit(x, box, nDone) {
       h('div', { class: 'fld' }, h('label', null, 'Time per question'), seg(QSECS.map(v => [v, QLAB(v)]), st.secs, v => { st.secs = v; })));
     if (isC) form.append(h('div', { class: 'qz-row' }, h('div', { class: 'fld' }, h('label', null, 'Points for a right answer'), seg([[0, 'No points'], [1, '+1'], [2, '+2'], [3, '+3']], st.pts, v => { st.pts = v; })),
       st.pts ? h('div', { class: 'fld' }, h('label', null, 'Save the points to'), h('select', { onchange: e => { st.cat = e.target.value; } }, play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name)))) : null));
-    form.append(h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: st.rev, onchange: e => { st.rev = e.target.checked; } }), 'Show the correct answers after they submit'));
+    form.append(h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: st.rev, onchange: e => { st.rev = e.target.checked; } }), 'Show the correct answers after they submit')); form.append(gmChk(st));
   };
   draw();
   const note = nDone ? h('p', { class: 'hint' }, `${nDone} ${nDone === 1 ? 'student has' : 'students have'} already finished. Changes apply to students who open the link or submit from now on. Results and points already given do not change.`) : null;
@@ -4722,7 +4955,7 @@ async function openAsgEdit(x, box, nDone) {
     } }, 'Edit questions…'))),
     { footer: close => { st.close = close; return [h('button', { class: 'btn', onclick: close }, 'Cancel'), h('button', { class: 'btn pri', onclick: async e => {
       const b = e.currentTarget; b.disabled = true;
-      const patch = { title: st.title.trim() || row.title, quiz: { ...(row.quiz || {}), secs: st.secs }, reveal: st.rev };
+      const patch = { title: st.title.trim() || row.title, quiz: { ...(row.quiz || {}), secs: st.secs, gm: st.gm || undefined }, reveal: st.rev };
       if (isC) { patch.pts = st.pts; patch.cat = st.pts ? st.cat : null; }
       if (await upd(patch)) { close(); toast('Saved. The same link now has your changes'); } else b.disabled = false;
     } }, 'Save changes')]; } });
@@ -5277,7 +5510,7 @@ async function hfAdd(file) {
 }
 function hfAssign(id) {
   const f = S.htmls[id], cl = activeClasses();
-  const st = { mode: null, min: null, req: true };
+  const st = { mode: null, min: null, req: true, gm: false };
   const who = h('input', { type: 'text', placeholder: 'Student name, for example Abdullah (optional)', maxlength: 60, style: { width: '100%' } });
   const form = h('div'), out = h('div');
   const seg = (opts, cur, on) => h('div', { class: 'seg' }, opts.map(([v, l]) => h('button', { class: v === cur ? 'on' : '', onclick: () => { on(v); draw(); } }, l)));
@@ -5290,7 +5523,7 @@ function hfAssign(id) {
     if (!st.mode) { } else if (st.mode === 'one') form.append(h('p', { class: 'hint', style: { marginTop: 0 } }, 'A private link for one student. He types his name, opens the page and submits at the end.'), h('div', { class: 'fld' }, h('label', null, 'Who is it for?'), who));
     else { const n = Object.values(S.students).filter(x => clsIds().includes(x.cls)).length; form.append(h('p', { class: 'hint', style: { marginTop: 0 } }, `One link for ${st.mode === 'all' ? (cl.length === 2 ? 'both classes' : 'all classes') : 'class ' + st.mode.slice(2)} (${n} students). Each student taps his own monster, so you see exactly who opened it and who submitted.`)); }
     form.append(h('div', { class: 'fld' }, h('label', null, 'Submit unlocks after at least'), seg([[0, 'No wait'], [1, '1 min'], [2, '2 min'], [3, '3 min'], [5, '5 min'], [10, '10 min']], st.min, v => { st.min = v; })),
-      h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: st.req, onchange: e => { st.req = e.target.checked; } }), 'Every answer box on the page must be filled before Submit'));
+      h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: st.req, onchange: e => { st.req = e.target.checked; } }), 'Every answer box on the page must be filled before Submit'), gmChk(st));
     setTimeout(syncH, 0);
   };
   draw();
@@ -5300,7 +5533,7 @@ function hfAssign(id) {
     if (isClass && !roster.length) return toast('There are no students in that class yet');
     b.disabled = true; b.textContent = 'Creating…'; const src = await hfSrc(id); if (!src) { b.disabled = false; b.textContent = 'Create link'; return toast('Could not read the file'); }
     const code = asgCode(), nm = who.value.trim();
-    const row = { code, title: f.title, student: isClass ? '' : nm, cat: 'html', quiz: { q: [], secs: 0, html: src, hmin: st.min, hreq: st.req, hcat: ((S.cfg.cats || []).find(c => c.id === 'participation' && c.on !== false) || (S.cfg.cats || []).find(c => c.on !== false && c.type !== 'check' && c.type !== 'attendance') || {}).id || '' }, reveal: false };
+    const row = { code, title: f.title, student: isClass ? '' : nm, cat: 'html', quiz: { q: [], secs: 0, html: src, hmin: st.min, hreq: st.req, ...(st.gm ? { gm: true } : {}), hcat: ((S.cfg.cats || []).find(c => c.id === 'participation' && c.on !== false) || (S.cfg.cats || []).find(c => c.on !== false && c.type !== 'check' && c.type !== 'attendance') || {}).id || '' }, reveal: false };
     if (isClass) Object.assign(row, { kind: 'class', pts: 1, classes: ids, roster });
     const { error } = await window.__sb.from('asg').insert(row);
     if (error) { toast('Could not create the link: ' + error.message); b.disabled = false; b.textContent = 'Create link'; return; }
@@ -5370,7 +5603,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v127';
+const APP_V = 'cq-v128';
 /* keep a screen that stays open all day up to date: when a newer version exists and nothing is being played, reload quietly */
 if (/^https?:/.test(location.protocol)) {
   const chk = async () => { try { if (window.__solo || /#\/q\//.test(location.hash) || document.querySelector('.sbrand,.spick,.scard')) return;  const t = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()), m = /const V='([^']+)'/.exec(t); if (m && m[1] !== APP_V && !document.querySelector('.qzg,.pv,#modal-root .mk,#modal-root .modal')) location.reload(); } catch (e) { } };
@@ -5423,8 +5656,15 @@ function hlPickOne() {
   return { sid: L.pick(o.ids, 'seat') };
 }
 function hlNext(first) {
-  const L = HL; clearInterval(L.tmI); if (!first) hlCommit();
-  L.cur = null; L.pend = hlPickOne(); hlSpin(L.pend);
+  const L = HL; clearInterval(L.tmI); const cur = L.cur, key = !first && cur ? hlKey() : null; if (!first) hlCommit();
+  const go = () => { if (HL !== L || L.over) return; L.cur = null; L.pend = hlPickOne(); hlSpin(L.pend); };
+  if (L.o.gm && !first && cur && key != null && typeof gmAfter === 'function') {
+    L.gms = L.gms || {}; const nm = L.team ? L.o.teams[key].name : firstName(S.students[key].name), gs = L.gms[key] || (L.gms[key] = Object.assign(gmNew([]), { name: nm, noFrz: true, noFif: true }));
+    gs.rivals = Object.keys(L.gms).filter(k => k !== String(key)).map(k => L.gms[k]); if (!gs.rivals.length) gs.rivals = gmNew().rivals;
+    const ok = (cur.got || 0) > 0; L.cur = null;
+    gmAfter(gs, ok, nm, { force: ok ? gmPick([gmCards, gmChests, gmWheel, gmGamble, gmStars, gmMemory, gmFishing]) : undefined }).catch(() => { }).then(go); return;
+  }
+  go();
 }
 function hlSpin(final) {
   const L = HL; clearTimeout(L.spinT); if (L.spinEl) L.spinEl.remove();
@@ -5535,7 +5775,7 @@ async function hfEdit(x, done) {
   const { data, error } = await window.__sb.from('asg').select('quiz').eq('code', x.code).single();
   if (error || !data) return toast('Could not open it: ' + (error && error.message || ''));
   const qz = data.quiz || {}, isC = x.kind === 'class', play = (S.cfg.cats || []).filter(c => c.on !== false && c.type !== 'check' && c.type !== 'attendance');
-  const st = { title: x.title, min: qz.hmin ?? 2, req: qz.hreq !== false, pts: +x.pts || 0, cat: qz.hcat || (play[0] || {}).id, file: '' };
+  const st = { title: x.title, min: qz.hmin ?? 2, req: qz.hreq !== false, gm: !!qz.gm, pts: +x.pts || 0, cat: qz.hcat || (play[0] || {}).id, file: '' };
   const form = h('div'), seg = (opts, cur, on) => h('div', { class: 'seg' }, opts.map(([v, l]) => h('button', { class: v === cur ? 'on' : '', onclick: () => { on(v); draw(); } }, l)));
   const ti = h('input', { type: 'text', value: st.title, maxlength: 80, style: { width: '100%' }, oninput: e => { st.title = e.target.value; } });
   const files = Object.entries(S.htmls || {});
@@ -5543,7 +5783,7 @@ async function hfEdit(x, done) {
     form.innerHTML = '';
     form.append(h('div', { class: 'fld' }, h('label', null, 'Title'), ti),
       h('div', { class: 'fld' }, h('label', null, 'Submit unlocks after at least'), seg([[0, 'No wait'], [1, '1 min'], [2, '2 min'], [3, '3 min'], [5, '5 min'], [10, '10 min']], st.min, v => { st.min = v; })),
-      h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: st.req, onchange: e => { st.req = e.target.checked; } }), 'Every answer box on the page must be filled before Submit'));
+      h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: st.req, onchange: e => { st.req = e.target.checked; } }), 'Every answer box on the page must be filled before Submit'), gmChk(st));
     if (isC) form.append(h('div', { class: 'fld' }, h('label', null, 'Points for each mark the page gives'), seg([[0, 'No points'], [1, '+1'], [2, '+2'], [3, '+3']], st.pts, v => { st.pts = v; })),
       h('div', { class: 'fld' }, h('label', null, 'Save the points to'), h('select', { onchange: e => { st.cat = e.target.value; } }, play.map(c => h('option', { value: c.id, selected: c.id === st.cat }, c.name)))));
     form.append(h('div', { class: 'fld' }, h('label', null, 'Page'), h('select', { onchange: e => { st.file = e.target.value; } }, h('option', { value: '' }, 'Keep the page as it is'), files.map(([id, f]) => h('option', { value: id, selected: id === st.file }, 'Replace with: ' + f.title)))),
@@ -5552,7 +5792,7 @@ async function hfEdit(x, done) {
   draw();
   modal('Edit shared page', form, { footer: close => [h('button', { class: 'btn', onclick: close }, 'Cancel'), h('button', { class: 'btn pri', onclick: async e => {
     const b = e.currentTarget, t = st.title.trim(); if (!t) return toast('Write a title'); b.disabled = true;
-    const q = { ...qz, hmin: st.min, hreq: st.req }; if (isC && st.cat) q.hcat = st.cat;
+    const q = { ...qz, hmin: st.min, hreq: st.req }; if (st.gm) q.gm = true; else delete q.gm; if (isC && st.cat) q.hcat = st.cat;
     if (st.file) { const src = await hfSrc(st.file); if (!src) { b.disabled = false; return toast('Could not read that file'); } q.html = src; }
     const upd = { title: t, quiz: q }; if (isC) upd.pts = st.pts;
     const { error } = await window.__sb.from('asg').update(upd).eq('code', x.code);
@@ -5662,7 +5902,7 @@ async function soloBoot(code) { window.__solo = true;
   document.title = A.title + ' · Little Scholars';
   const STORY = Array.isArray(A.story) ? A.story : [], GUIDE = { title: A.title, story: STORY, vocab: A.vocab || [], skills: A.skills || [] }, HASG = !A.pack && (STORY.length || GUIDE.vocab.length || GUIDE.skills.length);
   const Q = A.q, secs = A.secs || 0, reveal = !!A.reveal;
-  const st = { i: 0, ans: [], streak: 0, ok: 0, name: '', timer: null, earn: 0 };
+  const st = { i: 0, ans: [], streak: 0, ok: 0, name: '', timer: null, earn: 0, gm: A.gm && typeof gmNew === 'function' ? Object.assign(gmNew(), { noFif: true, noFrz: !secs }) : null };
   const LV = [0, 10, 25, 50, 80, 120, 170];
   const lvOf = t => { try { return levelOf(t); } catch (e) { let l = 0; LV.forEach((v, k) => { if (t >= v) l = k; }); return l; } };
   const calmMo = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -5700,13 +5940,15 @@ async function soloBoot(code) { window.__solo = true;
     const sub = h('button', { class: 'qbig go hv-s', disabled: true, onclick: submit }, 'Submit');
     const note = h('div', { class: 'hv-note hide' }, h('b', null, 'You finished! Press Submit to send your score.'), h('span', null, 'Want a second chance? Ask your teacher for a retry.')), bar = h('div', { class: 'hv-bar' }, note, chips, sub), top = h('div', { class: 'hv-top' }, h('b', null, A.title), h('span', { class: 'sp' }), live() ? petWidget() : h('span', { class: 'hv-n' }, st.name));
     const wrap = h('div', { class: 'hv' }, top, fr, bar);
-    let sentAt = '', done = false;
+    let sentAt = '', done = false, gmN = 0, gmS = 0, gmBusy = false;
+    if (st.gm) { const hv = gmHud(st.gm); hv.style.marginLeft = 'auto'; top.append(hv); }
+    const gmPoll = () => { if (!st.gm || done || gmBusy) return; const n = Math.max(V.filled, Math.round(V.score)); if (n - gmN < 3) return; const gain = V.score - gmS; gmN = n; gmS = V.score; gmBusy = true; const ok = gain > 0 ? true : gain < 0 ? false : null; if (ok == null) gmAdd(st.gm, 5); gmAfter(st.gm, ok, st.name, { force: ok === false ? undefined : gmPick([gmCards, gmChests, gmWheel, gmStars, gmMemory, gmFishing, gmGamble]) }).catch(() => { }).then(() => { gmBusy = false; }); };
     const rd = () => V.scroll >= 90, tm = () => V.secs >= need, lowc = () => /^(gl|dom|text|key)$/.test(V.k) && V.qt > 0 && V.clicks < Math.min(V.qt, 50), an = () => !req || ((!V.total || V.filled >= V.total) && V.pr !== 0 && !lowc());
     const hooked = /__QZ|cqScore|data-correct|data-answer|data-ans|window\.SC|'SC'/.test(hookSrc(A.html)), scd = () => V.qt > 0 && !(hooked && (V.k === 'eng' || V.k === 'ui')), scoreable = true;
     const ready = () => rd() && tm() && an() && scd();
     const paint = () => { chips.innerHTML = ''; chips.append(...[chip(rd(), 'Read to the end'), need ? chip(tm(), 'Time ' + Math.floor(V.secs / 60) + ':' + String(V.secs % 60).padStart(2, '0') + ' / ' + Math.floor(need / 60) + ':00') : null, req && (V.pr === 0 || lowc()) && !(V.total && V.filled < V.total) ? chip(false, 'Finish all the questions') : req && V.total ? chip(an(), 'Answers ' + Math.min(V.filled, V.total) + ' / ' + V.total) : null, scoreable ? chip(scd(), scd() ? (V.k === 'eng' ? 'Progress ' : 'Score ') + V.score + ' / ' + V.qt : 'Waiting for your score') : null].filter(Boolean)); sub.disabled = !ready() || done; note.classList.toggle('hide', !ready() || done); };
     const sendHb = async () => { const sig = JSON.stringify(V); if (sig === sentAt || done) return; sentAt = sig; try { await rpc('asg_hopen', { p_code: code, p_name: st.name, p_sid: st.sid || null, p_st: V }); } catch (e) { sentAt = ''; } };
-    window.addEventListener('message', e => { const d = e.data; if (!d || !d.cqt || e.source !== fr.contentWindow) return; try { if (st.name) fr.contentWindow.postMessage({ cqname: st.name }, '*'); } catch (x) { } V.scroll = Math.max(V.scroll, d.scroll | 0); V.clicks = Math.max(V.clicks, d.clicks | 0); V.filled = Math.max(V.filled, d.filled | 0); V.pr = d.pr === 0 || d.pr === 1 ? d.pr : -1; V.total = Math.max(V.total, d.total | 0); if (d.sc && d.sc.t > 0) { V.score = Math.round(d.sc.s * 10) / 10; V.qt = d.sc.t | 0; V.k = d.sc.k || ''; if (live() && !done && V.k !== 'eng' && V.k !== 'ui') { const tgt = Math.floor(V.score) * (+A.pts || 1); if (tgt > st.earn) petEarn(tgt - st.earn); } } paint(); });
+    window.addEventListener('message', e => { const d = e.data; if (!d || !d.cqt || e.source !== fr.contentWindow) return; try { if (st.name) fr.contentWindow.postMessage({ cqname: st.name }, '*'); } catch (x) { } V.scroll = Math.max(V.scroll, d.scroll | 0); V.clicks = Math.max(V.clicks, d.clicks | 0); V.filled = Math.max(V.filled, d.filled | 0); V.pr = d.pr === 0 || d.pr === 1 ? d.pr : -1; V.total = Math.max(V.total, d.total | 0); if (d.sc && d.sc.t > 0) { V.score = Math.round(d.sc.s * 10) / 10; V.qt = d.sc.t | 0; V.k = d.sc.k || ''; if (live() && !done && V.k !== 'eng' && V.k !== 'ui') { const tgt = Math.floor(V.score) * (+A.pts || 1); if (tgt > st.earn) petEarn(tgt - st.earn); } } paint(); gmPoll(); });
     const tick = setInterval(() => { if (done) return clearInterval(tick); if (!document.hidden) { V.secs++; if (V.secs % 5 === 0 || V.secs < 3) paint(); } if (V.secs % 20 === 0 || V.secs === 2) sendHb(); }, 1000);
     document.addEventListener('visibilitychange', () => { if (document.hidden) sendHb(); });
     async function submit() {
@@ -5717,7 +5959,7 @@ async function soloBoot(code) { window.__solo = true;
       if (r.error === 'noscore' || (r.ok && !(r.total > 0))) { sub.disabled = false; sub.textContent = 'Submit'; return toast('Your score was not saved. Please try again'); }
       if (r.error && r.error !== 'done') { sub.disabled = false; sub.textContent = 'Submit'; return toast(r.error === 'closed' ? 'This page was closed by your teacher' : 'Please check your name and try again'); }
       done = true; mark(); SND.level(); root.classList.add('done');
-      screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('div', { class: 'slogo', html: LOGOF }), h('h1', null, 'Submitted!'), V.qt > 0 ? h('div', { class: 'sc-big' }, h('b', null, V.score + ' / ' + V.qt), h('small', null, 'Your result')) : null, live() && r.pts > 0 ? h('p', { class: 'sc-pts' }, '+' + r.pts + ' point' + (r.pts === 1 ? '' : 's') + ' for your monster!') : null, h('p', null, 'Well done, ' + st.name.split(' ')[0] + '. Your teacher can see ' + (V.qt > 0 ? 'your result' : 'that you finished') + '. You can close this page.'), h('p', { class: 'hint' }, 'Want a second chance? Ask your teacher for a retry.'))), foot());
+      screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter' }, h('div', { class: 'scard' }, h('div', { class: 'slogo', html: LOGOF }), h('h1', null, 'Submitted!'), V.qt > 0 ? h('div', { class: 'sc-big' }, h('b', null, V.score + ' / ' + V.qt), h('small', null, 'Your result')) : null, st.gm ? gmSummary(st.gm) : null, live() && r.pts > 0 ? h('p', { class: 'sc-pts' }, '+' + r.pts + ' point' + (r.pts === 1 ? '' : 's') + ' for your monster!') : null, h('p', null, 'Well done, ' + st.name.split(' ')[0] + '. Your teacher can see ' + (V.qt > 0 ? 'your result' : 'that you finished') + '. You can close this page.'), h('p', { class: 'hint' }, 'Want a second chance? Ask your teacher for a retry.'))), foot());
       burst(root, 70);
     }
     screen(wrap); paint(); sendHb();
@@ -5750,7 +5992,7 @@ async function soloBoot(code) { window.__solo = true;
   function ask() {
     clearInterval(st.timer); TTSX.stop();
     const i = st.i, q = Q[i], ty = q.type || 'mc', tiles = !!q.o, last = i === Q.length - 1;
-    let locked = false, cur = null, tileEls = [], ansBox = null;
+    let locked = false, cur = null, tileEls = [], ansBox = null, gmUse = null, gmOk = null;
     const ring = h('div', { class: 'ring' + (secs ? '' : ' hide') }, h('span', { class: 'rsv', html: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" pathLength="100"/></svg>' }), h('b', null, secs));
     const fb = h('div', { class: 'qz-fb hide' }), why = h('div', { class: 'why hide' }, ''), ctl = h('div', { class: 'qzg-ctl' });
     const lockBtn = h('button', { class: 'qbig', disabled: true, onclick: () => lock() }, 'Lock in answer');
@@ -5774,7 +6016,7 @@ async function soloBoot(code) { window.__solo = true;
       body = h('div', { class: 'stext' }, inp); setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) { } }, 350);
     }
     const sound = h('button', { class: 'qb', html: icon(SND.muted ? 'mute' : 'sound'), 'aria-label': 'Sound', onclick: e => { SND.muted = !SND.muted; e.currentTarget.innerHTML = icon(SND.muted ? 'mute' : 'sound'); } });
-    const top = h('div', { class: 'qzg-top' }, brand(), h('span', { class: 'cnt' }, (i + 1) + ' / ' + Q.length), h('div', { class: 'prog' }, h('i', { style: { width: (i / Q.length * 100) + '%' } })), reveal ? h('span', { class: 'cnt' }, 'Score ' + st.ok) : null, h('div', { class: 'sp' }), HASG ? h('button', { class: 'qb', onclick: () => showGuide(GUIDE) }, 'Guide') : null, live() ? petWidget() : null, sound);
+    const top = h('div', { class: 'qzg-top' }, brand(), h('span', { class: 'cnt' }, (i + 1) + ' / ' + Q.length), h('div', { class: 'prog' }, h('i', { style: { width: (i / Q.length * 100) + '%' } })), st.gm ? gmHud(st.gm, k => gmUse && gmUse(k)) : null, reveal ? h('span', { class: 'cnt' }, 'Score ' + st.ok) : null, h('div', { class: 'sp' }), HASG ? h('button', { class: 'qb', onclick: () => showGuide(GUIDE) }, 'Guide') : null, live() ? petWidget() : null, sound);
     const qbox = h('div', { class: 'qzg-q' }, h('div', { class: 'qtype' }, typeLabel(ty) + (q.lv ? ' · ' + QLV[q.lv] : '')), h('div', null, qt), qShowEl(q), TTSX.ok ? h('div', { class: 'abar' }, TTSX.btn(() => qSpeech(i + 1, q), 'Listen to question'), TTSX.slowBtn()) : null, why);
     const main = h('div', { class: 'qzg-main' }, qbox, ring, body, fb, ctl);
     if (!tiles) ctl.append(lockBtn);
@@ -5782,9 +6024,9 @@ async function soloBoot(code) { window.__solo = true;
     // timer, same ring as in class
     const fg = ring.querySelector('.fg'), num = ring.querySelector('b'); let shown = -1;
     if (secs) {
-      const dl = Date.now() + secs * 1000;
+      let dl = Date.now() + secs * 1000; gmUse = k => { if (k === 'frz' && !locked && st.gm.pw.frz > 0) { st.gm.pw.frz--; dl += 10000; SND.plus(); st.gm.hud(); } };
       st.timer = setInterval(() => {
-        if (locked) return; const left = Math.max(0, (dl - Date.now()) / 1000), n = Math.ceil(left);
+        if (locked) return; const left = Math.min(secs, Math.max(0, (dl - Date.now()) / 1000)), n = Math.ceil(left);
         if (n !== shown) { shown = n; num.textContent = n; if (n <= 5 && n > 0) SND.tick(); }
         fg.style.strokeDashoffset = 100 - left / secs * 100; ring.classList.toggle('low', left <= 5);
         if (left <= 0) { SND.buzz(); lock(true); }
@@ -5795,10 +6037,10 @@ async function soloBoot(code) { window.__solo = true;
       const given = timeUp && !(Array.isArray(cur) ? cur.every(v => v) : cur) ? null : cur;
       st.ans[i] = given; root.classList.add('locked'); tileEls.forEach(t => t.classList.add('lk')); lockBtn.disabled = true;
       let r = null, pok = null;
-      if (!reveal && live()) { try { const v = await rpc('asg_ok', { p_code: code, p_i: i, p_ans: given }); pok = v && !v.error ? !!v.ok : null; } catch (e) { pok = null; } if (pok) { st.streak++; petEarn(A.pts); } else if (pok === false) st.streak = 0; }
+      if (!reveal && live()) { try { const v = await rpc('asg_ok', { p_code: code, p_i: i, p_ans: given }); pok = v && !v.error ? !!v.ok : null; } catch (e) { pok = null; } gmOk = pok; if (pok) { st.streak++; petEarn(A.pts); } else if (pok === false) st.streak = 0; }
       if (reveal) { fb.className = 'qz-fb'; fb.textContent = 'Checking…'; try { r = await rpc('asg_check', { p_code: code, p_i: i, p_ans: given }); } catch (e) { r = null; } }
       if (r && !r.error) {
-        root.classList.add('rev'); const ok = !!r.ok, cor = r.correct;
+        root.classList.add('rev'); const ok = !!r.ok, cor = r.correct; gmOk = ok;
         if (ok) { st.ok++; st.streak++; if (live()) petEarn(A.pts); else SND.plus(); } else { st.streak = 0; if (timeUp) SND.buzz(); else SND.minus(); }
         if (tiles) tileEls.forEach((t, k) => { const isC = q.o[k] === cor; t.classList.add(isC ? 'ok' : 'dim'); if (!ok && q.o[k] === given) t.classList.add('wrong'); });
         else { const txt = Array.isArray(cor) ? cor.join(', ') : cor; if (!ok) body.append(h('div', { class: 'qz-ans' }, h('small', null, 'Answer'), h('b', null, txt))); }
@@ -5807,7 +6049,7 @@ async function soloBoot(code) { window.__solo = true;
         if (r.why) { why.textContent = r.why; why.classList.remove('hide'); }
         if (ok) burst(root);
       } else { fb.className = 'qz-fb' + (reveal ? ' bad' : ' good'); fb.textContent = timeUp && !given ? 'Time’s up!' : 'Answer locked in!'; if (!reveal && !pok) SND.reveal(); }
-      ctl.innerHTML = ''; ctl.append(h('div', { class: 'sp' }), h('button', { class: 'qbig go', onclick: () => { SND.tap(); if (last) finish(); else { st.i++; ask(); } } }, last ? 'See my result' : 'Next question'));
+      ctl.innerHTML = ''; ctl.append(h('div', { class: 'sp' }), h('button', { class: 'qbig go', onclick: async e => { SND.tap(); const b = e.currentTarget; if (st.gm) { b.disabled = true; try { if (gmOk == null) gmAdd(st.gm, 5); await gmAfter(st.gm, gmOk, st.name); } catch (x) { } } if (last) finish(); else { st.i++; ask(); } } }, last ? 'See my result' : 'Next question'));
     }
   }
 
@@ -5974,7 +6216,7 @@ async function soloBoot(code) { window.__solo = true;
     const pet = me && typeof AV !== 'undefined' ? h('div', { class: 'spetw' }, h('div', { class: 'spet' + (r.pts ? ' got' : ''), html: AV.svg(me.av, me.lv || 0, me.id) }), r.pts ? h('div', { class: 'spfly' }, '+' + r.pts) : null) : null;
     const rv = r.review ? h('div', { class: 'srv' }, h('h3', null, 'Your answers'), r.review.map((x, k) => h('div', { class: x.ok ? 'ok' : 'no' }, h('b', null, (k + 1) + '.'), x.ok ? 'Correct' : (x.part ? 'Almost, half a point. Full answer: ' : 'Not quite. Answer: ') + (Array.isArray(x.correct) ? x.correct.join(', ') : x.correct)))) : null;
     screen(h('div', { class: 'qzg-top' }, brand()), h('div', { class: 'scenter res' }, h('div', { class: 'scard sopen' }, h('div', { class: 'sstars' }, [0, 1, 2].map(k => h('i', { class: k < stars ? 'on' : '', style: { animationDelay: .5 + k * .25 + 's' }, html: '<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>' }))),
-      h('h1', null, big), h('div', { class: 'sscore' }, num, h('small', null, ' / ' + r.total)), pet, h('p', null, st.name + ', your teacher can see your result.'), r.pts ? h('div', { class: 'spts' }, h('b', null, '+' + r.pts), h('span', null, 'added to your monster')) : null, rv)), foot());
+      h('h1', null, big), h('div', { class: 'sscore' }, num, h('small', null, ' / ' + r.total)), pet, h('p', null, st.name + ', your teacher can see your result.'), st.gm ? gmSummary(st.gm) : null, r.pts ? h('div', { class: 'spts' }, h('b', null, '+' + r.pts), h('span', null, 'added to your monster')) : null, rv)), foot());
     root.classList.add('done'); SND.level(); burst(root, 70);
     let n = 0; const step = () => { n = Math.min(r.score, n + Math.max(1, Math.ceil(r.score / 25))); num.textContent = n; if (n < r.score) setTimeout(step, 45); }; if (calm) num.textContent = r.score; else if (r.score) setTimeout(step, 400); else num.textContent = 0;
   }
