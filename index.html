@@ -4279,6 +4279,14 @@ function srMatch(hay, qry) {
   const c = q.replace(/ /g, ''); let k = 0; for (const ch of t) { if (ch === c[k]) k++; if (k === c.length) return 2; }
   return 0;
 }
+/* the shared-by-link cards follow the same search box */
+function srShared(box, key) {
+  const v = ((window.__srq || {})[key] || ''); if (!box || !box.isConnected) return;
+  const cards = [...box.children].filter(c => c.classList.contains('card') && c.querySelector('h3'));
+  const txt = c => { const r = c.querySelector('.row'); return (r || c).textContent; };
+  let tier = 1; if (v.trim() && !cards.some(c => srMatch(txt(c), v) === 1)) tier = 2;
+  let n = 0; cards.forEach(c => { const m = srMatch(txt(c), v), on = m && m <= tier; c.classList.toggle('hide', !on); if (on) n++; }); return n;
+}
 function listSearch(key, items, placeholder) {
   const st = (window.__srq ||= {}), inp = h('input', { type: 'search', class: 'srbox', placeholder, 'aria-label': placeholder, autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', value: st[key] || '' });
   const none = h('div', { class: 'srnone hide' }, 'Nothing matches. Try fewer letters.'), cnt = h('span', { class: 'srcnt' });
@@ -4286,7 +4294,7 @@ function listSearch(key, items, placeholder) {
     const v = inp.value; st[key] = v; let tier = 1, n = 0;
     if (v.trim() && !items.some(it => srMatch(it.text, v) === 1)) tier = 2;
     items.forEach(it => { const m = srMatch(it.text, v), on = m && m <= tier; it.el.classList.toggle('hide', !on); if (on) n++; });
-    none.classList.toggle('hide', n > 0 || !v.trim()); clr.classList.toggle('hide', !v); cnt.textContent = v.trim() ? n + ' of ' + items.length : '';
+    const sn = srShared((window.__srBox || {})[key], key) || 0; none.classList.toggle('hide', n + sn > 0 || !v.trim()); clr.classList.toggle('hide', !v); cnt.textContent = v.trim() ? n + ' of ' + items.length : '';
   };
   inp.addEventListener('input', apply); inp.addEventListener('search', apply);
   const clr = h('button', { class: 'srclr', type: 'button', 'aria-label': 'Clear search', html: icon('x'), onclick: () => { inp.value = ''; apply(); inp.focus(); } });
@@ -4997,6 +5005,7 @@ async function openAsgEdit(x, box, nDone) {
 async function loadAsg(box) {
   box.innerHTML = ''; box.append(h('h2', { class: 'qz-h2' }, 'Shared by link'), h('div', { class: 'hint' }, 'Loading…'));
   const [a, r] = await Promise.all([window.__sb.from('asg').select('code,title,student,closed,reveal,created_at,kind,classes,roster,cat,pts').order('created_at', { ascending: false }), window.__sb.from('asg_res').select('id,code,name,score,total,created_at,sid,pts,applied').order('created_at', { ascending: false })]);
+  window.__srBox = window.__srBox || {}; window.__srBox.quiz = box;
   box.innerHTML = ''; box.append(h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('h2', { class: 'qz-h2' }, 'Shared by link'), h('button', { class: 'btn sm', onclick: () => loadAsg(box) }, 'Refresh')));
   if (a.error || r.error) { box.append(h('div', { class: 'card' }, 'Could not load: ' + (a.error || r.error).message)); return; }
   if (!a.data.length) { box.append(h('div', { class: 'card' }, h('p', { style: { margin: 0 } }, 'Nothing shared yet. Press “Share” on a quiz to give it to a student, a class or both classes. Results appear here.'))); return; }
@@ -5022,6 +5031,7 @@ async function loadAsg(box) {
         h('button', { class: 'btn sm', onclick: async () => { await window.__sb.from('asg').update({ closed: !x.closed }).eq('code', x.code); loadAsg(box); } }, x.closed ? 'Open again' : 'Close'),
         h('button', { class: 'btn sm bad', onclick: async () => { if (await ask('Delete this link?', 'The link stops working and its results are deleted. Points already added to students stay.', 'Delete', true)) { await window.__sb.from('asg').delete().eq('code', x.code); loadAsg(box); } } }, 'Delete'))), det));
   });
+  srShared(box, 'quiz');
 }
 /* home quizzes: points students earned at home are added to their class points here, same as in class */
 let _hs = null, _hsBusy = false;
@@ -5582,6 +5592,7 @@ function hfAssign(id) {
 async function loadHtmlAsg(box, quiet) {
   if (!quiet) { box.innerHTML = ''; box.append(h('h2', { class: 'qz-h2' }, 'Shared pages'), h('div', { class: 'hint' }, 'Loading…')); }
   const [a, r, o] = await Promise.all([window.__sb.from('asg').select('code,title,student,closed,created_at,kind,classes,roster,cat,pts').eq('cat', 'html').order('created_at', { ascending: false }), window.__sb.from('asg_res').select('id,code,name,score,total,pts,created_at,sid,detail').order('created_at', { ascending: false }), window.__sb.from('asg_open').select('code,k,sid,name,first_at,last_at,secs,scroll,clicks,filled,total,score,qt')]);
+  window.__srBox = window.__srBox || {}; window.__srBox.html = box;
   box.innerHTML = ''; box.append(h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('h2', { class: 'qz-h2' }, 'Shared pages'), h('button', { class: 'btn sm', onclick: () => loadHtmlAsg(box) }, 'Refresh')));
   if (a.error || r.error || o.error) { box.append(h('div', { class: 'card' }, 'Could not load: ' + ((a.error || r.error || o.error).message))); return; }
   if (!a.data.length) { box.append(h('div', { class: 'card' }, h('p', { style: { margin: 0 } }, 'Nothing shared yet. Press “Share” on a file.'))); return; }
@@ -5635,10 +5646,11 @@ async function loadHtmlAsg(box, quiet) {
         h('button', { class: 'btn sm', onclick: async () => { await window.__sb.from('asg').update({ closed: !x.closed }).eq('code', x.code); loadHtmlAsg(box); } }, x.closed ? 'Open again' : 'Close'),
         h('button', { class: 'btn sm bad', onclick: async () => { if (await ask('Delete this link?', 'The link stops working and its results are deleted.', 'Delete', true)) { await window.__sb.from('asg').delete().eq('code', x.code); await window.__sb.from('asg_open').delete().eq('code', x.code); loadHtmlAsg(box); } } }, 'Delete'))), live, fin, det));
   });
+  srShared(box, 'html');
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v129';
+const APP_V = 'cq-v130';
 /* keep a screen that stays open all day up to date: when a newer version exists and nothing is being played, reload quietly */
 if (/^https?:/.test(location.protocol)) {
   const chk = async () => { try { if (window.__solo || /#\/q\//.test(location.hash) || document.querySelector('.sbrand,.spick,.scard')) return;  const t = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()), m = /const V='([^']+)'/.exec(t); if (m && m[1] !== APP_V && !document.querySelector('.qzg,.pv,#modal-root .mk,#modal-root .modal')) location.reload(); } catch (e) { } };
