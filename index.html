@@ -4301,6 +4301,8 @@ function listSearch(key, items, placeholder) {
   const bar = h('div', { class: 'srbar' }, h('span', { class: 'srico', html: icon('search') }), inp, cnt, clr);
   setTimeout(apply, 0); return { bar, none };
 }
+/* Spelling Bee is finished for now: set to true to bring its buttons and game card back (nothing was deleted) */
+const SHOW_SPELLING_BEE = false;
 function renderQuiz() {
   const m = $('#main'); m.innerHTML = ''; $('#bar').innerHTML = '';
   const list = Object.entries(S.quizzes).sort((a, b) => (b[1].made || 0) - (a[1].made || 0));
@@ -4308,8 +4310,8 @@ function renderQuiz() {
   m.append(h('div', { class: 'qz-hero' },
     h('div', null, h('h1', null, 'Quiz Arena'), h('p', null, `Show questions on the board with a countdown, tap who got it right, and watch the leaderboard move. Class ${cls ? cls.name : ''} is selected at the top.`)),
     h('div', { class: 'sp' }),
-    h('button', { class: 'btn gold', onclick: openSpellingBeeR3 }, 'Spelling Bee · Round 3'),
-    h('button', { class: 'btn', onclick: openSbLeaderboard }, 'Spelling Bee leaderboard'),
+    SHOW_SPELLING_BEE ? h('button', { class: 'btn gold', onclick: openSpellingBeeR3 }, 'Spelling Bee · Round 3') : null,
+    SHOW_SPELLING_BEE ? h('button', { class: 'btn', onclick: openSbLeaderboard }, 'Spelling Bee leaderboard') : null,
     h('button', { class: 'btn', onclick: openQuizImport }, 'Paste quiz'),
     h('button', { class: 'btn', onclick: () => openQuizEditor() }, 'Write it myself'),
     window.__SUPA ? h('button', { class: 'btn gold big', onclick: () => modal('Create a quiz with Claude', h('div', null, h('p', null, 'In a chat with Claude, send the topic, or upload the PDF, Word file or photos the questions must come from. Say how many questions and which types you want.'), h('p', null, 'Claude writes the quiz and adds it to this page. It appears in your list straight away, ready to play live.')), { footer: close => [h('button', { class: 'btn pri', onclick: close }, 'OK')] }) }, 'How to create a quiz') : h('button', { class: 'btn gold big', onclick: openQuizAI }, 'Create with AI')));
@@ -5503,7 +5505,7 @@ function renderHtmlFiles() {
   m.append(h('div', { class: 'qz-hero' },
     h('div', null, h('h1', null, 'HTML Files'), h('p', null, 'Share any HTML page exactly as it is. The student reads it, answers inside it, and presses Submit at the end. You see who opened it, how long they stayed and who submitted.')),
     h('div', { class: 'sp' }), pick, h('button', { class: 'btn gold big', onclick: () => pick.click() }, 'Add an HTML file')));
-  if (window.__SUPA) { m.append(h('h2', { class: 'qz-h2' }, 'Live games')); m.append(h('div', { class: 'qz-grid' }, h('div', { class: 'qz-card' }, h('div', { class: 'qz-meta' }, 'Live game · you run it on the board'), h('h3', null, 'Spelling Bee Arena'), h('p', { class: 'hint', style: { margin: '4px 0 10px' } }, 'Rounds 1 to 3 for 2A and 2B. Your saved progress stays on this device.'), h('div', { class: 'row' }, h('button', { class: 'btn pri sm', onclick: () => { location.href = 'spellbee.html'; } }, 'Open the game'))))); }
+  if (window.__SUPA && SHOW_SPELLING_BEE) { m.append(h('h2', { class: 'qz-h2' }, 'Live games')); m.append(h('div', { class: 'qz-grid' }, h('div', { class: 'qz-card' }, h('div', { class: 'qz-meta' }, 'Live game · you run it on the board'), h('h3', null, 'Spelling Bee Arena'), h('p', { class: 'hint', style: { margin: '4px 0 10px' } }, 'Rounds 1 to 3 for 2A and 2B. Your saved progress stays on this device.'), h('div', { class: 'row' }, h('button', { class: 'btn pri sm', onclick: () => { location.href = 'spellbee.html'; } }, 'Open the game'))))); }
   if (!list.length) m.append(h('div', { class: 'card qz-empty' }, h('h2', null, 'No HTML files yet'), h('p', null, 'Press “Add an HTML file” and choose a file, or send it to Claude in a chat and it appears here.')));
   else {
     m.append(h('h2', { class: 'qz-h2' }, 'Your files'));
@@ -5650,7 +5652,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v130';
+const APP_V = 'cq-v131';
 /* keep a screen that stays open all day up to date: when a newer version exists and nothing is being played, reload quietly */
 if (/^https?:/.test(location.protocol)) {
   const chk = async () => { try { if (window.__solo || /#\/q\//.test(location.hash) || document.querySelector('.sbrand,.spick,.scard')) return;  const t = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()), m = /const V='([^']+)'/.exec(t); if (m && m[1] !== APP_V && !document.querySelector('.qzg,.pv,#modal-root .mk,#modal-root .modal')) location.reload(); } catch (e) { } };
