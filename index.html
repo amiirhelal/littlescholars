@@ -1398,6 +1398,9 @@ body[data-view=board].rail #bar>*{flex-shrink:0}
 .srclr{border:0;background:#EEF0FB;color:#3A4CD0;border-radius:12px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
 .srclr svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 .srnone{padding:18px;text-align:center;color:#6B73A6;font-size:17px}
+
+/* guest view */
+body.viewonly .ib[title="Delete"],body.viewonly .ib[title="Edit"],body.viewonly .addc{display:none!important}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -1859,8 +1862,15 @@ window.LOGO_FULL = "<svg viewBox=\"14 22 312 296\" xmlns=\"http://www.w3.org/200
   const routeP = via ? Promise.resolve() : Promise.any([probe(URL_).then(() => 'direct'), probe(PROXY_).then(() => 'proxy')]).then(v => { via = v; try { localStorage.setItem('cq_route', v); } catch (e) {} }, () => { via = 'direct'; });
   if (via) setTimeout(() => { Promise.any([probe(via === 'proxy' ? PROXY_ : URL_)]).catch(() => { try { localStorage.removeItem('cq_route'); } catch (e) {} }); }, 4000);
   const rfetch = async (u, o) => { await routeP; const x = String(u && u.url || u); if (via === 'proxy' && x.startsWith(URL_)) { u = PROXY_ + x.slice(URL_.length); } return fetch(u, o); };
-  const sb = window.supabase.createClient(URL_, KEY_, { global: { fetch: rfetch }, auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }, realtime: { params: { eventsPerSecond: 20 } } });
+  const GUEST = /#guest/.test(location.hash) && !/#\/q\//.test(location.hash);
+  const sb = window.supabase.createClient(URL_, KEY_, { global: { fetch: rfetch }, auth: Object.assign({ persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }, GUEST ? { storage: window.sessionStorage, storageKey: 'cq-guest-auth' } : {}), realtime: { params: { eventsPerSecond: 20 } } });
   window.__sb = sb;
+  /* view-only guest: every write is refused here as well (the database refuses it too) */
+  const NOPE = { data: null, error: { message: 'View only: guests cannot change anything.' } };
+  const dead = new Proxy(function () { }, { get: (t, k) => k === 'then' ? (res) => Promise.resolve(NOPE).then(res) : dead, apply: () => dead });
+  const _from = sb.from.bind(sb), _rpc = sb.rpc.bind(sb);
+  sb.from = t => { const q = _from(t); return new Proxy(q, { get(o, k) { if (role === 'viewer' && /^(insert|update|upsert|delete)$/.test(k)) return () => dead; const v = o[k]; return typeof v === 'function' ? v.bind(o) : v; } }); };
+  sb.rpc = (n, a, o) => (role === 'viewer' && !/^(my_role|get_pub|asg_get)$/.test(n)) ? dead : _rpc(n, a, o);
   window.__SUPA = sb;
   let role = null; const subs = [], cache = {};
   const snap = (path, data) => ({ id: path.split('/').pop(), exists: data != null, data: () => data == null ? undefined : JSON.parse(JSON.stringify(data)), metadata: {} });
@@ -1893,8 +1903,8 @@ window.LOGO_FULL = "<svg viewBox=\"14 22 312 296\" xmlns=\"http://www.w3.org/200
           const rows = path.startsWith('htmlsrc/') ? null : await usePre(); if (rows) { const r = rows.find(x => x.path === path); return snap(path, r ? r.data : null); }
           const { data, error } = await sb.from('docs').select('data').eq('path', path).maybeSingle(); if (error) throw error; return snap(path, data ? data.data : null);
         },
-        async set(d) { const v = JSON.parse(JSON.stringify(d)); const { error } = await sb.from('docs').upsert({ path, data: v }); if (error) throw error; apply(path, v, false); },
-        async delete() { const { error } = await sb.from('docs').delete().eq('path', path); if (error) throw error; apply(path, null, true); },
+        async set(d) { if (role === 'viewer') throw new Error('View only'); const v = JSON.parse(JSON.stringify(d)); const { error } = await sb.from('docs').upsert({ path, data: v }); if (error) throw error; apply(path, v, false); },
+        async delete() { if (role === 'viewer') throw new Error('View only'); const { error } = await sb.from('docs').delete().eq('path', path); if (error) throw error; apply(path, null, true); },
         onSnapshot(next, err) { const s = { path, next }; subs.push(s); db.doc(path).get().then(sn => { if (sn.exists) cache[path] = JSON.stringify(sn.data()); next(sn); }, e => err && err(e)); return () => { const i = subs.indexOf(s); if (i >= 0) subs.splice(i, 1); }; }
       };
     },
@@ -1913,6 +1923,17 @@ window.LOGO_FULL = "<svg viewBox=\"14 22 312 296\" xmlns=\"http://www.w3.org/200
     }
   };
   /* ---- login ---- */
+  function guestScreen(msg, tryCode) {
+    return new Promise(resolve => {
+      if (window.CQL) window.CQL.ready();
+      const w = document.createElement('div'); w.className = 'cq-login'; w.innerHTML = '<div class="aur"></div><form class="lg"><div class="lgo">' + window.LOGO_FULL + '</div><h2>Little Scholars</h2><p class="sub">Guest view · look around, nothing can be changed</p><label>Guest code<input name="c" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required></label><button class="go" type="submit">View as guest</button><p class="m"></p></form>';
+      document.body.append(w); const f = w.querySelector('form'), m = w.querySelector('.m'); if (msg) m.textContent = msg;
+      const go = async code => { m.textContent = 'Opening…'; const { error } = await sb.auth.signInWithPassword({ email: 'guest@littlescholars.app', password: String(code).trim() }); if (error) { m.textContent = 'That guest code is not right.'; return false; } w.remove(); resolve(true); return true; };
+      f.onsubmit = e => { e.preventDefault(); go(f.c.value); };
+      if (tryCode) go(tryCode);
+    });
+  }
+  const guestCode = () => { const m = location.hash.match(/#guest=([^&]+)/); return m ? decodeURIComponent(m[1]) : ''; };
   const wantTeacher = () => /teacher/.test(location.hash) || /[?&]teacher/.test(location.search);
   function loginScreen(msg) {
     return new Promise(resolve => {
@@ -1926,15 +1947,16 @@ window.LOGO_FULL = "<svg viewBox=\"14 22 312 296\" xmlns=\"http://www.w3.org/200
   async function getRole() { try { const { data } = await sb.rpc('my_role'); return data || null; } catch (e) { return null; } }
   const ready = (async () => {
     let { data: { session } } = await sb.auth.getSession();
+    if (!session && GUEST) { const c = guestCode(); if (c) history.replaceState(null, '', location.pathname + '#guest'); if (await guestScreen('', c)) ({ data: { session } } = await sb.auth.getSession()); }
     if (!session && wantTeacher()) { if (await loginScreen()) ({ data: { session } } = await sb.auth.getSession()); }
     if (session) { pre.t = Date.now(); pre.p = sb.from('docs').select('path,data').not('path', 'like', 'htmlsrc/%').then(r => r.error ? null : r.data, () => null); role = await getRole(); if (!role) { await sb.auth.signOut(); session = null; await loginScreen('This account is not a Little Scholars teacher.'); location.reload(); return new Promise(() => { }); } }
     if (role) { sb.auth.getUser().then(r => { window.__ACCOUNT.mail = (r.data.user || {}).email || ''; }); live(); setInterval(resync, via === 'proxy' ? 15000 : 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) resync(); }); }
   })();
-  const user = { isOwner: async () => { await ready; return role === 'owner'; }, canEdit: async () => { await ready; return role === 'editor'; } };
+  const user = { isOwner: async () => { await ready; return role === 'owner'; }, canEdit: async () => { await ready; return role === 'editor'; }, isViewer: async () => { await ready; return role === 'viewer'; } };
   window.__DEV = { db: new Proxy(db, { get: (t, k) => (k === 'doc' || k === 'collection') ? (...a) => t[k](...a) : t[k] }), user, ready };
   window.__ACCOUNT = { mail: '',
     email: async () => (await sb.auth.getUser()).data.user?.email,
-    signOut: async () => { await sb.auth.signOut(); location.hash = ''; location.reload(); },
+    signOut: async () => { await sb.auth.signOut(); try { sessionStorage.removeItem('cq-guest-auth'); } catch (e) { } location.hash = ''; location.reload(); },
     changePassword: async pw => { const { error } = await sb.auth.updateUser({ password: pw }); if (error) throw error; }
   };
 })();
@@ -2807,6 +2829,7 @@ const S = { base: {},
   dirty: new Set(), hist: [], hp: 0, saving: false, pubAll: false, removedCodes: [], loaded: 0, parent: null
 };
 const isAdmin = () => S.role === 'owner' || S.role === 'editor';
+const isViewer = () => S.role === 'viewer';
 const COLL = { stu: 'students', rec: 'recs', wk: 'wks' };
 const PATH = { stu: 'stu', rec: 'rec', wk: 'wk' };
 function getDoc(k) { if (k === 'cfg') return S.cfg; const i = k.indexOf(':'); return S[COLL[k.slice(0, i)]][k.slice(i + 1)] ?? null; }
@@ -3156,11 +3179,12 @@ function renderTop() { if (window.__solo) return;
   document.body.dataset.view = S.view; document.body.classList.toggle('rail', S.role !== 'parent' && !HOME0);
   if (!HOME0) top.append(h('button', { class: 'brand', type: 'button', title: 'Home', 'aria-label': 'Little Scholars: home', html: logo, onclick: () => { SND.tap(); if (S.role === 'parent') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } S.view = 'home'; renderAll(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }));
   if (S.role === 'parent') { top.append(h('div', { class: 'sp' }), h('span', { class: 'pill' }, 'Parent view')); return; }
+  if (S.role === 'viewer') top.append(h('span', { class: 'pill', style: { background: '#FFF1CC', color: '#8A5A00', fontSize: '12px' } }, 'Guest · view only'));
   if (S.role === 'owner' || S.role === 'editor') top.append(h('span', { class: 'pill', style: { background: '#E1F6E9', color: '#0B7A3E', fontSize: '12px' } }, (S.role === 'owner' ? 'Owner' : 'Editor') + ' · ' + (window.CQ_BUILD || '')));
   const HOME = S.view === 'home';
   const tabs = h('div', { class: 'tabs vt', role: 'navigation', 'aria-label': 'Sections' });
   const TI = { board: 'users', dash: 'chart', quiz: 'bolt', html: 'share', reports: 'pdf', manage: 'gear' };
-  const adm = isAdmin();
+  const adm = isAdmin() || isViewer();
   const items = [['board', 'Class board', 'Board'], ['dash', 'Dashboard', 'Stats'], ...(adm ? [['quiz', 'Quiz Arena', 'Quizzes'], ['html', 'HTML Files', 'Pages']] : []), ['reports', 'Reports', 'Reports', adm], ...(adm ? [['manage', 'Manage', 'Manage', true]] : [])];
   items.forEach(([v, full, short, desk]) => tabs.append(h('button', { class: (S.view === v ? 'on' : '') + (desk ? ' desk' : ''), 'aria-label': full, onclick: () => { S.view = v; renderAll(); } }, h('span', { class: 'ti', html: icon(TI[v]) }), h('span', { class: 'tl f' }, full), h('span', { class: 'tl s' }, short))));
   if (adm) tabs.append(h('button', { class: 'more' + (['reports', 'manage'].includes(S.view) ? ' on' : ''), 'aria-label': 'More', onclick: () => {
@@ -3174,7 +3198,8 @@ function renderTop() { if (window.__solo) return;
   if (isAdmin()) cl.append(h('button', { class: 'addc', title: 'Add a class', 'aria-label': 'Add a class', onclick: () => openAddClass() }, '+'));
   if (!HOME) top.append(cl);
   top.append(h('div', { class: 'sp' }));
-  if (window.__ACCOUNT) top.append(h('button', { class: 'btn', onclick: () => { const pw = h('input', { type: 'password', placeholder: 'New password (8+ characters)', autocomplete: 'new-password' }); const m = modal('Account', h('div', null, h('p', { class: 'hint' }, 'Signed in as ' + (window.__ACCOUNT.mail || 'teacher')), pw), { footer: close => [h('button', { class: 'btn', onclick: () => window.__ACCOUNT.signOut() }, 'Sign out'), h('button', { class: 'btn pri', onclick: async () => { if (pw.value.length < 8) return toast('Use at least 8 characters.'); try { await window.__ACCOUNT.changePassword(pw.value); toast('Password changed.'); close(); } catch (e) { toast('Could not change it: ' + (e.message || e)); } } }, 'Change password')] }); } }, 'Account'));
+  if (window.__ACCOUNT && isViewer()) top.append(h('button', { class: 'btn', onclick: () => window.__ACCOUNT.signOut() }, 'Exit guest view'));
+  else if (window.__ACCOUNT) top.append(h('button', { class: 'btn', onclick: () => { const pw = h('input', { type: 'password', placeholder: 'New password (8+ characters)', autocomplete: 'new-password' }); const m = modal('Account', h('div', null, h('p', { class: 'hint' }, 'Signed in as ' + (window.__ACCOUNT.mail || 'teacher')), pw), { footer: close => [h('button', { class: 'btn', onclick: () => window.__ACCOUNT.signOut() }, 'Sign out'), h('button', { class: 'btn pri', onclick: async () => { if (pw.value.length < 8) return toast('Use at least 8 characters.'); try { await window.__ACCOUNT.changePassword(pw.value); toast('Password changed.'); close(); } catch (e) { toast('Could not change it: ' + (e.message || e)); } } }, 'Change password')] }); } }, 'Account'));
   if (window.__pwaInstall) top.append(h('button', { class: 'btn', onclick: async () => { const p = window.__pwaPrompt; if (p) { try { p.prompt(); const r = await p.userChoice; if (r && r.outcome === 'accepted') { window.__pwaPrompt = null; window.__pwaInstall = false; renderTop(); toast('Installing the Little Scholars app…'); } } catch (e) { toast('Use your browser menu, then Install app or Add to Home screen.'); } } else modal('Install Little Scholars as an app', h('div', null, h('p', null, 'On iPhone or iPad (Safari): tap the Share button, then “Add to Home Screen”.'), h('p', null, 'On Android (Chrome): open the ⋮ menu, then “Install app” or “Add to Home screen”.'), h('p', null, 'On a computer (Chrome or Edge): click the install icon at the right of the address bar.')), { footer: close => [h('button', { class: 'btn pri', onclick: close }, 'OK')] }); } }, 'Install app'));
   if (window.__deskInstall) top.append(h('button', { class: 'btn', onclick: async () => { try { const r = await window.__desk.install.request(); if (r === 'installed') toast('Installing the Little Scholars app…'); } catch (e) { toast('Could not start the install. Use the artifact menu, Install as app.'); } } }, 'Install as app'));
   if (S.view === 'board') {
@@ -3253,7 +3278,7 @@ function navLogo() {
     clearTimeout(_navT); _navT = setTimeout(() => { [_navBar, $('#main'), $('#bar'), document.querySelector('.brand')].forEach(e => e && e.classList.remove('navgo')); }, 700);
   });
 }
-function renderAll() { if (window.__solo) return; navLogo(); ensureClass(); renderTop(); setTimeout(fitGrid, 0); requestAnimationFrame(() => requestAnimationFrame(fitGrid)); if (S.role === 'parent') return renderParent(); const v = S.view; if (v === 'home') renderHome(); else if (v === 'board') renderBoard(); else if (v === 'dash') renderDash(); else if (v === 'quiz' && isAdmin()) renderQuiz(); else if (v === 'html' && isAdmin()) renderHtmlFiles(); else if (v === 'reports') renderReports(); else if (v === 'manage' && isAdmin()) renderManage(); else { S.view = 'home'; renderHome(); } }
+function renderAll() { if (window.__solo) return; navLogo(); ensureClass(); renderTop(); setTimeout(fitGrid, 0); requestAnimationFrame(() => requestAnimationFrame(fitGrid)); if (S.role === 'parent') return renderParent(); const v = S.view; if (v === 'home') renderHome(); else if (v === 'board') renderBoard(); else if (v === 'dash') renderDash(); else if (v === 'quiz' && (isAdmin() || isViewer())) renderQuiz(); else if (v === 'html' && (isAdmin() || isViewer())) renderHtmlFiles(); else if (v === 'reports') renderReports(); else if (v === 'manage' && (isAdmin() || isViewer())) renderManage(); else { S.view = 'home'; renderHome(); } }
 function renderBoard() {
   const bar = $('#bar'), main = $('#main'); bar.innerHTML = ''; main.innerHTML = '';
   const ids = classStudents(S.cls), wk = weekStart(S.date), admin = isAdmin();
@@ -3489,7 +3514,7 @@ function liveShow(e) {
 /* ================= home screen ================= */
 function renderHome() {
   const bar = $('#bar'), main = $('#main'); bar.innerHTML = ''; main.innerHTML = '';
-  const admin = isAdmin(), t = today();
+  const admin = isAdmin(), seeAll = admin || isViewer(), t = today();
   const go = (v, cls) => { SND.tap(); if (cls) S.cls = cls; S.view = v; if (v === 'board') S.date = nearestSchoolDay(t); renderAll(); window.scrollTo({ top: 0 }); };
   const hr = new Date().getHours(), greet = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
   const nm = ((S.cfg.teacher || '').replace(/^(Mr|Mrs|Ms|Miss)\.?\s*/i, '').split(' ')[0]) || '';
@@ -3513,7 +3538,7 @@ function renderHome() {
   wrap.append(grid);
   wrap.append(h('h2', { class: 'hm-h' }, 'Tools'));
   const tools = h('div', { class: 'hm-tools' });
-  [...(admin ? [['quiz', 'Quiz Arena', 'Make, run and share quizzes', 'trophy'], ['html', 'HTML Files', 'Share pages and see who read them', 'share']] : []), ['reports', 'Reports', 'Weekly and class reports', 'chart'], ...(admin ? [['manage', 'Manage', 'Classes, students and settings', 'edit']] : [])]
+  [...(seeAll ? [['quiz', 'Quiz Arena', 'Make, run and share quizzes', 'trophy'], ['html', 'HTML Files', 'Share pages and see who read them', 'share']] : []), ['reports', 'Reports', 'Weekly and class reports', 'chart'], ...(seeAll ? [['manage', 'Manage', 'Classes, students and settings', 'edit']] : [])]
     .forEach(([v, n, d, ic]) => tools.append(h('button', { class: 'hm-tool', onclick: () => go(v) }, h('span', { class: 'hm-i', html: icon(ic) }), h('span', null, h('b', null, n), h('small', null, d)))));
   wrap.append(tools);
   wrap.append(h('div', { class: 'sigcard', title: window.CQ_BUILD ? 'Version ' + window.CQ_BUILD : '' }, h('span', { class: 'sg-l', 'aria-hidden': 'true', html: window.LOGO_SVG }), h('div', null, h('b', null, (S.cfg.teacher || 'Mr. Amir Helal')), h('small', null, (S.role === 'editor' ? 'Editor' : 'Owner') + ' · Little Scholars'))));
@@ -5652,7 +5677,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v131';
+const APP_V = 'cq-v132';
 /* keep a screen that stays open all day up to date: when a newer version exists and nothing is being played, reload quietly */
 if (/^https?:/.test(location.protocol)) {
   const chk = async () => { try { if (window.__solo || /#\/q\//.test(location.hash) || document.querySelector('.sbrand,.spick,.scard')) return;  const t = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()), m = /const V='([^']+)'/.exec(t); if (m && m[1] !== APP_V && !document.querySelector('.qzg,.pv,#modal-root .mk,#modal-root .modal')) location.reload(); } catch (e) { } };
@@ -6304,6 +6329,16 @@ document.addEventListener('keydown', e => {
   else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveAll().then(() => SND.save()); }
 });
 
+/* guest (view-only) role: block every control that would change something; the server refuses writes as well */
+const VO_DENY = /\b(play live|share|edit|delete|remove|trash|add|create|save|reset|clear|undo|redo|paste|write it|award|give|set score|retry|again|assign|import|upload|restore|rename|publish|send|apply|sign out|password|archive|merge|generate|themes?|install|start)\b|^close$|^\+$/i;
+document.addEventListener('click', e => {
+  if (!isViewer()) return; const b = e.target.closest && e.target.closest('button,.btn,.ib,[role=button]'); if (!b || b.closest('.tabs,.brand,.srbar')) return;
+  const t = ((b.getAttribute('aria-label') || '') + ' ' + (b.title || '') + ' ' + b.textContent).replace(/\s+/g, ' ').trim();
+  if (/how to|exit guest/i.test(t)) return; if (/^close$/i.test(b.textContent.trim()) && b.closest('#modal-root')) return;
+  if (VO_DENY.test(t) || VO_DENY.test(b.textContent.trim())) { e.preventDefault(); e.stopImmediatePropagation(); toast('View only: guests can look but not change anything.'); }
+}, true);
+window.addEventListener('unhandledrejection', e => { if (isViewer() && e.reason && /View only/.test(e.reason.message || '')) { e.preventDefault(); toast('View only: guests can look but not change anything.'); } });
+
 let _pd = null, _lastTap = 0;
 document.addEventListener('pointerdown', () => { try { SND.unlock(); } catch (e) { } }, true);
 document.addEventListener('pointerdown', e => { const c = e.target.closest && e.target.closest('.stu'); _pd = c && !e.target.closest('.mini') ? { sid: c.dataset.id, x: e.clientX, y: e.clientY } : null; }, true);
@@ -6321,11 +6356,12 @@ async function boot() {
   if (window.__DEV) { user = window.__DEV.user; db = window.__DEV.db; }
   if (!db) { S.role = 'none'; renderTop(); return noAccess('Could not start. Please open this file in Chrome, Edge, Safari or Firefox.'); }
   DB = db;
-  let owner = false, editor = false;
-  try { owner = !!(user && await user.isOwner()); editor = !owner && !!(user && await user.canEdit()); } catch (e) { }
-  if (!owner && !editor) { S.role = 'parent'; applyTheme('classic'); renderTop(); const saved = window.__PARENT ? window.__PARENT.code : LS.get('pcode'); return saved ? parentLoad(saved) : parentGate(); }
+  let owner = false, editor = false, viewer = false;
+  try { owner = !!(user && await user.isOwner()); editor = !owner && !!(user && await user.canEdit()); viewer = !owner && !editor && !!(user && user.isViewer && await user.isViewer()); } catch (e) { }
+  if (!owner && !editor && !viewer) { S.role = 'parent'; applyTheme('classic'); renderTop(); const saved = window.__PARENT ? window.__PARENT.code : LS.get('pcode'); return saved ? parentLoad(saved) : parentGate(); }
   S.role = 'loading'; renderTop(); setLoading('Opening your classes…');
-  S.role = owner ? 'owner' : 'editor'; // role set before data so snapshots may apply
+  S.role = owner ? 'owner' : editor ? 'editor' : 'viewer'; // role set before data so snapshots may apply
+  document.body.classList.toggle('viewonly', viewer);
   let waiting = 4, shown = false;
   const slow = setTimeout(() => { if (!shown) toast('Still connecting… your classes will appear as soon as the connection is ready.'); }, 10000);
   const once = () => { if (--waiting === 0) { shown = true; clearTimeout(slow); afterLoad(); } };
