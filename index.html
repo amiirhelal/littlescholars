@@ -5140,10 +5140,15 @@ async function openAsgDetail(v) {
 const TTSX = {
   ok: true, slow: false, voice: null, tok: 0,
   clean: t => String(t == null ? '' : t).replace(/_{2,}/g, ' blank ').replace(/<[^>]+>/g, ' ').replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim(),
-  pick() { try { if (!('speechSynthesis' in window)) return null; const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); const pref = [v => /en[-_]US/i.test(v.lang) && /natural|online|google|aria|jenny|samantha/i.test(v.name), v => /en[-_]GB/i.test(v.lang) && /natural|online|google|daniel/i.test(v.name), v => /en[-_]US/i.test(v.lang), () => true]; for (const p of pref) { const v = vs.find(p); if (v) return v; } } catch (e) { } return null; },
-  stop() { this.tok++; try { if (this.aud) this.aud.pause(); } catch (e) { } try { speechSynthesis.cancel(); } catch (e) { } document.querySelectorAll('.listen.on').forEach(e => e.classList.remove('on')); },
+  /* self-hosted voice files (tts/<hash>.mp3): work on every device, even where the school blocks outside sites or the screen has no built-in voice */
+  hash(t) { const f = (s, h, p) => { for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, p) >>> 0; } return h; }; let s = t; try { s = unescape(encodeURIComponent(t)); } catch (e) { } return (f(s, 0x811c9dc5, 16777619)).toString(16).padStart(8, '0') + (f(s, 0x9747b28c, 0x85ebca6b)).toString(16).padStart(8, '0'); },
+  have: null,
+  load() { if (this.have || this.loading) return; this.loading = true; try { fetch(new URL('tts/index.json', document.baseURI).href, { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(l => { this.have = new Set(l); }).catch(() => { this.have = new Set(); }); } catch (e) { this.have = new Set(); } },
+  file(t) { if (!this.have) return null; const c = this.clean(t); let k = this.hash(c); if (this.have.has(k)) return new URL('tts/' + k + '.mp3', document.baseURI).href; if (!/\s/.test(c)) { k = this.hash(c.toLowerCase()); if (this.have.has(k)) return new URL('tts/' + k + '.mp3', document.baseURI).href; } return null; },
+  pick() { try { if (!window.speechSynthesis) return null; const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); const pref = [v => /en[-_]US/i.test(v.lang) && /natural|online|google|aria|jenny|samantha/i.test(v.name), v => /en[-_]GB/i.test(v.lang) && /natural|online|google|daniel/i.test(v.name), v => /en[-_]US/i.test(v.lang), () => true]; for (const p of pref) { const v = vs.find(p); if (v) return v; } } catch (e) { } return null; },
+  stop() { this.tok++; try { if (this.aud) this.aud.pause(); } catch (e) { } try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) { } document.querySelectorAll('.listen.on').forEach(e => e.classList.remove('on')); },
   say(list, btn) {
-    const hasSS = this.ok;
+    const hasSS = !!(this.ok && window.speechSynthesis && window.SpeechSynthesisUtterance), said = {}; this.load();
     this.stop(); if (btn) btn.classList.add('on'); const tok = this.tok, items = list.map(x => typeof x === 'string' ? { t: x } : x).filter(x => this.clean(x.t)); let i = 0;
     const fin = () => { if (btn) btn.classList.remove('on'); };
     /* fallback: online voice played as audio, used when the screen has no built-in voice */
@@ -5152,11 +5157,14 @@ const TTSX = {
       const srcs = p => ['https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(p), 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=en&q=' + encodeURIComponent(p), 'https://api.streamelements.com/kappa/v2/speech?voice=Brian&text=' + encodeURIComponent(p)];
       const nx = () => { if (tok !== this.tok) return; if (k >= parts.length) return done(); const p = parts[k++].trim(); if (!p) return nx(); const list = srcs(p); let u = 0;
         const play = () => { if (tok !== this.tok) return; const a = new Audio(list[u]); a.playbackRate = rate; this.aud = a; a.onended = nx;
-          const next = () => { if (tok !== this.tok) return; if (++u < list.length) play(); else { if (typeof toast === 'function') toast('No voice on this screen. Try Chrome on a phone or laptop'); fin(); } };
-          a.onerror = next; const pr = a.play(); if (pr && pr.catch) pr.catch(e => { if (e && e.name === 'NotAllowedError') { if (typeof toast === 'function') toast('Tap Listen again to start the sound'); fin(); } else next(); }); };
+          const next = () => { if (tok !== this.tok) return; if (++u < list.length) play(); else { if (!said.t) { said.t = 1; if (typeof toast === 'function') toast('No voice on this screen. Try Chrome on a phone or laptop'); } fin(); } };
+          a.onerror = next; const pr = a.play(); if (pr && pr.catch) pr.catch(e => { if (e && e.name === 'NotAllowedError') { if (!said.t) { said.t = 1; if (typeof toast === 'function') toast('Tap Listen again to start the sound'); } fin(); } else next(); }); };
         play();
       }; nx();
     };
+    /* first choice: our own recorded voice file (same sound on every device) */
+    const stat = (it, done, fail) => { const u = this.file(it.t); if (!u) return fail(); const a = new Audio(u); a.preload = 'auto'; this.aud = a; const r = it.rate ? Math.max(.6, Math.min(1, it.rate + .2)) : (this.slow ? .72 : 1); try { a.playbackRate = r; a.defaultPlaybackRate = r; if ('preservesPitch' in a) a.preservesPitch = true; if ('webkitPreservesPitch' in a) a.webkitPreservesPitch = true; } catch (e) { } let ended = false; a.onended = () => { if (ended) return; ended = true; if (tok === this.tok) done(); }; a.onerror = () => { if (ended) return; ended = true; if (tok === this.tok) fail(); };
+      const pr = a.play(); if (pr && pr.catch) pr.catch(e => { if (ended) return; ended = true; if (e && e.name === 'NotAllowedError') { if (!said.t) { said.t = 1; if (typeof toast === 'function') toast('Tap Listen again to start the sound'); } fin(); } else if (tok === this.tok) fail(); }); };
     const nativeOK = () => { try { return hasSS && speechSynthesis.getVoices().some(v => /^en/i.test(v.lang)) && !this.noNative; } catch (e) { return false; } };
     const speakNative = (it, done) => {
       let started = false, ended = false; const u = new SpeechSynthesisUtterance(this.clean(it.t)); u.lang = 'en-US'; u.rate = it.rate || (this.slow ? .62 : .9); const v = this.voice || (this.voice = this.pick()); if (v) u.voice = v;
@@ -5164,7 +5172,7 @@ const TTSX = {
       u.onstart = () => { started = true; }; u.onend = () => { if (ended) return; ended = true; done(); }; u.onerror = e => { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; bail(); };
       try { speechSynthesis.resume(); } catch (e) { } speechSynthesis.speak(u); setTimeout(() => { if (!started && !ended && tok === this.tok) bail(); }, 2500);
     };
-    const run = () => { const nx = () => { if (tok !== this.tok) return; if (i >= items.length) return fin(); const it = items[i++]; (nativeOK() ? speakNative : web)(it, nx); }; nx(); };
+    const run = () => { const nx = () => { if (tok !== this.tok) return; if (i >= items.length) return fin(); const it = items[i++]; stat(it, nx, () => (nativeOK() ? speakNative : web)(it, nx)); }; nx(); };
     if (hasSS && !speechSynthesis.getVoices().length) { let go = false; const f = () => { if (go) return; go = true; run(); }; try { speechSynthesis.onvoiceschanged = f; } catch (e) { } setTimeout(f, 700); } else setTimeout(run, 50);
   },
   btn(get, label) { const b = h('button', { class: 'listen', type: 'button' }, label); b.onclick = () => { if (b.classList.contains('on')) { this.stop(); return; } this.say(get(), b); }; return b; },
@@ -5179,6 +5187,7 @@ function wordAtPoint(x, y) {
   if (![...rg.getClientRects()].some(q => x >= q.left - 3 && x <= q.right + 3 && y >= q.top - 3 && y <= q.bottom + 3)) return null;
   const w = t.slice(a, b).replace(/^['’-]+|['’-]+$/g, ''); return w && /[A-Za-z]/.test(w) ? w : null;
 }
+try { TTSX.load(); } catch (e) { }
 /* unlock sound on the first touch (boards and phones block audio until a tap) */
 document.addEventListener('pointerdown', function u() { try { const a = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAABErAAABAAgAZGF0YQAAAAA='); a.volume = .01; a.play().catch(() => { }); } catch (e) { } document.removeEventListener('pointerdown', u, true); }, true);
 document.addEventListener('click', e => { if (!window.__solo && !document.querySelector('.qzg')) return; if (e.target.closest('button,select,textarea,input,a,.hear,.listen,.toast,.qzo,.qzm,.vw')) return; if (!e.target.closest('.qzg-q,.gd-story,.stoy-b,.srv')) return; const w = wordAtPoint(e.clientX, e.clientY); if (w) TTSX.say([w]); });
@@ -5677,7 +5686,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v134';
+const APP_V = 'cq-v135';
 /* keep a screen that stays open all day up to date: when a newer version exists and nothing is being played, reload quietly */
 if (/^https?:/.test(location.protocol)) {
   const chk = async () => { try { if (window.__solo || /#\/q\//.test(location.hash) || document.querySelector('.sbrand,.spick,.scard')) return;  const t = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()), m = /const V='([^']+)'/.exec(t); if (m && m[1] !== APP_V && !document.querySelector('.qzg,.pv,#modal-root .mk,#modal-root .modal')) location.reload(); } catch (e) { } };
@@ -6080,7 +6089,7 @@ async function soloBoot(code) { window.__solo = true;
     if (!cls) { const chk = () => upd(); inp.oninput = chk; chk(); inp.onkeydown = e => { if (e.key === 'Enter') go.click(); }; }
   }
 
-  const qSpeech = (n, q) => { const a = ['Question ' + n + '.', q.t], L = 'ABCDEF'; const ty = q.type || 'mc'; if (ty === 'two') { q.parts.forEach((p, j) => { a.push('Part ' + 'AB'[j] + '. ' + p.q); p.o.forEach((t, k) => a.push(L[k] + '. ' + t)); }); return a; } if (ty === 'multi') { a.push('Choose ' + q.n + ' answers.'); q.o.forEach((t, k) => a.push(L[k] + '. ' + t)); return a; } if (ty === 'pick') { a.push('Tap the right words.'); q.words.forEach(w => a.push(w)); return a; } if (ty === 'match') { a.push('Match each one. Choose from: ' + [...new Set(q.right)].join('. ')); q.left.forEach(t => a.push(t)); } else if (ty === 'order') { a.push('Put these in order.'); q.items.forEach(t => a.push(t)); } else if (q.o) q.o.forEach((t, k) => { const sy = qOptSay(t); if (sy) a.push(L[k] + '. ' + sy); }); return a; };
+  const qSpeech = (n, q) => { const a = ['Question ' + n + '.', q.t], L = 'ABCDEF'; const ty = q.type || 'mc'; if (ty === 'two') { q.parts.forEach((p, j) => { a.push('Part ' + 'AB'[j] + '. ' + p.q); p.o.forEach((t, k) => a.push(L[k] + '. ' + t)); }); return a; } if (ty === 'multi') { a.push('Choose ' + q.n + ' answers.'); q.o.forEach((t, k) => a.push(L[k] + '. ' + t)); return a; } if (ty === 'pick') { a.push('Tap the right words.'); q.words.forEach(w => a.push(w)); return a; } if (ty === 'match') { a.push('Match each one. Choose from:'); [...new Set(q.right)].forEach(r => a.push(r)); q.left.forEach(t => a.push(t)); } else if (ty === 'order') { a.push('Put these in order.'); q.items.forEach(t => a.push(t)); } else if (q.o) q.o.forEach((t, k) => { const sy = qOptSay(t); if (sy) a.push(L[k] + '. ' + sy); }); return a; };
   function ask() {
     clearInterval(st.timer); TTSX.stop();
     const i = st.i, q = Q[i], ty = q.type || 'mc', tiles = !!q.o, last = i === Q.length - 1;
