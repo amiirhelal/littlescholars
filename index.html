@@ -1405,6 +1405,8 @@ body.viewonly .ib[title="Delete"],body.viewonly .ib[title="Edit"],body.viewonly 
 .qsect{background:#E6EEFF;color:#1B2150;border-radius:16px;padding:12px 16px;margin:0 0 14px;text-align:left;font-family:"Plus Jakarta Sans",Candara,sans-serif;font-size:clamp(15px,1.5vw,19px);line-height:1.45;font-weight:500}
 .qsect .qs-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}.qsect .qs-h b{font-size:1.05em;font-weight:800;flex:1 1 auto}
 .qsect p{margin:0 0 6px}.qsect p:last-child{margin-bottom:0}
+
+select.listen.vsel{appearance:auto;-webkit-appearance:menulist;padding:8px 10px;font:inherit;font-weight:800;max-width:100%;cursor:pointer}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -4793,7 +4795,7 @@ function gGo(i, rev) {
   if (ty === 'gap') { const parts = q.t.split(/_{3,}/); qt = []; parts.forEach((p, k) => { qt.push(p); if (k < parts.length - 1) { const sp2 = h('span', { class: 'gapb' }, ''); if (k === 0) G.gapEl = sp2; qt.push(sp2); } }); if (parts.length < 2) { qt.push(' '); qt.push(G.gapEl = h('span', { class: 'gapb' }, '')); } }
   const tm = G.mode === 'team' && G.turns && sp ? G.teams[sp.t] : null, who = G.mode === 'seat' ? sp : tm ? sp.sid : null;
   const qbox = h('div', { class: 'qzg-q' }, qSectEl(G.quiz, G.i), h('div', { class: 'qtype' }, QTYPES.find(v => v[0] === ty)[1] + (q.lv ? ' · ' + QLV[q.lv] : '')),
-    who ? h('div', { class: 'turn', style: tm ? { background: tm.color } : null }, qAv(who), G.nm(who) + '’s turn' + (tm ? ' · ' + tm.name : '')) : null, h('div', null, qt), qShowEl(q), TTSX.ok ? h('div', { class: 'abar' }, TTSX.btn(() => [q.t, ...(qTiles(q) ? q.o.map(qOptSay).filter(Boolean) : [])], 'Listen to question')) : null, G.why = h('div', { class: 'why hide' }, q.why || ''));
+    who ? h('div', { class: 'turn', style: tm ? { background: tm.color } : null }, qAv(who), G.nm(who) + '’s turn' + (tm ? ' · ' + tm.name : '')) : null, h('div', null, qt), qShowEl(q), TTSX.ok ? h('div', { class: 'abar' }, TTSX.btn(() => [q.t, ...(qTiles(q) ? q.o.map(qOptSay).filter(Boolean) : [])], 'Listen to question'), TTSX.slowBtn()) : null, G.why = h('div', { class: 'why hide' }, q.why || ''));
   G.fb = h('div', { class: 'qz-fb hide' });
   G.ctl = h('div', { class: 'qzg-ctl' });
   G.who = h('div', { class: 'qzg-who' });
@@ -5152,7 +5154,11 @@ function qSectEl(doc, i) {
 }
 /* read-aloud (same idea as the practice packs): speak lists of lines, slow voice, tap any word to hear it */
 const TTSX = {
-  ok: true, slow: false, voice: null, tok: 0,
+  ok: true, voice: null, tok: 0,
+  STY: { normal: { n: 'Normal', r: 1, p: 1, gap: 0 }, slow: { n: 'Slow', r: .8, p: 1, gap: 250 }, kids: { n: 'Kids (friendly)', r: .88, p: 1.25, gap: 450 }, kidsslow: { n: 'Kids (very slow)', r: .72, p: 1.25, gap: 800 }, adult: { n: 'Adults (calm)', r: .95, p: .9, gap: 0 } },
+  get style() { let k = this._st; if (!k) { try { k = localStorage.getItem('cq_voice'); } catch (e) { } } return this.STY[k] ? k : 'normal'; },
+  get sty() { return this.STY[this.style]; },
+  setStyle(k) { if (!this.STY[k]) return; this._st = k; try { localStorage.setItem('cq_voice', k); } catch (e) { } document.querySelectorAll('select.vsel').forEach(e => { e.value = k; }); },
   clean: t => String(t == null ? '' : t).replace(/_{2,}/g, ' blank ').replace(/<[^>]+>/g, ' ').replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim(),
   /* self-hosted voice files (tts/<hash>.mp3): work on every device, even where the school blocks outside sites or the screen has no built-in voice */
   hash(t) { const f = (s, h, p) => { for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, p) >>> 0; } return h; }; let s = t; try { s = unescape(encodeURIComponent(t)); } catch (e) { } return (f(s, 0x811c9dc5, 16777619)).toString(16).padStart(8, '0') + (f(s, 0x9747b28c, 0x85ebca6b)).toString(16).padStart(8, '0'); },
@@ -5167,7 +5173,7 @@ const TTSX = {
     const fin = () => { if (btn) btn.classList.remove('on'); };
     /* fallback: online voice played as audio, used when the screen has no built-in voice */
     const web = (it, done) => {
-      const txt = this.clean(it.t), parts = txt.match(/[^.!?;:]{1,170}(?:[.!?;:]+|$)|\S+/g) || [txt]; let k = 0; const rate = it.rate ? Math.max(.6, Math.min(1, it.rate + .2)) : (this.slow ? .7 : 1);
+      const txt = this.clean(it.t), parts = txt.match(/[^.!?;:]{1,170}(?:[.!?;:]+|$)|\S+/g) || [txt]; let k = 0; const rate = it.rate ? Math.max(.6, Math.min(1, it.rate + .2)) : Math.max(.6, this.sty.r);
       const srcs = p => ['https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=' + encodeURIComponent(p), 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=en&q=' + encodeURIComponent(p), 'https://api.streamelements.com/kappa/v2/speech?voice=Brian&text=' + encodeURIComponent(p)];
       const nx = () => { if (tok !== this.tok) return; if (k >= parts.length) return done(); const p = parts[k++].trim(); if (!p) return nx(); const list = srcs(p); let u = 0;
         const play = () => { if (tok !== this.tok) return; const a = new Audio(list[u]); a.playbackRate = rate; this.aud = a; a.onended = nx;
@@ -5177,20 +5183,20 @@ const TTSX = {
       }; nx();
     };
     /* first choice: our own recorded voice file (same sound on every device) */
-    const stat = (it, done, fail) => { const u = this.file(it.t); if (!u) return fail(); const a = new Audio(u); a.preload = 'auto'; this.aud = a; const r = it.rate ? Math.max(.6, Math.min(1, it.rate + .2)) : (this.slow ? .72 : 1); try { a.playbackRate = r; a.defaultPlaybackRate = r; if ('preservesPitch' in a) a.preservesPitch = true; if ('webkitPreservesPitch' in a) a.webkitPreservesPitch = true; } catch (e) { } let ended = false; a.onended = () => { if (ended) return; ended = true; if (tok === this.tok) done(); }; a.onerror = () => { if (ended) return; ended = true; if (tok === this.tok) fail(); };
+    const stat = (it, done, fail) => { const u = this.file(it.t); if (!u) return fail(); const a = new Audio(u); a.preload = 'auto'; this.aud = a; const r = it.rate ? Math.max(.6, Math.min(1, it.rate + .2)) : Math.max(.6, this.sty.r); try { a.playbackRate = r; a.defaultPlaybackRate = r; if ('preservesPitch' in a) a.preservesPitch = true; if ('webkitPreservesPitch' in a) a.webkitPreservesPitch = true; } catch (e) { } let ended = false; a.onended = () => { if (ended) return; ended = true; if (tok === this.tok) done(); }; a.onerror = () => { if (ended) return; ended = true; if (tok === this.tok) fail(); };
       const pr = a.play(); if (pr && pr.catch) pr.catch(e => { if (ended) return; ended = true; if (e && e.name === 'NotAllowedError') { if (!said.t) { said.t = 1; if (typeof toast === 'function') toast('Tap Listen again to start the sound'); } fin(); } else if (tok === this.tok) fail(); }); };
     const nativeOK = () => { try { return hasSS && speechSynthesis.getVoices().some(v => /^en/i.test(v.lang)) && !this.noNative; } catch (e) { return false; } };
     const speakNative = (it, done) => {
-      let started = false, ended = false; const u = new SpeechSynthesisUtterance(this.clean(it.t)); u.lang = 'en-US'; u.rate = it.rate || (this.slow ? .62 : .9); const v = this.voice || (this.voice = this.pick()); if (v) u.voice = v;
+      let started = false, ended = false; const u = new SpeechSynthesisUtterance(this.clean(it.t)); u.lang = 'en-US'; u.rate = it.rate || Math.max(.5, this.sty.r * .9); u.pitch = this.sty.p; const v = this.voice || (this.voice = this.pick()); if (v) u.voice = v;
       const bail = () => { if (ended) return; ended = true; this.noNative = true; try { speechSynthesis.cancel(); } catch (e) { } if (tok === this.tok) web(it, done); };
       u.onstart = () => { started = true; }; u.onend = () => { if (ended) return; ended = true; done(); }; u.onerror = e => { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; bail(); };
       try { speechSynthesis.resume(); } catch (e) { } speechSynthesis.speak(u); setTimeout(() => { if (!started && !ended && tok === this.tok) bail(); }, 2500);
     };
-    const run = () => { const nx = () => { if (tok !== this.tok) return; if (i >= items.length) return fin(); const it = items[i++]; stat(it, nx, () => (nativeOK() ? speakNative : web)(it, nx)); }; nx(); };
+    const run = () => { const nx = () => { if (tok !== this.tok) return; if (i >= items.length) return fin(); const it = items[i++], nxg = () => { const g = this.sty.gap; if (g && i < items.length) setTimeout(nx, g); else nx(); }; stat(it, nxg, () => (nativeOK() ? speakNative : web)(it, nxg)); }; nx(); };
     if (hasSS && !speechSynthesis.getVoices().length) { let go = false; const f = () => { if (go) return; go = true; run(); }; try { speechSynthesis.onvoiceschanged = f; } catch (e) { } setTimeout(f, 700); } else setTimeout(run, 50);
   },
   btn(get, label) { const b = h('button', { class: 'listen', type: 'button' }, label); b.onclick = () => { if (b.classList.contains('on')) { this.stop(); return; } this.say(get(), b); }; return b; },
-  slowBtn() { const b = h('button', { class: 'listen', type: 'button', 'aria-pressed': String(this.slow) }, 'Slow voice: ' + (this.slow ? 'on' : 'off')); b.onclick = () => { this.slow = !this.slow; b.textContent = 'Slow voice: ' + (this.slow ? 'on' : 'off'); b.setAttribute('aria-pressed', this.slow); b.classList.toggle('on', this.slow); }; return b; },
+  slowBtn() { const sel = h('select', { class: 'listen vsel', 'aria-label': 'Voice style' }, Object.keys(this.STY).map(k => h('option', { value: k }, 'Voice: ' + this.STY[k].n))); sel.value = this.style; sel.onchange = () => { this.setStyle(sel.value); try { sel.blur(); } catch (e) { } }; return sel; },
   stopBtn() { const b = h('button', { class: 'listen', type: 'button' }, 'Stop'); b.onclick = () => this.stop(); return b; },
   hear(t) { const s = h('i', { class: 'hear', role: 'button', tabindex: 0, 'aria-label': 'Hear this', html: icon('sound') }); s.onclick = e => { e.stopPropagation(); this.say([t]); }; s.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); this.say([t]); } }; return s; }
 };
@@ -5700,7 +5706,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v136';
+const APP_V = 'cq-v137';
 /* keep a screen that stays open all day up to date: when a newer version exists and nothing is being played, reload quietly */
 if (/^https?:/.test(location.protocol)) {
   const chk = async () => { try { if (window.__solo || /#\/q\//.test(location.hash) || document.querySelector('.sbrand,.spick,.scard')) return;  const t = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()), m = /const V='([^']+)'/.exec(t); if (m && m[1] !== APP_V && !document.querySelector('.qzg,.pv,#modal-root .mk,#modal-root .modal')) location.reload(); } catch (e) { } };
@@ -6187,7 +6193,7 @@ async function soloBoot(code) { window.__solo = true;
     const card = (i, q, body) => {
       const f = h('div', { class: 'pk-fb', 'aria-live': 'polite' });
       const c = h('div', { class: 'pk-card pk-q' }, h('div', { class: 'qh' }, h('div', { class: 'qn' }, i + 1), h('div', { class: 'qt' }, q.t, q.skill && skn[q.skill] ? h('span', { class: 'tag t' + q.skill }, skn[q.skill]) : null)),
-        TTSX.ok ? h('div', { class: 'pk-ls' }, TTSX.btn(() => qSpeech(i + 1, q), 'Listen to question')) : null, body, f);
+        TTSX.ok ? h('div', { class: 'pk-ls' }, TTSX.btn(() => qSpeech(i + 1, q), 'Listen to question'), TTSX.slowBtn()) : null, body, f);
       return { c, f };
     };
     const mcQ = (i, q) => {
