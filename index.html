@@ -5709,7 +5709,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v139';
+const APP_V = 'cq-v140';
 /* keep a screen that stays open all day up to date: when a newer version exists and nothing is being played, reload quietly */
 if (/^https?:/.test(location.protocol)) {
   const chk = async () => { try { if (window.__solo || /#\/q\//.test(location.hash) || document.querySelector('.sbrand,.spick,.scard')) return;  const t = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()), m = /const V='([^']+)'/.exec(t); if (m && m[1] !== APP_V && !document.querySelector('.qzg,.pv,#modal-root .mk,#modal-root .modal')) location.reload(); } catch (e) { } };
@@ -6009,8 +6009,9 @@ async function soloBoot(code) { window.__solo = true;
   const psave = o => { try { localStorage.setItem(pkey(), JSON.stringify(Object.assign({ t: Date.now() }, o))); } catch (e) { } };
   const pclear = () => { try { localStorage.removeItem(pkey()); } catch (e) { } };
   const seen = () => { try { return !!localStorage.getItem(DK); } catch (e) { return false; } };
-  const mark = () => { pclear(); if (A && A.kind !== 'class') try { localStorage.setItem(DK, '1'); } catch (e) { } };
+  const mark = () => { pclear(); if (A && A.kind !== 'class') try { localStorage.setItem(DK, String(Date.now())); } catch (e) { } };
   if (!A || A.error === 'notfound') return msg('Quiz not found', 'This link is not right. Ask your teacher for a new one.');
+  if (A.kind !== 'class' && seen()) { let alive = true; try { const v = +(localStorage.getItem(DK) || 0); alive = await rpc('asg_alive', { p_code: code, p_since: v > 1e12 ? v : 0 }); } catch (e) { alive = true; } if (alive === false) { try { localStorage.removeItem(DK); } catch (e) { } } }
   if (A.kind !== 'class' && seen()) return msg('Already done', 'You already finished this quiz on this device. If you need another try, ask your teacher for a second chance.');
   if (A.error === 'closed') return msg('This quiz is closed', 'Your teacher has closed it. Ask them if you still need to take it.');
   document.title = A.title + ' · Little Scholars';
