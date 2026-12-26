@@ -1028,7 +1028,7 @@ html{--vx:0px}html[data-nav=fwd]{--vx:36px}html[data-nav=back]{--vx:-36px}
 .smrow span,.sord .qzm span{min-width:0}
 .smrow .hear{background:#E7EBFB;color:#2B3FC2;width:28px;height:28px;margin-left:6px;vertical-align:middle}.qzm .hear{background:rgba(0,0,0,.08);color:inherit}
 
-.qzg.solo .qzo-grid{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}.qzg.solo .qzo{min-width:0}.qzg.solo .qzo span{min-width:0;flex:1 1 auto;overflow-wrap:break-word}
+.qzg.solo .qzo-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.qzg.solo .qzo{min-width:0}.qzg.solo .qzo span{min-width:0;flex:1 1 auto;overflow-wrap:break-word;word-break:normal;hyphens:manual}
 .listen{font-family:inherit}
 @media(max-width:620px){.qzg.solo .qzo-grid,.qzg.solo .qzo-grid.n2,.qzg.solo .qzo-grid.n3,.qzg.solo .qzo-grid.n4{grid-template-columns:1fr}.qzg.solo .qzo{padding:12px 14px;gap:10px;min-height:64px;font-size:clamp(17px,4.6vw,22px)}.qzg.solo .qzo b{width:38px;height:38px;font-size:20px}}
 
@@ -5709,7 +5709,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v138';
+const APP_V = 'cq-v139';
 /* keep a screen that stays open all day up to date: when a newer version exists and nothing is being played, reload quietly */
 if (/^https?:/.test(location.protocol)) {
   const chk = async () => { try { if (window.__solo || /#\/q\//.test(location.hash) || document.querySelector('.sbrand,.spick,.scard')) return;  const t = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()), m = /const V='([^']+)'/.exec(t); if (m && m[1] !== APP_V && !document.querySelector('.qzg,.pv,#modal-root .mk,#modal-root .modal')) location.reload(); } catch (e) { } };
