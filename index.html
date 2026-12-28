@@ -4256,7 +4256,7 @@ function qNormQ(x) {
 /* picture prompts, captions and level labels for picture games */
 const QLV = { 1: 'Level 1 · Warm-up', 2: 'Level 2 · Power-up', 3: 'Boss level · double points' };
 const qMini = hi => { const dim = '#6b78c8', on = '#ffd23f', bar = (y, hh) => `<rect x="26" y="${y}" width="68" height="7" rx="3.5" fill="${hh ? on : dim}"/>`; return `<svg viewBox="0 0 120 130" aria-hidden="true"><rect x="4" y="4" width="112" height="122" rx="12" fill="#1a2370" stroke="#8fa0ff" stroke-width="2"/><rect x="34" y="14" width="52" height="11" rx="5" fill="${hi === 'title' ? on : dim}"/><rect x="18" y="33" width="84" height="35" rx="8" fill="none" stroke="${hi === 'stanza' ? on : 'none'}" stroke-width="3" stroke-dasharray="6 4"/>${bar(40, hi === 'line' || hi === 'stanza')}${bar(54, hi === 'stanza')}${bar(86, false)}${bar(100, false)}</svg>`; };
-const qOptSay = t => /^\[\[/.test(t) ? '' : String(t).includes('|') ? String(t).split('|')[1] : /[A-Za-z0-9]/.test(t) ? t : '';
+const qOptSay = t => /^\[\[/.test(t) ? '' : String(t).includes('|') ? String(t).split('|')[1] : /[A-Za-z0-9\u0600-\u06FF]/.test(t) ? t : '';
 function qOptNode(t) {
   const m = /^\[\[(title|stanza|line)\]\]$/.exec(t); if (m) return h('span', { class: 'qmini', html: qMini(m[1]) });
   if (String(t).includes('|')) { const [e, c] = String(t).split('|'); return h('span', { class: 'qemo' }, e, h('small', { class: 'qcap' }, c)); }
@@ -4808,7 +4808,7 @@ function gGo(i, rev) {
   if (ty === 'gap') { const parts = q.t.split(/_{3,}/); qt = []; parts.forEach((p, k) => { qt.push(p); if (k < parts.length - 1) { const sp2 = h('span', { class: 'gapb' }, ''); if (k === 0) G.gapEl = sp2; qt.push(sp2); } }); if (parts.length < 2) { qt.push(' '); qt.push(G.gapEl = h('span', { class: 'gapb' }, '')); } }
   const tm = G.mode === 'team' && G.turns && sp ? G.teams[sp.t] : null, who = G.mode === 'seat' ? sp : tm ? sp.sid : null;
   const qbox = h('div', { class: 'qzg-q' }, qSectEl(G.quiz, G.i), h('div', { class: 'qtype' }, QTYPES.find(v => v[0] === ty)[1] + (q.lv ? ' · ' + QLV[q.lv] : '')),
-    who ? h('div', { class: 'turn', style: tm ? { background: tm.color } : null }, qAv(who), G.nm(who) + '’s turn' + (tm ? ' · ' + tm.name : '')) : null, h('div', null, qt), qShowEl(q), TTSX.ok && !qAr(q.t) ? h('div', { class: 'abar' }, TTSX.btn(() => [q.t, ...(qTiles(q) ? q.o.map(qOptSay).filter(Boolean) : [])], 'Listen to question'), TTSX.slowBtn()) : null, qHintEl(q), G.why = h('div', { class: 'why hide' }, q.why || ''));
+    who ? h('div', { class: 'turn', style: tm ? { background: tm.color } : null }, qAv(who), G.nm(who) + '’s turn' + (tm ? ' · ' + tm.name : '')) : null, h('div', null, qt), qShowEl(q), TTSX.ok ? h('div', { class: 'abar' }, TTSX.btn(() => [q.t, ...(qTiles(q) ? q.o.map(qOptSay).filter(Boolean) : [])], 'Listen to question'), TTSX.slowBtn()) : null, qHintEl(q), G.why = h('div', { class: 'why hide' }, q.why || ''));
   G.fb = h('div', { class: 'qz-fb hide' });
   G.ctl = h('div', { class: 'qzg-ctl' });
   G.who = h('div', { class: 'qzg-who' });
@@ -5164,7 +5164,7 @@ function qSectEl(doc, i) {
     if (!doc || doc.pack || !Array.isArray(doc.sect) || !doc.sect.length) return null;
     let cur = null; doc.sect.forEach(v => { if (v && v.at <= i && (!cur || v.at >= cur.at)) cur = v; }); if (!cur || !String(cur.s || '').trim()) return null;
     const paras = String(cur.s).split(/\n+/).map(v => v.trim()).filter(Boolean);
-    return h('div', { class: 'qsect' }, h('div', { class: 'qs-h' }, h('b', null, cur.t || 'Learn first'), typeof TTSX !== 'undefined' && TTSX.ok && !qAr(cur.s) ? TTSX.btn(() => [cur.t, ...paras].filter(Boolean), 'Listen') : null), paras.map(p => h('p', null, p)));
+    return h('div', { class: 'qsect' }, h('div', { class: 'qs-h' }, h('b', null, cur.t || 'Learn first'), typeof TTSX !== 'undefined' && TTSX.ok ? TTSX.btn(() => [cur.t, ...paras].filter(Boolean), 'Listen') : null), paras.map(p => h('p', null, p)));
   } catch (e) { return null; }
 }
 /* read-aloud (same idea as the practice packs): speak lists of lines, slow voice, tap any word to hear it */
@@ -5207,7 +5207,8 @@ const TTSX = {
       u.onstart = () => { started = true; }; u.onend = () => { if (ended) return; ended = true; done(); }; u.onerror = e => { if (e && (e.error === 'interrupted' || e.error === 'canceled')) return; bail(); };
       try { speechSynthesis.resume(); } catch (e) { } speechSynthesis.speak(u); setTimeout(() => { if (!started && !ended && tok === this.tok) bail(); }, 2500);
     };
-    const run = () => { const nx = () => { if (tok !== this.tok) return; if (i >= items.length) return fin(); const it = items[i++], nxg = () => { const g = this.sty.gap; if (g && i < items.length) setTimeout(nx, g); else nx(); }; stat(it, nxg, () => (nativeOK() ? speakNative : web)(it, nxg)); }; nx(); };
+    const speakAr = (it, done) => { try { const u = new SpeechSynthesisUtterance(this.clean(it.t).replace(/\.{2,}/g, ' ، ')); u.lang = 'ar-SA'; const v = speechSynthesis.getVoices().find(x => /^ar/i.test(x.lang)); if (v) u.voice = v; u.rate = .8; u.onend = () => done(); u.onerror = () => done(); speechSynthesis.speak(u); } catch (e) { done(); } };
+    const run = () => { const nx = () => { if (tok !== this.tok) return; if (i >= items.length) return fin(); const it = items[i++], nxg = () => { const g = this.sty.gap; if (g && i < items.length) setTimeout(nx, g); else nx(); }; stat(it, nxg, () => qAr(it.t) ? speakAr(it, nxg) : (nativeOK() ? speakNative : web)(it, nxg)); }; nx(); };
     if (hasSS && !speechSynthesis.getVoices().length) { let go = false; const f = () => { if (go) return; go = true; run(); }; try { speechSynthesis.onvoiceschanged = f; } catch (e) { } setTimeout(f, 700); } else setTimeout(run, 50);
   },
   btn(get, label) { const b = h('button', { class: 'listen', type: 'button' }, label); b.onclick = () => { if (b.classList.contains('on')) { this.stop(); return; } this.say(get(), b); }; return b; },
@@ -5731,7 +5732,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v143';
+const APP_V = 'cq-v144';
 /* keep a screen that stays open all day up to date: when a newer version exists and nothing is being played, reload quietly */
 if (/^https?:/.test(location.protocol)) {
   const chk = async () => { try { if (window.__solo || /#\/q\//.test(location.hash) || document.querySelector('.sbrand,.spick,.scard')) return;  const t = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()), m = /const V='([^']+)'/.exec(t); if (m && m[1] !== APP_V && !document.querySelector('.qzg,.pv,#modal-root .mk,#modal-root .modal')) location.reload(); } catch (e) { } };
@@ -6135,7 +6136,7 @@ async function soloBoot(code) { window.__solo = true;
     if (!cls) { const chk = () => upd(); inp.oninput = chk; chk(); inp.onkeydown = e => { if (e.key === 'Enter') go.click(); }; }
   }
 
-  const qSpeech = (n, q) => { const a = ['Question ' + n + '.', q.t], L = 'ABCDEF'; const ty = q.type || 'mc'; if (ty === 'two') { q.parts.forEach((p, j) => { a.push('Part ' + 'AB'[j] + '. ' + p.q); p.o.forEach((t, k) => a.push(L[k] + '. ' + t)); }); return a; } if (ty === 'multi') { a.push('Choose ' + q.n + ' answers.'); q.o.forEach((t, k) => a.push(L[k] + '. ' + t)); return a; } if (ty === 'pick') { a.push('Tap the right words.'); q.words.forEach(w => a.push(w)); return a; } if (ty === 'match') { a.push('Match each one. Choose from:'); [...new Set(q.right)].forEach(r => a.push(r)); q.left.forEach(t => a.push(t)); } else if (ty === 'order') { a.push('Put these in order.'); q.items.forEach(t => a.push(t)); } else if (q.o) q.o.forEach((t, k) => { const sy = qOptSay(t); if (sy) a.push(L[k] + '. ' + sy); }); return a; };
+  const qSpeech = (n, q) => { if (qAr(q.t)) return [q.t, ...(q.o || []).map(qOptSay).filter(Boolean)]; const a = ['Question ' + n + '.', q.t], L = 'ABCDEF'; const ty = q.type || 'mc'; if (ty === 'two') { q.parts.forEach((p, j) => { a.push('Part ' + 'AB'[j] + '. ' + p.q); p.o.forEach((t, k) => a.push(L[k] + '. ' + t)); }); return a; } if (ty === 'multi') { a.push('Choose ' + q.n + ' answers.'); q.o.forEach((t, k) => a.push(L[k] + '. ' + t)); return a; } if (ty === 'pick') { a.push('Tap the right words.'); q.words.forEach(w => a.push(w)); return a; } if (ty === 'match') { a.push('Match each one. Choose from:'); [...new Set(q.right)].forEach(r => a.push(r)); q.left.forEach(t => a.push(t)); } else if (ty === 'order') { a.push('Put these in order.'); q.items.forEach(t => a.push(t)); } else if (q.o) q.o.forEach((t, k) => { const sy = qOptSay(t); if (sy) a.push(L[k] + '. ' + sy); }); return a; };
   function ask() {
     clearInterval(st.timer); TTSX.stop();
     const i = st.i, q = Q[i], ty = q.type || 'mc', tiles = !!q.o, last = i === Q.length - 1;
@@ -6164,7 +6165,7 @@ async function soloBoot(code) { window.__solo = true;
     }
     const sound = h('button', { class: 'qb', html: icon(SND.muted ? 'mute' : 'sound'), 'aria-label': 'Sound', onclick: e => { SND.muted = !SND.muted; e.currentTarget.innerHTML = icon(SND.muted ? 'mute' : 'sound'); } });
     const top = h('div', { class: 'qzg-top' }, brand(), h('span', { class: 'cnt' }, (i + 1) + ' / ' + Q.length), h('div', { class: 'prog' }, h('i', { style: { width: (i / Q.length * 100) + '%' } })), st.gm ? gmHud(st.gm, k => gmUse && gmUse(k)) : null, reveal ? h('span', { class: 'cnt' }, 'Score ' + st.ok) : null, h('div', { class: 'sp' }), HASG ? h('button', { class: 'qb', onclick: () => showGuide(GUIDE) }, 'Guide') : null, live() ? petWidget() : null, sound);
-    const qbox = h('div', { class: 'qzg-q' }, qSectEl(A, i), h('div', { class: 'qtype' }, typeLabel(ty) + (q.lv ? ' · ' + QLV[q.lv] : '')), h('div', null, qt), qShowEl(q), TTSX.ok && !qAr(q.t) ? h('div', { class: 'abar' }, TTSX.btn(() => qSpeech(i + 1, q), 'Listen to question'), TTSX.slowBtn()) : null, qHintEl(q), why);
+    const qbox = h('div', { class: 'qzg-q' }, qSectEl(A, i), h('div', { class: 'qtype' }, typeLabel(ty) + (q.lv ? ' · ' + QLV[q.lv] : '')), h('div', null, qt), qShowEl(q), TTSX.ok ? h('div', { class: 'abar' }, TTSX.btn(() => qSpeech(i + 1, q), 'Listen to question'), TTSX.slowBtn()) : null, qHintEl(q), why);
     const main = h('div', { class: 'qzg-main' }, qbox, ring, body, fb, ctl);
     if (!tiles) ctl.append(lockBtn);
     screen(top, h('div', { class: 'qzg-body' }, main), foot());
