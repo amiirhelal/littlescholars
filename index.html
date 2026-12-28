@@ -5736,7 +5736,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v145';
+const APP_V = 'cq-v146';
 /* keep a screen that stays open all day up to date: when a newer version exists and nothing is being played, reload quietly */
 if (/^https?:/.test(location.protocol)) {
   const chk = async () => { try { if (window.__solo || /#\/q\//.test(location.hash) || document.querySelector('.sbrand,.spick,.scard')) return;  const t = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()), m = /const V='([^']+)'/.exec(t); if (m && m[1] !== APP_V && !document.querySelector('.qzg,.pv,#modal-root .mk,#modal-root .modal')) location.reload(); } catch (e) { } };
@@ -6033,8 +6033,8 @@ async function soloBoot(code) { window.__solo = true;
   const PK = 'cq_prog_' + code + '_' + ((/[?&]r=(\d+)/.exec(location.hash) || [])[1] || '1') + '_';
   const pkey = () => PK + (st.sid || String(st.name || '').toLowerCase().replace(/\s+/g, ' ').trim());
   const pload = () => { try { const v = JSON.parse(localStorage.getItem(pkey()) || 'null'); return v && Date.now() - v.t < 14 * 864e5 ? v : null; } catch (e) { return null; } };
-  const psave = o => { try { localStorage.setItem(pkey(), JSON.stringify(Object.assign({ t: Date.now() }, o))); } catch (e) { } };
-  const pclear = () => { try { localStorage.removeItem(pkey()); } catch (e) { } };
+  const psave = o => { const d = Object.assign({ t: Date.now() }, o); try { localStorage.setItem(pkey(), JSON.stringify(d)); } catch (e) { } try { const p = rpc('asg_prog_save', { p_code: code, p_k: pkey(), p_data: d }); if (p && p.catch) p.catch(() => { }); } catch (e) { } };
+  const pclear = () => { try { localStorage.removeItem(pkey()); } catch (e) { } try { const p = rpc('asg_prog_clear', { p_code: code, p_k: pkey() }); if (p && p.catch) p.catch(() => { }); } catch (e) { } };
   const seen = () => { try { return !!localStorage.getItem(DK); } catch (e) { return false; } };
   const mark = () => { pclear(); if (A && A.kind !== 'class') try { localStorage.setItem(DK, String(Date.now())); } catch (e) { } };
   if (!A || A.error === 'notfound') return msg('Quiz not found', 'This link is not right. Ask your teacher for a new one.');
@@ -6120,7 +6120,7 @@ async function soloBoot(code) { window.__solo = true;
   function start() {
     const cls = A.kind === 'class', R = A.roster || [];
     const inp = h('input', { type: 'text', maxlength: 60, placeholder: 'Type your name', autocomplete: 'name', value: A.student || '', 'aria-label': 'Your name' });
-    const go = h('button', { class: 'qbig go', onclick: () => { if (cls) { const r = R.find(x => x.id === st.sid); if (!r) return; st.name = r.name; } else st.name = inp.value.trim(); if (!st.name) return; SND.unlock(); SND.tap(); const sv = pload(), usable = sv && ((sv.k === 'q' && !A.html && !A.pack && sv.i > 0 && sv.i < Q.length) || (sv.k === 'h' && A.html && sv.ev && sv.ev.length)), begin = res => { st.i = 0; st.ans = []; st.streak = 0; st.ok = 0; if (res && sv.k === 'q') { st.i = sv.i; st.ans = sv.ans || []; st.streak = sv.streak | 0; st.ok = sv.ok | 0; st.earn = sv.earn | 0; if (st.gm && sv.gm) Object.keys(sv.gm).forEach(k => { if (typeof st.gm[k] !== 'function') st.gm[k] = sv.gm[k]; }); } else pclear(); if (A.html) htmlPlay(res ? sv : null); else if (A.pack) packPlay(); else ask(); }; if (usable) askResume(sv, begin); else begin(false); } }, A.html ? 'Open the page' : A.pack ? 'Start the final round' : 'Start the quiz');
+    const go = h('button', { class: 'qbig go', onclick: async () => { if (cls) { const r = R.find(x => x.id === st.sid); if (!r) return; st.name = r.name; } else st.name = inp.value.trim(); if (!st.name) return; SND.unlock(); SND.tap(); let sv = pload(); if (!sv) { try { go.disabled = true; sv = await Promise.race([rpc('asg_prog_get', { p_code: code, p_k: pkey() }), new Promise(r => setTimeout(() => r(null), 2500))]); } catch (e) { sv = null; } go.disabled = false; } const usable = sv && ((sv.k === 'q' && !A.html && !A.pack && sv.i > 0 && sv.i < Q.length) || (sv.k === 'h' && A.html && sv.ev && sv.ev.length)), begin = res => { st.i = 0; st.ans = []; st.streak = 0; st.ok = 0; if (res && sv.k === 'q') { st.i = sv.i; st.ans = sv.ans || []; st.streak = sv.streak | 0; st.ok = sv.ok | 0; st.earn = sv.earn | 0; if (st.gm && sv.gm) Object.keys(sv.gm).forEach(k => { if (typeof st.gm[k] !== 'function') st.gm[k] = sv.gm[k]; }); } else pclear(); if (A.html) htmlPlay(res ? sv : null); else if (A.pack) packPlay(); else ask(); }; if (usable) askResume(sv, begin); else begin(false); } }, A.html ? 'Open the page' : A.pack ? 'Start the final round' : 'Start the quiz');
     let pick = null, readDone = !HASG;
     const canGo = () => readDone && (cls ? !!st.sid : !!inp.value.trim()), upd = () => { go.disabled = !canGo(); };
     const gbtn = h('button', { class: 'qbig gd-open', onclick: () => showGuide(GUIDE, { gate: !readDone, onReady: () => { readDone = true; gbtn.textContent = 'Read it again'; gbtn.classList.add('dn'); upd(); } }) }, 'Open the guide');
