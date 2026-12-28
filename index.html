@@ -1417,6 +1417,9 @@ select.listen.vsel{appearance:auto;-webkit-appearance:menulist;padding:8px 10px;
 .qzo span{min-width:0;overflow-wrap:break-word;word-break:normal;hyphens:manual}
 
 .stext textarea.sans{width:100%;padding:16px 18px;border-radius:18px;border:0;font:inherit;font-size:clamp(18px,2.2vw,26px);font-weight:600;text-align:left;color:#1B2150;box-shadow:0 6px 0 rgba(0,0,0,.2);resize:vertical;min-height:110px}.stext textarea.sans:focus{outline:4px solid #FFC83D}
+/* v143: Arabic content in quizzes */
+.arx{direction:rtl;text-align:right;unicode-bidi:plaintext;line-height:1.9;font-family:'Noto Naskh Arabic','Geeza Pro','Traditional Arabic','Segoe UI',Tahoma,serif}
+.qzo .arx,.qzo span.arx{text-align:center}
 </style></head><body>
 <div id="cqload" class="on" role="status" aria-live="polite" aria-label="Loading"><div class="lw"><i class="ring"></i><i class="ring r2"></i><div class="lo"><svg viewBox="14 22 312 296" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lsn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5BE8"/><stop offset="1" stop-color="#1B2682"/></linearGradient><linearGradient id="lsg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#FFC21A"/><stop offset="1" stop-color="#F29A00"/></linearGradient><linearGradient id="lsh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="lgr"><path d="M20 238h300l-16 28 16 28H20l16-28z"/></clipPath></defs><g class="lg-burst"><path d="M306.0 170.0L284.0 200.5L287.8 238.0L253.4 253.4L238.0 287.8L200.5 284.0L170.0 306.0L139.5 284.0L102.0 287.8L86.6 253.4L52.2 238.0L56.0 200.5L34.0 170.0L56.0 139.5L52.2 102.0L86.6 86.6L102.0 52.2L139.5 56.0L170.0 34.0L200.5 56.0L238.0 52.2L253.4 86.6L287.8 102.0L284.0 139.5z" fill="url(#lsg)"/></g><g class="lg-disc"><circle cx="170" cy="170" r="108" fill="url(#lsn)"/><circle cx="170" cy="170" r="108" fill="none" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><g transform="translate(106 82) scale(2)"><circle cx="32" cy="32" r="31" fill="#24349E"/><circle cx="32" cy="32" r="31" fill="none" stroke="#FFC83D" stroke-width="2.4"/><path d="M14 40q-4 9 3 15 3-6 5-12z" fill="#F0B13E"/><path d="M50 40q4 9-3 15-3-6-5-12z" fill="#F0B13E"/><ellipse cx="32" cy="41" rx="15.5" ry="16.5" fill="#FFE2A0"/><path d="M24 50q2 3 4 0M30 53q2 3 4 0M36 50q2 3 4 0" stroke="#F0B13E" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="24.5" cy="34" r="8" fill="#fff"/><circle cx="39.5" cy="34" r="8" fill="#fff"/><circle cx="25.6" cy="34.6" r="4" fill="#16205F"/><circle cx="38.4" cy="34.6" r="4" fill="#16205F"/><circle cx="26.9" cy="33.2" r="1.3" fill="#fff"/><circle cx="39.7" cy="33.2" r="1.3" fill="#fff"/><path d="M29.4 39.2h5.2L32 44.4z" fill="#FF9A1F"/><path d="M20.5 20.5v6.5q11.5 6.5 23 0v-6.5z" fill="#141B55"/><path d="M32 8.5 56 17.5 32 26.5 8 17.5z" fill="#1B2475"/><path d="M32 8.5 56 17.5 32 20 8 17.5z" fill="#2E3BA8"/><circle cx="32" cy="17.8" r="1.8" fill="#FFC83D"/><path d="M32 17.8 52 20.2v8" stroke="#FFC83D" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="30" r="2.6" fill="#FFC83D"/>
 </g></g><g class="lg-rib"><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="#fff"/><path d="M20 238h300l-16 28 16 28H20l16-28z" fill="none" stroke="#E3E8FA" stroke-width="2"/><text x="170" y="277" text-anchor="middle" style="font-family:'Baloo 2',sans-serif;font-weight:800" font-size="38" fill="url(#lsn)">Little Scholars</text><g clip-path="url(#lgr)"><rect class="lg-sheen" x="20" y="236" width="90" height="62" fill="url(#lsh)"/></g></g><path class="lg-tw" d="M268 52l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#fff"/></svg></div><span class="bar"><i></i></span></div></div>
@@ -4805,7 +4808,7 @@ function gGo(i, rev) {
   if (ty === 'gap') { const parts = q.t.split(/_{3,}/); qt = []; parts.forEach((p, k) => { qt.push(p); if (k < parts.length - 1) { const sp2 = h('span', { class: 'gapb' }, ''); if (k === 0) G.gapEl = sp2; qt.push(sp2); } }); if (parts.length < 2) { qt.push(' '); qt.push(G.gapEl = h('span', { class: 'gapb' }, '')); } }
   const tm = G.mode === 'team' && G.turns && sp ? G.teams[sp.t] : null, who = G.mode === 'seat' ? sp : tm ? sp.sid : null;
   const qbox = h('div', { class: 'qzg-q' }, qSectEl(G.quiz, G.i), h('div', { class: 'qtype' }, QTYPES.find(v => v[0] === ty)[1] + (q.lv ? ' · ' + QLV[q.lv] : '')),
-    who ? h('div', { class: 'turn', style: tm ? { background: tm.color } : null }, qAv(who), G.nm(who) + '’s turn' + (tm ? ' · ' + tm.name : '')) : null, h('div', null, qt), qShowEl(q), TTSX.ok ? h('div', { class: 'abar' }, TTSX.btn(() => [q.t, ...(qTiles(q) ? q.o.map(qOptSay).filter(Boolean) : [])], 'Listen to question'), TTSX.slowBtn()) : null, qHintEl(q), G.why = h('div', { class: 'why hide' }, q.why || ''));
+    who ? h('div', { class: 'turn', style: tm ? { background: tm.color } : null }, qAv(who), G.nm(who) + '’s turn' + (tm ? ' · ' + tm.name : '')) : null, h('div', null, qt), qShowEl(q), TTSX.ok && !qAr(q.t) ? h('div', { class: 'abar' }, TTSX.btn(() => [q.t, ...(qTiles(q) ? q.o.map(qOptSay).filter(Boolean) : [])], 'Listen to question'), TTSX.slowBtn()) : null, qHintEl(q), G.why = h('div', { class: 'why hide' }, q.why || ''));
   G.fb = h('div', { class: 'qz-fb hide' });
   G.ctl = h('div', { class: 'qzg-ctl' });
   G.who = h('div', { class: 'qzg-who' });
@@ -5155,12 +5158,13 @@ async function openAsgDetail(v) {
 
 /* topic explanation shown above the questions of a group (quiz.sect = [{at, t, s}]; the last section whose "at" is not after the question applies) */
 function qHintEl(q) { if (!q || !q.hint) return null; const box = h('div', { class: 'qhint hide' }, 'Hint: ' + q.hint); const b = h('button', { class: 'listen', type: 'button', 'aria-expanded': 'false', onclick: () => { const on = box.classList.toggle('hide') === false; b.setAttribute('aria-expanded', String(on)); b.textContent = on ? 'Hide hint' : 'Hint'; } }, 'Hint'); return h('div', { class: 'qhintw' }, b, box); }
+const qAr = s => /[\u0600-\u06FF]/.test(String(s || ''));
 function qSectEl(doc, i) {
   try {
     if (!doc || doc.pack || !Array.isArray(doc.sect) || !doc.sect.length) return null;
     let cur = null; doc.sect.forEach(v => { if (v && v.at <= i && (!cur || v.at >= cur.at)) cur = v; }); if (!cur || !String(cur.s || '').trim()) return null;
     const paras = String(cur.s).split(/\n+/).map(v => v.trim()).filter(Boolean);
-    return h('div', { class: 'qsect' }, h('div', { class: 'qs-h' }, h('b', null, cur.t || 'Learn first'), typeof TTSX !== 'undefined' && TTSX.ok ? TTSX.btn(() => [cur.t, ...paras].filter(Boolean), 'Listen') : null), paras.map(p => h('p', null, p)));
+    return h('div', { class: 'qsect' }, h('div', { class: 'qs-h' }, h('b', null, cur.t || 'Learn first'), typeof TTSX !== 'undefined' && TTSX.ok && !qAr(cur.s) ? TTSX.btn(() => [cur.t, ...paras].filter(Boolean), 'Listen') : null), paras.map(p => h('p', null, p)));
   } catch (e) { return null; }
 }
 /* read-aloud (same idea as the practice packs): speak lists of lines, slow voice, tap any word to hear it */
@@ -5369,6 +5373,16 @@ function openProgress(x, rs) {
     h('label', { class: 'pg-chk' }, h('input', { type: 'checkbox', checked: true, onchange: e => { marks = e.target.checked; } }), 'Show marks in the picture'));
   modal(x.title, h('div', null, body, bar), { size: 'mid', onclose: () => { if (changed) { const bx = $('#asgBox'); if (bx) loadAsg(bx); } }, footer: close => [h('button', { class: 'btn', onclick: close }, 'Close'), h('button', { class: 'btn', onclick: () => busy('Making picture', () => mk('save')) }, 'Save picture (PNG)'), h('button', { class: 'btn pri', onclick: () => busy('Making picture', () => mk('share')) }, 'Share')] });
 }
+
+/* Arabic text: show right-to-left automatically (quiz player and live play) */
+(function () {
+  try {
+    let pend = false;
+    const run = () => { pend = false; document.querySelectorAll('.qzg *').forEach(e => { if (e.dir || e.children.length || !e.textContent) return; if (qAr(e.textContent)) { e.dir = 'auto'; e.classList.add('arx'); } }); };
+    const sched = () => { if (!pend) { pend = true; (window.requestAnimationFrame || setTimeout)(run); } };
+    new MutationObserver(sched).observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) { }
+})();
 
 window.SB_R3=[["plead","I will plead with Dad to let me stay up late."],["offspring","A baby bird is the offspring of its parents."],["snatch","The seagull tried to snatch my sandwich."],["challenging","The puzzle was challenging, but I finished it."],["succeed","If you practice, you will succeed."],["history","We read about the history of our city."],["united","The team was united and played together."],["writer","The writer wrote a funny story."],["purchase","Dad will purchase a new bike for me."],["value","Good friends are of great value to me."],["dazzling","The fireworks were dazzling."],["scurry","Little mice scurry across the floor."],["feast","We had a big feast for Eid."],["moonlight","The lake shone in the moonlight."],["discover","Scientists discover new animals."],["exclaim","Children exclaim with joy when they see snow."],["public","The park is open to the public."],["record","I will record my voice on the tablet."],["worth","This book is worth reading."],["imagination","Use your imagination to draw a monster."],["mammal","A whale is a mammal, not a fish."],["remarkable","The boy made remarkable progress."],["explode","Be careful, the balloon might explode."],["heroes","Firefighters are heroes in our town."],["form","Please fill out this form."],["rules","We follow the rules in class."],["invent","I want to invent a flying car."],["system","Our solar system has eight planets."],["create","Let's create a poster together."]];window.SB_TB=[["journey","Our journey to the beach was long."],["mountain","We climbed the tall mountain."],["brilliant","That was a brilliant idea!"],["enormous","An elephant is enormous."],["curious","The curious kitten looked inside the box."],["treasure","The pirates hid the treasure."],["celebrate","We celebrate my birthday every year."],["courage","It takes courage to try something new."],["important","It is important to drink water."],["library","I borrow books from the school library."],["favorite","Blue is my favorite color."],["popular","Football is a popular game."],["vegetable","A carrot is a vegetable."],["beautiful","The garden is beautiful in spring."],["different","A cat and a dog are different animals."],["question","May I ask a question?"],["gentle","Be gentle with the baby kitten."],["powerful","A lion is a powerful animal."],["kingdom","The king lived in a big kingdom."],["special","Today is a special day for us."],["jungle","Monkeys live in the jungle."],["strange","I heard a strange noise last night."],["whisper","Please whisper in the library."],["surprise","We planned a surprise party for Mom."]];
 
@@ -5717,7 +5731,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v142';
+const APP_V = 'cq-v143';
 /* keep a screen that stays open all day up to date: when a newer version exists and nothing is being played, reload quietly */
 if (/^https?:/.test(location.protocol)) {
   const chk = async () => { try { if (window.__solo || /#\/q\//.test(location.hash) || document.querySelector('.sbrand,.spick,.scard')) return;  const t = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()), m = /const V='([^']+)'/.exec(t); if (m && m[1] !== APP_V && !document.querySelector('.qzg,.pv,#modal-root .mk,#modal-root .modal')) location.reload(); } catch (e) { } };
@@ -6150,7 +6164,7 @@ async function soloBoot(code) { window.__solo = true;
     }
     const sound = h('button', { class: 'qb', html: icon(SND.muted ? 'mute' : 'sound'), 'aria-label': 'Sound', onclick: e => { SND.muted = !SND.muted; e.currentTarget.innerHTML = icon(SND.muted ? 'mute' : 'sound'); } });
     const top = h('div', { class: 'qzg-top' }, brand(), h('span', { class: 'cnt' }, (i + 1) + ' / ' + Q.length), h('div', { class: 'prog' }, h('i', { style: { width: (i / Q.length * 100) + '%' } })), st.gm ? gmHud(st.gm, k => gmUse && gmUse(k)) : null, reveal ? h('span', { class: 'cnt' }, 'Score ' + st.ok) : null, h('div', { class: 'sp' }), HASG ? h('button', { class: 'qb', onclick: () => showGuide(GUIDE) }, 'Guide') : null, live() ? petWidget() : null, sound);
-    const qbox = h('div', { class: 'qzg-q' }, qSectEl(A, i), h('div', { class: 'qtype' }, typeLabel(ty) + (q.lv ? ' · ' + QLV[q.lv] : '')), h('div', null, qt), qShowEl(q), TTSX.ok ? h('div', { class: 'abar' }, TTSX.btn(() => qSpeech(i + 1, q), 'Listen to question'), TTSX.slowBtn()) : null, qHintEl(q), why);
+    const qbox = h('div', { class: 'qzg-q' }, qSectEl(A, i), h('div', { class: 'qtype' }, typeLabel(ty) + (q.lv ? ' · ' + QLV[q.lv] : '')), h('div', null, qt), qShowEl(q), TTSX.ok && !qAr(q.t) ? h('div', { class: 'abar' }, TTSX.btn(() => qSpeech(i + 1, q), 'Listen to question'), TTSX.slowBtn()) : null, qHintEl(q), why);
     const main = h('div', { class: 'qzg-main' }, qbox, ring, body, fb, ctl);
     if (!tiles) ctl.append(lockBtn);
     screen(top, h('div', { class: 'qzg-body' }, main), foot());
