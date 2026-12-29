@@ -4655,20 +4655,64 @@ function openQuizSetup(qid, hx) {
         if (st.mode === 'team' && ids.length < st.nt) return toast('You need at least one student per team');
         const teams = st.mode === 'team' ? Array.from({ length: st.nt }, (_, t) => ({ name: QTEAM[t][0], color: QTEAM[t][1], members: ids.filter(s => st.asg[s] === t) })) : null;
         if (hx) { close(); return startHtmlLive(hx, { mode: st.mode === 'team' ? 'team' : 'seat', ids, teams, pts: st.pts, cat: st.cat, cls: [...st.clss], secs: st.secs, gm: st.gm }); }
-        close(); startQuiz(quiz, { mode: st.mode === 'team' ? 'team' : 'seat', turns: st.mode === 'team', ids, teams, secs: st.secs, pts: st.pts, cat: st.cat, cls: [...st.clss], shuffleQ: st.shuffleQ, gm: st.gm });
+        close(); startQuizAsk(quiz, { mode: st.mode === 'team' ? 'team' : 'seat', turns: st.mode === 'team', ids, teams, secs: st.secs, pts: st.pts, cat: st.cat, cls: [...st.clss], shuffleQ: st.shuffleQ, gm: st.gm });
       }
     }, hx ? 'Start' : 'Start quiz')]
   });
   sync();
 }
 
+/* ---- live game: progress is kept so a stopped quiz can be continued or restarted ---- */
+const gHash = t => { let a = 5381; for (let i = 0; i < t.length; i++) a = ((a << 5) + a + t.charCodeAt(i)) | 0; return (a >>> 0).toString(36); };
+function gLiveKey(quiz, o) { return 'cqlive:' + gHash([quiz.id || quiz.title || '', o.mode, o.turns ? 'T' : '', [...o.ids].sort().join(','), o.teams ? o.teams.map(t => [...t.members].sort().join('.')).join('|') : ''].join('#')); }
+function gSnap() {
+  const d = { t: Date.now(), i: G.i, phase: G.phase === 'rev' ? 'rev' : 'ask', ord: G.ord, marks: G.marks.map(s => [...s]), sp: G.sp, spun: G.spun, pick: G.pick, shuf: G.shuf, paid: G.paid || null, queues: G.queues, last: G.last || null, n: G.qs.length };
+  if (G.gms) { d.gms = {}; Object.keys(G.gms).forEach(k => { const g = Object.assign({}, G.gms[k]); delete g.rivals; d.gms[k] = g; }); d.gmDone = [...G.gmDone]; }
+  return d;
+}
+function gSave() {
+  if (!G || G.over || !G.gkey || !G.ord) return;
+  try { const d = JSON.stringify(gSnap()); try { localStorage.setItem(G.gkey, d); } catch (e) { } const sb = window.__sb; if (sb) { const p = sb.rpc('asg_prog_save', { p_code: 'live', p_k: G.gkey, p_data: JSON.parse(d) }); if (p && p.then) p.then(() => { }, () => { }); } } catch (e) { }
+}
+function gClearSave(key) {
+  key = key || (G && G.gkey); if (!key) return;
+  try { localStorage.removeItem(key); } catch (e) { } try { const sb = window.__sb; if (sb) { const p = sb.rpc('asg_prog_clear', { p_code: 'live', p_k: key }); if (p && p.then) p.then(() => { }, () => { }); } } catch (e) { }
+}
+async function gLoadSave(key) {
+  let d = null; try { d = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { }
+  if (!d) { try { const sb = window.__sb; if (sb) { const r = await Promise.race([sb.rpc('asg_prog_get', { p_code: 'live', p_k: key }), new Promise(x => setTimeout(() => x(null), 2500))]); d = r && r.data ? r.data : null; } } catch (e) { d = null; } }
+  if (d && (!d.ord || !Array.isArray(d.ord) || Date.now() - (d.t || 0) > 14 * 864e5)) d = null;
+  return d;
+}
+/* start a live quiz; if the same quiz was stopped part-way with this class / student, ask: continue or start over */
+async function startQuizAsk(quiz, o) {
+  const key = gLiveKey(quiz, o), sv = await gLoadSave(key), total = quiz.q.filter(v => v.type !== 'two').length;
+  const answered = sv ? sv.marks.filter(m => m.length).length : 0;
+  if (!sv || sv.n !== total || (sv.i <= 0 && !answered && sv.phase !== 'rev')) { gClearSave(key); return startQuiz(quiz, o); }
+  const at = Math.min(sv.i + (sv.phase === 'rev' ? 2 : 1), total), n = Math.min(sv.i + 1, total);
+  const label = sv.phase === 'rev' ? `question ${Math.min(sv.i + 2, total)}` : `question ${n}`;
+  modal('You stopped this quiz', h('div', null, h('p', null, `${quiz.title} was stopped at ${sv.phase === 'rev' ? 'the answer to ' : ''}question ${n} of ${total}.`), h('p', { class: 'hint' }, 'Points already earned stay as they are. Continue where you left off, or start again from question 1.')), {
+    size: 'sm', sticky: true,
+    footer: close => [h('button', { class: 'btn', onclick: () => { close(); gClearSave(key); startQuiz(quiz, o); } }, 'Start over'), h('button', { class: 'btn pri', onclick: () => { close(); startQuiz(quiz, Object.assign({}, o, { resume: sv, shuffleQ: !!(sv.ord && sv.ord.some((v, k) => k && v < sv.ord[k - 1])) })); } }, 'Continue from question ' + n)]
+  });
+}
 /* ---- the live game ---- */
 function startQuiz(quiz, o) {
-  const base = quiz.q.filter(v => v.type !== 'two').map(qMultiPick), qs = o.shuffleQ ? qShuffle(base) : base.slice();
+  const base = quiz.q.map((v, oi) => [v, oi]).filter(z => z[0].type !== 'two').map(z => Object.assign({}, qMultiPick(z[0]), { _oi: z[1] })), rs = o.resume;
+  let qs = o.shuffleQ ? qShuffle(base) : base.slice();
+  if (rs && Array.isArray(rs.ord) && rs.ord.length === base.length) { const m = rs.ord.map(oi => base.find(b => b._oi === oi)); if (m.every(Boolean)) qs = m; }
   const dup = new Set(), seen = new Set(); o.ids.forEach(s => { const f = firstName(S.students[s].name).toLowerCase(); seen.has(f) ? dup.add(f) : seen.add(f); });
   const multi = new Set(o.ids.map(x => S.students[x].cls)).size > 1;
   G = { quiz, qs, i: 0, phase: 'ask', ...o, date: S.date, marks: qs.map(() => new Set()), sp: qs.map(() => null), spun: qs.map(() => false), pick: qs.map(() => -1), shuf: [], turns: !!o.turns, queues: {}, left: o.secs, paused: false, timer: null, saved: false, rows: {}, nm: s => dup.has(firstName(S.students[s].name).toLowerCase()) ? shortName(S.students[s].name) + (multi ? ' (' + S.students[s].cls + ')' : '') : firstName(S.students[s].name) };
   if (o.gm) { G.gms = {}; G.gmDone = new Set(); G.gmP = Promise.resolve(); }
+  G.gkey = gLiveKey(quiz, o); G.ord = qs.map(v => v._oi);
+  if (rs && rs.ord && rs.ord.length === qs.length && rs.ord.every((v, k) => v === G.ord[k])) {
+    try {
+      G.marks = qs.map((_, k) => new Set((rs.marks || [])[k] || [])); G.sp = qs.map((_, k) => (rs.sp || [])[k] ?? null); G.spun = qs.map((_, k) => !!(rs.spun || [])[k]); G.pick = qs.map((_, k) => (rs.pick || [])[k] ?? -1);
+      G.shuf = rs.shuf || []; G.paid = rs.paid || undefined; G.queues = rs.queues || {}; G.last = rs.last || undefined;
+      if (G.gms && rs.gms) { Object.keys(rs.gms).forEach(k => { G.gms[k] = Object.assign(gmNew([]), rs.gms[k], { noFrz: true, noFif: true }); }); (rs.gmDone || []).forEach(v => G.gmDone.add(v)); }
+    } catch (e) { }
+  }
   G.root = h('div', { class: 'qzg' }); document.body.append(G.root); document.body.classList.add('qz-on');
   G.key = e => {
     if (!G || G.over || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.querySelector('#modal-root .mk')) return;
@@ -4678,7 +4722,7 @@ function startQuiz(quiz, o) {
     else if (e.key === 'ArrowLeft') { e.preventDefault(); gGo(G.i - 1, true); }
   };
   document.addEventListener('keydown', G.key);
-  gGo(0, false); if (G.quiz.story || (G.quiz.vocab || []).length || (G.quiz.skills || []).length) setTimeout(() => showGuide(G.quiz), 350);
+  const r0 = rs && rs.ord ? Math.min(Math.max(0, rs.i | 0), qs.length - 1) : 0; gGo(r0, !!(rs && rs.ord && rs.phase === 'rev')); if (!rs && (G.quiz.story || (G.quiz.vocab || []).length || (G.quiz.skills || []).length)) setTimeout(() => showGuide(G.quiz), 350);
 }
 const gKey = s => G.mode === 'team' ? Number(s) : s;
 function gPick(pool, qk) {
@@ -4793,8 +4837,8 @@ function gPickEl(q) {
 }
 function gGo(i, rev) {
   G.i = Math.max(0, i); clearInterval(G.timer); clearTimeout(G.spinT); G.paused = false;
-  if ((G.mode === 'seat' || (G.mode === 'team' && G.turns)) && !rev && !G.spun[G.i]) { G.phase = 'spin'; return gSpin(); }
-  G.phase = rev ? 'rev' : 'ask'; if (!rev) G.left = G.secs;
+  if ((G.mode === 'seat' || (G.mode === 'team' && G.turns)) && !rev && !G.spun[G.i]) { G.phase = 'spin'; gSave(); return gSpin(); }
+  G.phase = rev ? 'rev' : 'ask'; if (!rev) G.left = G.secs; gSave();
   const q = G.qs[G.i], sp = gSpeakers(G.i), ty = qType(q), judge = G.mode === 'seat' || (G.mode === 'team' && G.turns);
   G.root.innerHTML = ''; G.root.classList.remove('done');
   const top = gTopBar(rev);
@@ -4811,7 +4855,7 @@ function gGo(i, rev) {
   let qt = [q.t];
   if (ty === 'gap') { const parts = q.t.split(/_{3,}/); qt = []; parts.forEach((p, k) => { qt.push(p); if (k < parts.length - 1) { const sp2 = h('span', { class: 'gapb' }, ''); if (k === 0) G.gapEl = sp2; qt.push(sp2); } }); if (parts.length < 2) { qt.push(' '); qt.push(G.gapEl = h('span', { class: 'gapb' }, '')); } }
   const tm = G.mode === 'team' && G.turns && sp ? G.teams[sp.t] : null, who = G.mode === 'seat' ? sp : tm ? sp.sid : null;
-  const qbox = h('div', { class: 'qzg-q' }, qSectEl(G.quiz, G.i), h('div', { class: 'qtype' }, QTYPES.find(v => v[0] === ty)[1] + (q.lv ? ' · ' + QLV[q.lv] : '')),
+  const qbox = h('div', { class: 'qzg-q' }, qSectEl(G.quiz, q._oi != null ? q._oi : G.i), h('div', { class: 'qtype' }, QTYPES.find(v => v[0] === ty)[1] + (q.lv ? ' · ' + QLV[q.lv] : '')),
     who ? h('div', { class: 'turn', style: tm ? { background: tm.color } : null }, qAv(who), G.nm(who) + '’s turn' + (tm ? ' · ' + tm.name : '')) : null, h('div', null, qt), qShowEl(q), TTSX.ok ? h('div', { class: 'abar' }, TTSX.btn(() => [q.t, ...(qTiles(q) ? q.o.map(qOptSay).filter(Boolean) : [])], 'Listen to question'), TTSX.slowBtn()) : null, qHintEl(q), G.why = h('div', { class: 'why hide' }, q.why || ''));
   G.fb = h('div', { class: 'qz-fb hide' });
   G.ctl = h('div', { class: 'qzg-ctl' });
@@ -4872,7 +4916,7 @@ function gReveal(sound = true, timeUp = false) {
   const q = G.qs[G.i]; G.tiles.forEach((t, k) => t.classList.add(k === q.a ? 'ok' : 'dim')); G.ring.classList.remove('low');
   if (G.ansEl) G.ansEl.classList.remove('hide'); if (G.revealFn) G.revealFn();
   if (G.gapEl) { G.gapEl.textContent = qAnsText(q); G.gapEl.classList.add('filled'); }
-  if (q.why) G.why.classList.remove('hide'); if (sound) SND.reveal(); gCtl(); G.root.classList.add('rev');
+  if (q.why) G.why.classList.remove('hide'); if (sound) SND.reveal(); gCtl(); G.root.classList.add('rev'); gSave();
   const judge = G.mode === 'seat' || (G.mode === 'team' && G.turns), who = G.mode === 'seat' ? G.sp[G.i] : G.mode === 'team' && G.turns ? G.sp[G.i].sid : null;
   if (judge && G.pick[G.i] < 0 && timeUp && qTiles(q)) { G.fb.className = 'qz-fb bad'; G.fb.textContent = `Time’s up, ${G.nm(who)}.`; }
   if (judge && G.pick[G.i] >= 0) { const k = G.pick[G.i]; if (k !== q.a) G.tiles[k].classList.add('wrong'); }
@@ -4893,7 +4937,7 @@ function gMark(key, el, force) {
   on ? s.add(key) : s.delete(key);
   el.classList.toggle('on', on); if (on) { SND.plus(); gPop(el); gLiveGm(key, true); } else SND.tap();
   const b = el.querySelector('.qk'); if (b) b.textContent = on ? '+' + gP() : '';
-  gBoard(false);
+  gBoard(false); gSave();
 }
 function gPop(el) {
   el.append(h('div', { class: 'qpop' }, '+' + gP()));
@@ -4933,7 +4977,7 @@ function quizAward(map, catId, date, label) {
 }
 function gFinish(ask1) {
   if (!G || G.over) return;
-  clearInterval(G.timer); G.over = true;
+  clearInterval(G.timer); G.over = true; if (!ask1) gClearSave();
   const rows = gRows(), award = gAward(), total = Object.values(award).reduce((a, b) => a + b, 0), cat = catById(G.cat);
   const back = () => { G.over = false; gGo(G.i, true); };
   G.root.innerHTML = ''; G.root.classList.remove('rev', 'paused'); G.root.classList.add('done');
@@ -4958,7 +5002,7 @@ async function gClose(force) {
   if (!force) {
     gSync(); const pts = 0; if (pts && !G.saved && !await ask('Close the quiz?', 'The points have not been saved to the class record yet.', 'Close without saving', true)) return;
   }
-  clearInterval(G.timer); document.removeEventListener('keydown', G.key); G.root.remove(); document.body.classList.remove('qz-on'); G = null; guestPurge();
+  if (G.over) gClearSave(); clearInterval(G.timer); document.removeEventListener('keydown', G.key); G.root.remove(); document.body.classList.remove('qz-on'); G = null; guestPurge();
   if (S.view === 'quiz') renderQuiz();
 }
 
@@ -5736,7 +5780,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v146';
+const APP_V = 'cq-v147';
 /* keep a screen that stays open all day up to date: when a newer version exists and nothing is being played, reload quietly */
 if (/^https?:/.test(location.protocol)) {
   const chk = async () => { try { if (window.__solo || /#\/q\//.test(location.hash) || document.querySelector('.sbrand,.spick,.scard')) return;  const t = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()), m = /const V='([^']+)'/.exec(t); if (m && m[1] !== APP_V && !document.querySelector('.qzg,.pv,#modal-root .mk,#modal-root .modal')) location.reload(); } catch (e) { } };
