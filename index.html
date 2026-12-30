@@ -5109,6 +5109,7 @@ async function loadAsg(box) {
     const rs = r.data.filter(v => v.code === x.code), link = asgLink(x.code), isC = x.kind === 'class', ros = x.roster || [];
     const waiting = isC ? ros.filter(p => !rs.some(v => v.sid === p.id)) : [];
     const det = h('div', { class: 'hide', style: { marginTop: '12px' } });
+    const lv = x.cat === 'html' ? null : liveProg(x, rs);
     rs.forEach(v => det.append(h('div', { class: 'li', style: { cursor: 'pointer' }, onclick: () => openAsgDetail(v) }, h('b', { class: 'grow' }, v.name), (() => { const n = isC ? pgTries(x, v.sid) + 1 : pgAttempt(rs, v); return n > 1 ? h('span', { class: 'pill pg-try' }, pgOrd(n) + ' try') : null; })(), h('span', { class: 'pill ' + (v.score / v.total >= .5 ? 'ok' : 'warn') }, v.score + ' / ' + v.total),
       isC && v.pts ? h('span', { class: 'pill ok' }, '+' + v.pts + (v.applied ? ' added' : ' waiting')) : null, h('span', { class: 'hint' }, new Date(v.created_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })),
       !isC ? h('button', { class: 'btn sm', title: 'Copy a link that lets him do it once more', onclick: async e => { e.stopPropagation(); await copyText(link + '?r=' + (pgAttempt(rs, v) + 1)); toast('Second-chance link copied. Send it only to ' + pgFirst(v.name)); } }, 'Second chance') : null,
@@ -5120,11 +5121,12 @@ async function loadAsg(box) {
     box.append(h('div', { class: 'card' }, h('div', { class: 'row', style: { justifyContent: 'space-between' } }, h('div', null, h('h3', { style: { fontSize: '20px' } }, x.title), h('div', { class: 'hint' }, who + (x.closed ? ' · closed' : '')), tries),
       h('div', { class: 'row' }, rs.length ? h('span', { class: 'pill ok' }, 'Best ' + Math.max(...rs.map(v => v.score)) + ' / ' + rs[0].total) : null,
         isC ? h('button', { class: 'btn pri sm', onclick: () => openProgress(x, rs) }, 'Who finished') : null,
+        lv ? lv.btn : null,
         h('button', { class: 'btn sm', onclick: () => det.classList.toggle('hide') }, 'Results'),
         h('button', { class: 'btn sm', onclick: () => copyText(link) }, 'Copy link'),
         h('button', { class: 'btn sm', onclick: () => openAsgEdit(x, box, rs.length) }, 'Edit'),
         h('button', { class: 'btn sm', onclick: async () => { await window.__sb.from('asg').update({ closed: !x.closed }).eq('code', x.code); loadAsg(box); } }, x.closed ? 'Open again' : 'Close'),
-        h('button', { class: 'btn sm bad', onclick: async () => { if (await ask('Delete this link?', 'The link stops working and its results are deleted. Points already added to students stay.', 'Delete', true)) { await window.__sb.from('asg').delete().eq('code', x.code); loadAsg(box); } } }, 'Delete'))), det));
+        h('button', { class: 'btn sm bad', onclick: async () => { if (await ask('Delete this link?', 'The link stops working and its results are deleted. Points already added to students stay.', 'Delete', true)) { await window.__sb.from('asg').delete().eq('code', x.code); loadAsg(box); } } }, 'Delete'))), lv ? lv.panel : null, det));
   });
   srShared(box, 'quiz');
 }
@@ -5387,6 +5389,42 @@ async function pgPng(x, rs, cls, part, marks) {
 function pgReminder(x, rs, cls) {
   const d = pgData(x, rs, cls), link = asgLink(x.code);
   return 'Reminder: ' + x.title + '\n' + (d.not.length ? 'These students have not finished the ' + (x.cat === 'html' ? 'page' : 'quiz') + ' yet:\n' + d.not.map(e => '• ' + e.p.name).join('\n') + '\n\n' : 'Everyone has finished. Well done!\n\n') + (x.cat === 'html' ? 'Link: ' : 'Quiz link: ') + link + '\nThank you.';
+}
+
+/* live progress: who is answering right now, which question, score so far, time */
+function liveProg(x, rs) {
+  const panel = h('div', { class: 'hide', style: { marginTop: '12px' } }), isC = x.kind === 'class', ros = x.roster || [];
+  let timer = null, open = false;
+  const fmt = ms => { const s = Math.max(0, Math.round(ms / 1000)), m = Math.floor(s / 60); return m + ':' + String(s % 60).padStart(2, '0'); };
+  const ago = ms => { const s = Math.round(ms / 1000); return s < 60 ? s + 's ago' : s < 3600 ? Math.floor(s / 60) + ' min ago' : Math.floor(s / 3600) + ' h ago'; };
+  const nameOf = r => { const d = r.data || {}; if (d.nm) return d.nm; const k = String(r.k || ''); const tail = k.replace(/^cq_prog_[^_]*_\d+_/, ''); const p = ros.find(q => q.id === tail); return p ? p.name : tail || 'Student'; };
+  const draw = async () => {
+    if (!open) return;
+    if (!panel.isConnected) { stop(); return; }
+    let rows = []; try { const r = await window.__sb.from('asg_prog').select('k,data,t').eq('code', x.code); rows = (r.data || []).filter(v => v.data && (v.data.k === 'q' || v.data.k === 'h')); } catch (e) { }
+    const now = Date.now(); rows.sort((a, b) => b.t - a.t);
+    panel.innerHTML = '';
+    panel.append(h('div', { class: 'hint', style: { marginBottom: '8px' } }, 'Updates by itself every few seconds'));
+    if (!rows.length) panel.append(h('div', { class: 'card', style: { background: 'var(--soft,#f1f4fb)', boxShadow: 'none' } }, 'Nobody is answering right now.'));
+    rows.forEach(r => {
+      const d = r.data, idle = now - r.t, live = idle < 60000, n = d.n || 0, qn = (d.i | 0) + 1;
+      const right = d.ok | 0, answered = d.i | 0;
+      const bar = h('div', { style: { height: '8px', borderRadius: '99px', background: '#dfe5f5', overflow: 'hidden', marginTop: '8px' } }, h('div', { style: { height: '100%', width: (n ? Math.min(100, answered / n * 100) : 0) + '%', background: live ? '#2f7d4f' : '#9aa3bd' } }));
+      panel.append(h('div', { class: 'li', style: { display: 'block', padding: '12px', marginBottom: '8px' } },
+        h('div', { class: 'row', style: { justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap' } },
+          h('b', null, nameOf(r)), h('span', { class: 'pill ' + (live ? 'ok' : 'warn') }, live ? '● Answering now' : 'Stopped ' + ago(idle))),
+        d.k === 'h' ? h('div', { class: 'hint', style: { marginTop: '6px' } }, 'Working on the page · time ' + fmt(now - (d.s0 || r.t))) :
+          h('div', { style: { marginTop: '6px', fontSize: '15px' } }, 'Question ', h('b', null, Math.min(qn, n || qn) + (n ? ' of ' + n : '')), ' · Right so far ', h('b', null, right + ' of ' + answered), ' · Time ', h('b', null, fmt((live ? now : r.t) - (d.s0 || r.t)))),
+        d.k === 'h' ? null : bar));
+    });
+    if (rs.length) {
+      panel.append(h('div', { class: 'hint', style: { margin: '10px 0 4px' } }, 'Finished (' + rs.length + ')'));
+      rs.slice(0, 12).forEach(v => panel.append(h('div', { class: 'li' }, h('b', { class: 'grow' }, v.name), v.total > 0 ? h('span', { class: 'pill ' + (v.score / v.total >= .5 ? 'ok' : 'warn') }, v.score + ' / ' + v.total) : null, h('span', { class: 'hint' }, new Date(v.created_at).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })))));
+    }
+  };
+  const stop = () => { if (timer) clearInterval(timer); timer = null; };
+  const btn = h('button', { class: 'btn sm', onclick: () => { open = !open; panel.classList.toggle('hide', !open); if (open) { panel.innerHTML = 'Loading…'; draw(); timer = setInterval(draw, 4000); } else stop(); } }, 'Progress');
+  return { btn, panel };
 }
 function openProgress(x, rs) {
   const classes = [...new Set((x.roster || []).map(p => p.cls))].sort();
@@ -5780,7 +5818,7 @@ async function loadHtmlAsg(box, quiet) {
 }
 
 /* ================= Play an HTML file live in class: one student or team at a time, points go to the avatars ================= */
-const APP_V = 'cq-v147';
+const APP_V = 'cq-v148';
 /* keep a screen that stays open all day up to date: when a newer version exists and nothing is being played, reload quietly */
 if (/^https?:/.test(location.protocol)) {
   const chk = async () => { try { if (window.__solo || /#\/q\//.test(location.hash) || document.querySelector('.sbrand,.spick,.scard')) return;  const t = await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' }).then(r => r.text()), m = /const V='([^']+)'/.exec(t); if (m && m[1] !== APP_V && !document.querySelector('.qzg,.pv,#modal-root .mk,#modal-root .modal')) location.reload(); } catch (e) { } };
@@ -6077,7 +6115,7 @@ async function soloBoot(code) { window.__solo = true;
   const PK = 'cq_prog_' + code + '_' + ((/[?&]r=(\d+)/.exec(location.hash) || [])[1] || '1') + '_';
   const pkey = () => PK + (st.sid || String(st.name || '').toLowerCase().replace(/\s+/g, ' ').trim());
   const pload = () => { try { const v = JSON.parse(localStorage.getItem(pkey()) || 'null'); return v && Date.now() - v.t < 14 * 864e5 ? v : null; } catch (e) { return null; } };
-  const psave = o => { const d = Object.assign({ t: Date.now() }, o); try { localStorage.setItem(pkey(), JSON.stringify(d)); } catch (e) { } try { const p = rpc('asg_prog_save', { p_code: code, p_k: pkey(), p_data: d }); if (p && p.catch) p.catch(() => { }); } catch (e) { } };
+  const psave = o => { const d = Object.assign({ t: Date.now(), nm: st.name || '', s0: st.s0 || Date.now(), n: (typeof Q !== 'undefined' && Q) ? Q.length : 0 }, o); try { localStorage.setItem(pkey(), JSON.stringify(d)); } catch (e) { } try { const p = rpc('asg_prog_save', { p_code: code, p_k: pkey(), p_data: d }); if (p && p.catch) p.catch(() => { }); } catch (e) { } };
   const pclear = () => { try { localStorage.removeItem(pkey()); } catch (e) { } try { const p = rpc('asg_prog_clear', { p_code: code, p_k: pkey() }); if (p && p.catch) p.catch(() => { }); } catch (e) { } };
   const seen = () => { try { return !!localStorage.getItem(DK); } catch (e) { return false; } };
   const mark = () => { pclear(); if (A && A.kind !== 'class') try { localStorage.setItem(DK, String(Date.now())); } catch (e) { } };
@@ -6164,7 +6202,7 @@ async function soloBoot(code) { window.__solo = true;
   function start() {
     const cls = A.kind === 'class', R = A.roster || [];
     const inp = h('input', { type: 'text', maxlength: 60, placeholder: 'Type your name', autocomplete: 'name', value: A.student || '', 'aria-label': 'Your name' });
-    const go = h('button', { class: 'qbig go', onclick: async () => { if (cls) { const r = R.find(x => x.id === st.sid); if (!r) return; st.name = r.name; } else st.name = inp.value.trim(); if (!st.name) return; SND.unlock(); SND.tap(); let sv = pload(); if (!sv) { try { go.disabled = true; sv = await Promise.race([rpc('asg_prog_get', { p_code: code, p_k: pkey() }), new Promise(r => setTimeout(() => r(null), 2500))]); } catch (e) { sv = null; } go.disabled = false; } const usable = sv && ((sv.k === 'q' && !A.html && !A.pack && sv.i > 0 && sv.i < Q.length) || (sv.k === 'h' && A.html && sv.ev && sv.ev.length)), begin = res => { st.i = 0; st.ans = []; st.streak = 0; st.ok = 0; if (res && sv.k === 'q') { st.i = sv.i; st.ans = sv.ans || []; st.streak = sv.streak | 0; st.ok = sv.ok | 0; st.earn = sv.earn | 0; if (st.gm && sv.gm) Object.keys(sv.gm).forEach(k => { if (typeof st.gm[k] !== 'function') st.gm[k] = sv.gm[k]; }); } else pclear(); if (A.html) htmlPlay(res ? sv : null); else if (A.pack) packPlay(); else ask(); }; if (usable) askResume(sv, begin); else begin(false); } }, A.html ? 'Open the page' : A.pack ? 'Start the final round' : 'Start the quiz');
+    const go = h('button', { class: 'qbig go', onclick: async () => { if (cls) { const r = R.find(x => x.id === st.sid); if (!r) return; st.name = r.name; } else st.name = inp.value.trim(); if (!st.name) return; SND.unlock(); SND.tap(); let sv = pload(); if (!sv) { try { go.disabled = true; sv = await Promise.race([rpc('asg_prog_get', { p_code: code, p_k: pkey() }), new Promise(r => setTimeout(() => r(null), 2500))]); } catch (e) { sv = null; } go.disabled = false; } const usable = sv && ((sv.k === 'q' && !A.html && !A.pack && sv.i > 0 && sv.i < Q.length) || (sv.k === 'h' && A.html && sv.ev && sv.ev.length)), begin = res => { st.i = 0; st.ans = []; st.streak = 0; st.ok = 0; st.s0 = (res && sv && sv.s0) || Date.now(); if (res && sv.k === 'q') { st.i = sv.i; st.ans = sv.ans || []; st.streak = sv.streak | 0; st.ok = sv.ok | 0; st.earn = sv.earn | 0; if (st.gm && sv.gm) Object.keys(sv.gm).forEach(k => { if (typeof st.gm[k] !== 'function') st.gm[k] = sv.gm[k]; }); } else if (A.html || A.pack) pclear(); else { try { localStorage.removeItem(pkey()); } catch (e) { } } if (A.html) htmlPlay(res ? sv : null); else if (A.pack) packPlay(); else ask(); }; if (usable) askResume(sv, begin); else begin(false); } }, A.html ? 'Open the page' : A.pack ? 'Start the final round' : 'Start the quiz');
     let pick = null, readDone = !HASG;
     const canGo = () => readDone && (cls ? !!st.sid : !!inp.value.trim()), upd = () => { go.disabled = !canGo(); };
     const gbtn = h('button', { class: 'qbig gd-open', onclick: () => showGuide(GUIDE, { gate: !readDone, onReady: () => { readDone = true; gbtn.textContent = 'Read it again'; gbtn.classList.add('dn'); upd(); } }) }, 'Open the guide');
@@ -6188,6 +6226,7 @@ async function soloBoot(code) { window.__solo = true;
   function ask() {
     clearInterval(st.timer); TTSX.stop();
     const i = st.i, q = Q[i], ty = q.type || 'mc', tiles = !!q.o, last = i === Q.length - 1;
+    psave({ k: 'q', i, ans: st.ans, streak: st.streak, ok: st.ok, earn: st.earn, gm: st.gm || null, qs: Date.now() });
     let locked = false, cur = null, tileEls = [], ansBox = null, gmUse = null, gmOk = null;
     const ring = h('div', { class: 'ring' + (secs ? '' : ' hide') }, h('span', { class: 'rsv', html: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" pathLength="100"/></svg>' }), h('b', null, secs));
     const fb = h('div', { class: 'qz-fb hide' }), why = h('div', { class: 'why hide' }, ''), ctl = h('div', { class: 'qzg-ctl' });
